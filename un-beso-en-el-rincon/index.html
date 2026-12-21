@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de la boda: viajes y una historia de amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5ee; --surface:#ffffff; --ink:#2b2420; --muted:#6f6158; --line:#e8ddd0;
+  --p1:#dfe6f6; --p1ink:#1f2e55; --p1name:#2f4f9e;
+  --p2:#f8e7c2; --p2ink:#553c0c; --p2name:#a06a06;
+  --p3:#dcefe4; --p3ink:#173d29; --p3name:#2c7a50;
+  --accent:#b8612a; --accentink:#fff; --chip:#fff3e4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1814; --surface:#26211c; --ink:#f2ebe3; --muted:#b5a89b; --line:#3a332c;
+    --p1:#263457; --p1ink:#e2e9fb; --p1name:#9db5f2;
+    --p2:#4a3a17; --p2ink:#fbecc9; --p2name:#f0c060;
+    --p3:#1e3a2b; --p3ink:#dcf3e6; --p3name:#7fd3a3;
+    --accent:#e08a4e; --accentink:#1c1814; --chip:#3a2c20;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1814; --surface:#26211c; --ink:#f2ebe3; --muted:#b5a89b; --line:#3a332c;
+  --p1:#263457; --p1ink:#e2e9fb; --p1name:#9db5f2;
+  --p2:#4a3a17; --p2ink:#fbecc9; --p2name:#f0c060;
+  --p3:#1e3a2b; --p3ink:#dcf3e6; --p3name:#7fd3a3;
+  --accent:#e08a4e; --accentink:#1c1814; --chip:#3a2c20;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+.theme{position:fixed;top:12px;right:12px;z-index:5;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer}
+.hero{margin:16px 0 0;border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.hero img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
+.hero .txt{padding:20px 22px 24px}
+.tag{display:inline-block;background:var(--chip);color:var(--accent);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+h1{font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.15;margin:12px 0 8px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:40px 0 14px}
+.sub{color:var(--muted);margin:0}
+.cast{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cast span{font-size:.85rem;padding:6px 12px;border-radius:12px}
+.cast .c1{background:var(--p1);color:var(--p1ink)} .cast .c2{background:var(--p2);color:var(--p2ink)} .cast .c3{background:var(--p3);color:var(--p3ink)}
+.dlg h2{margin-bottom:0}
+.controls{position:sticky;top:0;z-index:4;background:var(--bg);padding:14px 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-top:28px}
+.dlg h2 + .controls{margin-top:10px}
+.speed{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)}
+.speed button{font:inherit;font-size:.82rem;font-weight:700;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:520px){.speed{margin-left:0}}
+button.b{font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+button.b.main{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+button.b:disabled{opacity:.45;cursor:default}
+button.b.mode.k1{border-color:var(--p1name);color:var(--p1name)}
+button.b.mode.k2{border-color:var(--p2name);color:var(--p2name)}
+button.b.mode.k3{border-color:var(--p3name);color:var(--p3name)}
+button.b.mode.active{background:var(--accent);border-color:var(--accent);color:var(--accentink)}
+.status{width:100%;color:var(--muted);font-weight:600;font-size:.9rem;min-height:1.4em}
+.hidebar{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+.hidebtn{font:inherit;font-size:.85rem;font-weight:700;border-radius:10px;padding:7px 12px;cursor:pointer;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink)}
+.hidebtn.k1{border-color:var(--p1name);color:var(--p1name)}.hidebtn.k2{border-color:var(--p2name);color:var(--p2name)}.hidebtn.k3{border-color:var(--p3name);color:var(--p3name)}
+.hidebtn[aria-pressed="true"]{border-style:solid;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.selbtn{border-style:solid}
+.limpiarbtn{display:none}
+.sec-tapadas .limpiarbtn{display:inline-block}
+.modo-sel .chat .w{cursor:crosshair;outline:1px dashed rgba(127,127,127,.5);outline-offset:1px}
+.w.tapada,.num.tapada{color:transparent !important;background:var(--line) !important;border-radius:6px;text-decoration:none;user-select:none;-webkit-user-select:none;box-shadow:none !important}
+.w.tapada{cursor:help}
+.w.tapada.wnow{color:transparent !important;outline:2px solid var(--accent)}
+.w.descubierta{background:rgba(224,138,40,.2);box-shadow:inset 0 -2px 0 #e08a28;border-radius:4px}
+.msg.oculto:not(.visto) .bubble .txt{filter:blur(7px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.msg.oculto:not(.visto) .tr{display:none}
+.ver{display:none;flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:1rem}
+.msg.oculto .ver{display:inline-grid;place-items:center}
+.msg.oculto:not(.visto) .ver{background:var(--accent);border-color:var(--accent);color:var(--accentink)}
+.status b{color:var(--accent)}
+.msg.now .bubble{outline:3px solid var(--accent);outline-offset:2px}
+.msg.turn .bubble{outline:3px dashed var(--accent);outline-offset:2px}
+.turnbar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden;width:100%}
+.turnbar i{display:block;height:100%;background:var(--accent);width:0}
+.turnlbl{font-size:.8rem;font-weight:700;color:var(--accent);margin:6px 6px 0}
+.chat{display:flex;flex-direction:column;gap:14px;padding-top:20px;min-height:120px}
+.msg{max-width:85%;display:flex;flex-direction:column;animation:in .35s ease}
+.msg.izq{align-self:flex-start}.msg.der{align-self:flex-end;align-items:flex-end}
+.name{font-size:.8rem;font-weight:700;margin:0 6px 4px}
+.p1 .name{color:var(--p1name)}.p2 .name{color:var(--p2name)}.p3 .name{color:var(--p3name)}
+.bubble{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;font-size:1.08rem}
+.p1 .bubble{background:var(--p1);color:var(--p1ink)}
+.p2 .bubble{background:var(--p2);color:var(--p2ink)}
+.p3 .bubble{background:var(--p3);color:var(--p3ink)}
+.izq .bubble{border-top-left-radius:6px}.der .bubble{border-top-right-radius:6px}
+.bubble .txt{flex:1}
+.w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .12s}
+.w:hover{background:rgba(0,0,0,.09);text-decoration:underline dotted 1.5px;text-underline-offset:3px}
+.num{opacity:.72;font-style:italic;font-size:.95em}
+.mic{flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.6;cursor:pointer;font-size:.95rem}
+.mic:hover{opacity:1}
+.mic.rec,.chip .mic.rec{opacity:1;background:#d64545;border-color:#d64545;color:#fff;animation:pulso 1s infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(214,69,69,.5)}50%{box-shadow:0 0 0 7px rgba(214,69,69,0)}}
+.w.ok{background:rgba(47,158,107,.22);box-shadow:inset 0 -2px 0 #2f9e6b}
+.w.meh{background:rgba(224,138,40,.22);box-shadow:inset 0 -2px 0 #e08a28}
+.w.bad{background:rgba(214,69,69,.2);box-shadow:inset 0 -2px 0 #d64545}
+.eval{margin:8px 6px 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;display:flex;gap:12px;align-items:center;max-width:100%}
+.eval .pts{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#fff}
+.eval .msg2 b{display:block;font-size:.98rem}
+.eval .oido{color:var(--muted);font-style:italic}
+.evalturno{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer}
+.evalturno input{width:18px;height:18px;accent-color:var(--accent)}
+.aviso-voz{font-size:.85rem;color:var(--muted);background:var(--chip);border-radius:12px;padding:8px 12px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;font-size:1.05rem;font-weight:700}
+.chip .oir{border:none;background:transparent;font-size:1rem;cursor:pointer;padding:2px}
+.chip .mic{width:30px;height:30px;font-size:.85rem}
+.chip .nota{font-size:.8rem;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;display:none}
+.w.clave{border-bottom:2px solid currentColor;border-radius:0;padding-bottom:1px}
+.w.wnow{background:var(--accent);color:var(--accentink);text-decoration:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .w:hover{background:rgba(255,255,255,.12)}}
+:root[data-theme="dark"] .w:hover{background:rgba(255,255,255,.12)}
+.tr{position:relative;flex:none;align-self:center}
+.trb{font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.55;cursor:help}
+.trb:hover,.trb:focus-visible,.tr.show .trb{opacity:1}
+.trp{display:none;position:absolute;bottom:calc(100% + 8px);right:-6px;z-index:6;width:max-content;max-width:min(300px,75vw);background:var(--ink);color:var(--bg);font-size:.92rem;font-weight:600;line-height:1.4;padding:9px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left}
+.trp::after{content:"";position:absolute;top:100%;right:14px;border:7px solid transparent;border-top-color:var(--ink)}
+.tr:hover .trp,.tr.show .trp,.trb:focus-visible + .trp{display:block}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;font-size:1rem;background:rgba(255,255,255,.55)}
+.play.on{background:var(--accent);box-shadow:0 0 0 4px rgba(184,97,42,.25)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .play{background:rgba(0,0,0,.3)}}
+:root[data-theme="dark"] .play{background:rgba(0,0,0,.3)}
+.scene{margin:6px auto;width:100%;max-width:520px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.scene img{display:block;width:100%;height:auto}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card ul{margin:0;padding-left:1.1rem}.card li{margin:8px 0}
+.card b{color:var(--accent)}
+.card i{color:var(--muted)}
+ol.q{margin:0;padding-left:1.3rem}.q li{margin:12px 0;font-size:1.05rem}
+.q small{display:block;color:var(--muted);font-size:.85rem}
+@media (max-width:520px){html{font-size:17px}h1{font-size:1.75rem}.msg{max-width:92%}}
+.vocab{display:grid;gap:12px}
+.vcard{padding:16px 18px}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accentink);font-weight:700;font-size:.85rem}
+.ves{font-weight:700;font-size:1.1rem;color:var(--ink)}
+.vpt{color:var(--muted);font-style:italic}
+.vnota{margin:8px 0 6px;color:var(--muted);font-size:.93rem}
+.vnota b{color:var(--ink)}
+.vex{margin:8px 0 0;padding-left:20px}
+.vex li{margin:6px 0}
+.xes{display:block}
+.xpt{display:block;color:var(--muted);font-size:.92rem;font-style:italic}
+.vvoz{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px;margin-left:auto}
+.voir{border:none;background:transparent;cursor:pointer;font-size:.95rem;padding:0 2px;vertical-align:baseline}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" aria-label="">🌓</button>
+<div class="wrap" id="app"></div>
+<div id="sinjs" style="max-width:560px;margin:40px auto;padding:22px;border-radius:14px;background:#fff3cd;color:#5c4400;font:16px/1.5 -apple-system,system-ui,sans-serif">
+  <b>La página no se abrió bien.</b><br>Ábrela en Safari o Chrome, no en la vista previa de WhatsApp o Archivos: toca el botón de compartir → «Abrir en Safari», o usa el enlace web que te envió tu profesor.<br><br>
+  <b>This page did not open correctly.</b><br>Open it in Safari or Chrome (not in the WhatsApp/Files preview): tap the share icon → «Open in Safari», or use the web link your teacher sent.
+  <div id="sinjs_err" style="margin-top:10px;font-size:12px;opacity:.7"></div>
+</div>
+<script>window.onerror=function(m){var e=document.getElementById('sinjs_err');if(e)e.textContent='Error: '+m;};</script>
+
+<script>
+const LECCION = {"titulo": "Antes de la boda: viajes y una historia de amor", "nivel": "B2", "objetivo_gramatical": "Condicionales de tipo 2 y 3 y pretérito indefinido frente a imperfecto", "contexto": "Es una tarde tranquila en una terraza de Valencia, pocas semanas antes de la boda de Lucía. Marta, que será su testigo, le da consejos para la luna de miel. Después Lucía le cuenta cómo conoció a Antonio y qué aprendió del amor.", "personajes": [{"id": "marta", "nombre": "Marta Ibáñez", "edad": 32, "genero": "femenino", "descripcion": "valenciana, ingeniera, muy práctica y cariñosa; será la testigo de Lucía en la boda", "aspecto_visual_en": "32-year-old Spanish woman from Valencia, short brown hair, white t-shirt and jeans, warm and calm expression"}, {"id": "lucia", "nombre": "Lucía Soler", "edad": 30, "genero": "femenino", "descripcion": "valenciana, profesora de baile, sincera y soñadora; se casa pronto con Antonio", "aspecto_visual_en": "30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face"}], "portada": {"prompt_imagen": "Realistic photo of two friends sitting at a small table on a sunny café terrace in Valencia, Spain, with coffee cups and glasses of water, palm trees and a historic building in the background. Marta: 32-year-old Spanish woman from Valencia, short brown hair, white t-shirt and jeans, warm and calm expression. Lucía: 30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face. They chat and smile, relaxed and happy. Medium shot, natural light, no text.", "alt": "Marta y Lucía conversan sonrientes en una terraza de Valencia.", "imagen": "img/portada.jpg"}, "dialogos": [{"titulo": "Antes de la boda: viajes y una historia de amor", "lineas": [{"personaje": "marta", "texto": "¡Lucía, ya falta poco para la boda! ¿Y dónde te vas a quedar en la luna de miel?", "traduccion": "Lucía, the wedding is almost here! And where are you going to stay on your honeymoon?", "audio": "audio/d1_l01.mp3", "palabras": [{"t": "¡Lucía,", "s": 0.058, "e": 0.522}, {"t": "ya", "s": 1.149, "e": 1.265}, {"t": "falta", "s": 1.312, "e": 1.533}, {"t": "poco", "s": 1.567, "e": 1.765}, {"t": "para", "s": 1.811, "e": 1.962}, {"t": "la", "s": 1.997, "e": 2.055, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "boda!", "s": 2.101, "e": 2.415}, {"t": "¿Y", "s": 3.088, "e": 3.17}, {"t": "dónde", "s": 3.262, "e": 3.506}, {"t": "te", "s": 3.553, "e": 3.622}, {"t": "vas", "s": 3.657, "e": 3.773}, {"t": "a", "s": 3.831, "e": 3.855}, {"t": "quedar", "s": 3.889, "e": 4.168, "c": 1, "a": "audio/palabras/quedar_7bc24c23.mp3"}, {"t": "en", "s": 4.214, "e": 4.261}, {"t": "la", "s": 4.296, "e": 4.365, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "luna", "s": 4.412, "e": 4.609}, {"t": "de", "s": 4.644, "e": 4.702}, {"t": "miel?", "s": 4.737, "e": 4.992}]}, {"personaje": "lucia", "texto": "Todavía no lo sabemos. Queremos recorrer Europa. Me contaste hace tiempo que viajaste, ¿verdad? ¿Qué recomiendas?", "traduccion": "We don't know yet. We want to travel around Europe. You told me a while ago that you traveled, right? What do you recommend?", "audio": "audio/d1_l02.mp3", "palabras": [{"t": "Todavía", "s": 0.0, "e": 0.406}, {"t": "no", "s": 0.441, "e": 0.511}, {"t": "lo", "s": 0.546, "e": 0.615, "a": "audio/palabras/lo_843a7fd4.mp3"}, {"t": "sabemos.", "s": 0.65, "e": 1.091}, {"t": "Queremos", "s": 1.242, "e": 1.579}, {"t": "recorrer", "s": 1.614, "e": 1.95}, {"t": "Europa.", "s": 1.997, "e": 2.415}, {"t": "Me", "s": 2.856, "e": 2.961}, {"t": "contaste", "s": 2.995, "e": 3.309}, {"t": "hace", "s": 3.332, "e": 3.471}, {"t": "tiempo", "s": 3.506, "e": 3.738}, {"t": "que", "s": 3.773, "e": 3.843}, {"t": "viajaste,", "s": 3.878, "e": 4.307}, {"t": "¿verdad?", "s": 4.377, "e": 4.679}, {"t": "¿Qué", "s": 5.016, "e": 5.132}, {"t": "recomiendas?", "s": 5.19, "e": 5.782}]}, {"personaje": "marta", "texto": "Estuve en Praga recientemente, el año pasado. Es muy tranquila allá y la gente es muy amable; te la recomiendo.", "traduccion": "I was in Prague recently, last year. It's very quiet there and the people are very friendly; I recommend it.", "escena": {"prompt_imagen": "Realistic photo on a sunny café terrace in Valencia: Marta: 32-year-old Spanish woman from Valencia, short brown hair, white t-shirt and jeans, warm and calm expression, is showing a travel photo of a beautiful old European city on her phone (screen without readable text) to Lucía: 30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face, who leans in with interest. Close medium shot, natural light, no text.", "alt": "Marta le muestra a Lucía una foto de Praga en su móvil.", "imagen": "img/d1_l03.jpg"}, "audio": "audio/d1_l03.mp3", "palabras": [{"t": "Estuve", "s": 0.0, "e": 0.418}, {"t": "en", "s": 0.453, "e": 0.511}, {"t": "Praga", "s": 0.557, "e": 0.801}, {"t": "recientemente,", "s": 0.859, "e": 1.463, "c": 1, "a": "audio/palabras/recientemente_0e786de0.mp3"}, {"t": "el", "s": 1.509, "e": 1.567, "a": "audio/palabras/el_63ba9d3c.mp3"}, {"t": "año", "s": 1.591, "e": 1.776}, {"t": "pasado.", "s": 1.8, "e": 2.171}, {"t": "Es", "s": 2.334, "e": 2.426}, {"t": "muy", "s": 2.496, "e": 2.624}, {"t": "tranquila", "s": 2.659, "e": 3.03}, {"t": "allá", "s": 3.053, "e": 3.297}, {"t": "y", "s": 3.425, "e": 3.471}, {"t": "la", "s": 3.599, "e": 3.692, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "gente", "s": 3.738, "e": 3.947}, {"t": "es", "s": 3.971, "e": 4.017}, {"t": "muy", "s": 4.075, "e": 4.203}, {"t": "amable;", "s": 4.238, "e": 4.598}, {"t": "te", "s": 4.807, "e": 4.888}, {"t": "la", "s": 4.946, "e": 4.992, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "recomiendo.", "s": 5.05, "e": 5.561}]}, {"personaje": "lucia", "texto": "Qué bien. Yo preferiría una ciudad con más vida, como Viena, pero Antonio quiere descansar.", "traduccion": "How nice. I would prefer a city with more life, like Vienna, but Antonio wants to rest.", "audio": "audio/d1_l04.mp3", "palabras": [{"t": "Qué", "s": 0.0, "e": 0.163}, {"t": "bien.", "s": 0.197, "e": 0.418}, {"t": "Yo", "s": 0.639, "e": 0.778}, {"t": "preferiría", "s": 0.813, "e": 1.277, "c": 1, "a": "audio/palabras/preferiria_70a68a42.mp3"}, {"t": "una", "s": 1.312, "e": 1.451, "a": "audio/palabras/una_39c1a483.mp3"}, {"t": "ciudad", "s": 1.486, "e": 1.695}, {"t": "con", "s": 1.718, "e": 1.823}, {"t": "más", "s": 1.846, "e": 1.95}, {"t": "vida,", "s": 1.985, "e": 2.194}, {"t": "como", "s": 2.241, "e": 2.45}, {"t": "Viena,", "s": 2.485, "e": 2.752}, {"t": "pero", "s": 2.81, "e": 3.019}, {"t": "Antonio", "s": 3.053, "e": 3.39}, {"t": "quiere", "s": 3.437, "e": 3.622}, {"t": "descansar.", "s": 3.657, "e": 4.18}]}, {"personaje": "marta", "texto": "Entonces Praga les irá bien.", "traduccion": "Then Prague will suit you both well.", "audio": "audio/d1_l05.mp3", "palabras": [{"t": "Entonces", "s": 0.0, "e": 0.464}, {"t": "Praga", "s": 0.499, "e": 0.731}, {"t": "les", "s": 0.778, "e": 0.871}, {"t": "irá", "s": 0.929, "e": 1.091}, {"t": "bien.", "s": 1.126, "e": 1.312}]}, {"personaje": "marta", "texto": "Si tuvieras que pagar por un hotel en Viena, no sería una ciudad que te recomendaría.", "traduccion": "If you had to pay for a hotel in Vienna, it wouldn't be a city I'd recommend to you.", "audio": "audio/d1_l06.mp3", "palabras": [{"t": "Si", "s": 0.0, "e": 0.163}, {"t": "tuvieras", "s": 0.197, "e": 0.488}, {"t": "que", "s": 0.522, "e": 0.604}, {"t": "pagar", "s": 0.639, "e": 0.929}, {"t": "por", "s": 1.254, "e": 1.428}, {"t": "un", "s": 1.486, "e": 1.544, "a": "audio/palabras/un_73ac434a.mp3"}, {"t": "hotel", "s": 1.579, "e": 1.788}, {"t": "en", "s": 1.846, "e": 1.892}, {"t": "Viena,", "s": 1.927, "e": 2.264}, {"t": "no", "s": 2.392, "e": 2.508}, {"t": "sería", "s": 2.554, "e": 2.972}, {"t": "una", "s": 3.088, "e": 3.262, "a": "audio/palabras/una_21a7708c.mp3"}, {"t": "ciudad", "s": 3.286, "e": 3.541}, {"t": "que", "s": 3.564, "e": 3.634}, {"t": "te", "s": 3.68, "e": 3.738}, {"t": "recomendaría.", "s": 3.796, "e": 4.435}]}, {"personaje": "lucia", "texto": "¿Tan cara es?", "traduccion": "Is it that expensive?", "audio": "audio/d1_l07.mp3", "palabras": [{"t": "¿Tan", "s": 0.081, "e": 0.255}, {"t": "cara", "s": 0.325, "e": 0.58}, {"t": "es?", "s": 0.662, "e": 0.824}]}, {"personaje": "marta", "texto": "Carísima, sobre todo los hoteles. Además, tienes que reservar con mucha antelación, o no queda nada.", "traduccion": "Extremely expensive, especially the hotels. Also, you have to book well in advance, or there's nothing left.", "escena": {"prompt_imagen": "Realistic photo on a café terrace in Valencia: Lucía: 30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face, looks surprised with her eyebrows raised while Marta: 32-year-old Spanish woman from Valencia, short brown hair, white t-shirt and jeans, warm and calm expression, explains something with an open hand gesture. Over-the-shoulder shot, natural daylight, no text.", "alt": "Lucía se sorprende con lo caros que son los hoteles de Viena.", "imagen": "img/d1_l08.jpg"}, "audio": "audio/d1_l08.mp3", "palabras": [{"t": "Carísima,", "s": 0.0, "e": 0.662}, {"t": "sobre", "s": 0.731, "e": 0.975}, {"t": "todo", "s": 1.022, "e": 1.184}, {"t": "los", "s": 1.231, "e": 1.335, "a": "audio/palabras/los_be37163b.mp3"}, {"t": "hoteles.", "s": 1.37, "e": 1.8}, {"t": "Además,", "s": 2.368, "e": 2.798}, {"t": "tienes", "s": 2.844, "e": 3.123}, {"t": "que", "s": 3.17, "e": 3.239}, {"t": "reservar", "s": 3.286, "e": 3.68}, {"t": "con", "s": 3.727, "e": 3.855}, {"t": "mucha", "s": 3.878, "e": 4.11}, {"t": "antelación,", "s": 4.354, "e": 4.957, "c": 1, "a": "audio/palabras/antelacion_f0b05201.mp3"}, {"t": "o", "s": 5.027, "e": 5.085}, {"t": "no", "s": 5.132, "e": 5.201}, {"t": "queda", "s": 5.259, "e": 5.422}, {"t": "nada.", "s": 5.468, "e": 5.735}]}, {"personaje": "marta", "texto": "Por eso, en cualquier ciudad, busca apartamentos o hostales: son los alojamientos más baratos que podrías encontrar.", "traduccion": "That's why, in any city, look for apartments or hostels: they're the cheapest accommodations you could find.", "audio": "audio/d1_l09.mp3", "palabras": [{"t": "Por", "s": 0.0, "e": 0.186}, {"t": "eso,", "s": 0.244, "e": 0.488}, {"t": "en", "s": 0.592, "e": 0.697}, {"t": "cualquier", "s": 0.755, "e": 1.08}, {"t": "ciudad,", "s": 1.115, "e": 1.474}, {"t": "busca", "s": 1.765, "e": 2.113}, {"t": "apartamentos", "s": 2.136, "e": 2.763}, {"t": "o", "s": 2.833, "e": 2.879}, {"t": "hostales:", "s": 2.902, "e": 3.39}, {"t": "son", "s": 3.68, "e": 3.971}, {"t": "los", "s": 4.145, "e": 4.296, "a": "audio/palabras/los_be37163b.mp3"}, {"t": "alojamientos", "s": 4.354, "e": 4.911, "c": 1, "a": "audio/palabras/alojamientos_95c73d15.mp3"}, {"t": "más", "s": 4.957, "e": 5.074}, {"t": "baratos", "s": 5.12, "e": 5.573}, {"t": "que", "s": 5.898, "e": 6.002}, {"t": "podrías", "s": 6.06, "e": 6.409}, {"t": "encontrar.", "s": 6.467, "e": 6.943}]}, {"personaje": "lucia", "texto": "Perfecto. Entonces será un viaje de solo ida a Praga y decidimos después el resto.", "traduccion": "Perfect. Then it will be a one-way trip to Prague and we'll decide the rest later.", "audio": "audio/d1_l10.mp3", "palabras": [{"t": "Perfecto.", "s": 0.0, "e": 0.557}, {"t": "Entonces", "s": 0.929, "e": 1.382}, {"t": "será", "s": 1.416, "e": 1.579}, {"t": "un", "s": 1.614, "e": 1.66, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "viaje", "s": 1.695, "e": 1.95}, {"t": "de", "s": 1.997, "e": 2.067}, {"t": "solo", "s": 2.101, "e": 2.322}, {"t": "ida", "s": 2.368, "e": 2.519, "c": 1, "a": "audio/palabras/ida_9cf0d016.mp3"}, {"t": "a", "s": 2.566, "e": 2.601}, {"t": "Praga", "s": 2.659, "e": 2.984}, {"t": "y", "s": 3.135, "e": 3.228}, {"t": "decidimos", "s": 3.297, "e": 3.738}, {"t": "después", "s": 3.762, "e": 4.029}, {"t": "el", "s": 4.075, "e": 4.122, "a": "audio/palabras/el_ae82c278.mp3"}, {"t": "resto.", "s": 4.18, "e": 4.528}]}, {"personaje": "marta", "texto": "Buena idea, pero busca también el vuelo de vuelta.", "traduccion": "Good idea, but also look for the return flight.", "audio": "audio/d1_l11.mp3", "palabras": [{"t": "Buena", "s": 0.0, "e": 0.244}, {"t": "idea,", "s": 0.267, "e": 0.615}, {"t": "pero", "s": 1.115, "e": 1.3}, {"t": "busca", "s": 1.324, "e": 1.556}, {"t": "también", "s": 1.591, "e": 1.904}, {"t": "el", "s": 2.113, "e": 2.392, "a": "audio/palabras/el_63ba9d3c.mp3"}, {"t": "vuelo", "s": 2.438, "e": 2.624}, {"t": "de", "s": 2.659, "e": 2.717}, {"t": "vuelta.", "s": 2.752, "e": 3.1}]}, {"personaje": "marta", "texto": "Ojo: los vuelos baratos suelen ser de la madrugada, así que prepárate.", "traduccion": "Watch out: cheap flights are usually in the early morning, so be prepared.", "audio": "audio/d1_l12.mp3", "palabras": [{"t": "Ojo:", "s": 0.0, "e": 0.418}, {"t": "los", "s": 0.708, "e": 0.859, "a": "audio/palabras/los_be37163b.mp3"}, {"t": "vuelos", "s": 0.894, "e": 1.138}, {"t": "baratos", "s": 1.173, "e": 1.498}, {"t": "suelen", "s": 1.521, "e": 1.788}, {"t": "ser", "s": 1.834, "e": 1.95}, {"t": "de", "s": 1.997, "e": 2.055}, {"t": "la", "s": 2.078, "e": 2.125, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "madrugada,", "s": 2.171, "e": 2.589, "c": 1, "a": "audio/palabras/madrugada_65a6fbde.mp3"}, {"t": "así", "s": 2.647, "e": 2.844}, {"t": "que", "s": 2.891, "e": 2.961}, {"t": "prepárate.", "s": 2.995, "e": 3.518}]}, {"personaje": "lucia", "texto": "¿Y para movernos entre ciudades?", "traduccion": "And for getting around between cities?", "audio": "audio/d1_l13.mp3", "palabras": [{"t": "¿Y", "s": 0.058, "e": 0.116}, {"t": "para", "s": 0.174, "e": 0.325}, {"t": "movernos", "s": 0.372, "e": 0.72}, {"t": "entre", "s": 0.766, "e": 0.952}, {"t": "ciudades?", "s": 0.975, "e": 1.405}]}, {"personaje": "marta", "texto": "Para trasladarte dentro de un país, usa los viajes compartidos.", "traduccion": "To get around within a country, use ride-sharing.", "audio": "audio/d1_l14.mp3", "palabras": [{"t": "Para", "s": 0.0, "e": 0.244}, {"t": "trasladarte", "s": 0.29, "e": 0.848, "c": 1, "a": "audio/palabras/trasladarte_715d5eb3.mp3"}, {"t": "dentro", "s": 0.894, "e": 1.219}, {"t": "de", "s": 1.242, "e": 1.289}, {"t": "un", "s": 1.358, "e": 1.416, "a": "audio/palabras/un_73ac434a.mp3"}, {"t": "país,", "s": 1.474, "e": 1.904}, {"t": "usa", "s": 2.055, "e": 2.299}, {"t": "los", "s": 2.345, "e": 2.473, "a": "audio/palabras/los_be37163b.mp3"}, {"t": "viajes", "s": 2.519, "e": 2.81}, {"t": "compartidos.", "s": 2.856, "e": 3.611}]}, {"personaje": "marta", "texto": "Los pasajeros comparten el coche del conductor y ellos pagan la gasolina.", "traduccion": "The passengers share the driver's car and they pay for the gas.", "escena": {"prompt_imagen": "Realistic photo of a shared car ride on a European road: a friendly male driver and two young passengers with backpacks smiling in a small car, sunny countryside through the window. Casual travel atmosphere, shot from the back seat, natural light, no text.", "alt": "Unos pasajeros comparten coche en un viaje por Europa.", "imagen": "img/d1_l15.jpg"}, "audio": "audio/d1_l15.mp3", "palabras": [{"t": "Los", "s": 0.0, "e": 0.186, "a": "audio/palabras/los_be37163b.mp3"}, {"t": "pasajeros", "s": 0.221, "e": 0.708}, {"t": "comparten", "s": 0.731, "e": 1.126}, {"t": "el", "s": 1.173, "e": 1.219, "a": "audio/palabras/el_63ba9d3c.mp3"}, {"t": "coche", "s": 1.242, "e": 1.463}, {"t": "del", "s": 1.498, "e": 1.579, "a": "audio/palabras/del_12b45109.mp3"}, {"t": "conductor", "s": 1.602, "e": 2.171}, {"t": "y", "s": 2.415, "e": 2.531}, {"t": "ellos", "s": 2.577, "e": 2.775}, {"t": "pagan", "s": 2.821, "e": 3.123}, {"t": "la", "s": 3.367, "e": 3.46, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "gasolina.", "s": 3.506, "e": 3.982, "c": 1, "a": "audio/palabras/gasolina_af01a54a.mp3"}]}, {"personaje": "marta", "texto": "Si prefieres tren o autobús, compara precios en varias páginas. Cuando compres los billetes, hazlo con tiempo.", "traduccion": "If you prefer train or bus, compare prices on several websites. When you buy the tickets, do it in advance.", "audio": "audio/d1_l16.mp3", "palabras": [{"t": "Si", "s": 0.0, "e": 0.163}, {"t": "prefieres", "s": 0.197, "e": 0.569}, {"t": "tren", "s": 0.615, "e": 0.824}, {"t": "o", "s": 0.871, "e": 0.906}, {"t": "autobús,", "s": 0.94, "e": 1.393}, {"t": "compara", "s": 1.44, "e": 1.765}, {"t": "precios", "s": 1.811, "e": 2.159}, {"t": "en", "s": 2.218, "e": 2.264}, {"t": "varias", "s": 2.299, "e": 2.543}, {"t": "páginas.", "s": 2.589, "e": 2.995}, {"t": "Cuando", "s": 3.042, "e": 3.297}, {"t": "compres", "s": 3.344, "e": 3.622}, {"t": "los", "s": 3.68, "e": 3.785, "a": "audio/palabras/los_be37163b.mp3"}, {"t": "billetes,", "s": 3.843, "e": 4.272}, {"t": "hazlo", "s": 4.354, "e": 4.737}, {"t": "con", "s": 4.772, "e": 4.899}, {"t": "tiempo.", "s": 4.934, "e": 5.41}]}, {"personaje": "lucia", "texto": "Gracias por todo, Marta. Estoy tan contenta de que seas mi testigo.", "traduccion": "Thanks for everything, Marta. I'm so happy that you're my witness.", "audio": "audio/d1_l17.mp3", "palabras": [{"t": "Gracias", "s": 0.0, "e": 0.395}, {"t": "por", "s": 0.43, "e": 0.522}, {"t": "todo,", "s": 0.557, "e": 0.766}, {"t": "Marta.", "s": 0.813, "e": 1.115}, {"t": "Estoy", "s": 1.173, "e": 1.451}, {"t": "tan", "s": 1.486, "e": 1.602}, {"t": "contenta", "s": 1.649, "e": 2.067}, {"t": "de", "s": 2.101, "e": 2.159}, {"t": "que", "s": 2.206, "e": 2.276}, {"t": "seas", "s": 2.322, "e": 2.496}, {"t": "mi", "s": 2.543, "e": 2.624}, {"t": "testigo.", "s": 2.67, "e": 3.123, "c": 1, "a": "audio/palabras/testigo_0c02cf33.mp3"}]}, {"personaje": "marta", "texto": "¡Es un honor! En la boda donde firman ustedes, yo soy la testigo más feliz del mundo.", "traduccion": "It's an honor! At the wedding where you two sign, I'm the happiest witness in the world.", "audio": "audio/d1_l18.mp3", "palabras": [{"t": "¡Es", "s": 0.058, "e": 0.174}, {"t": "un", "s": 0.232, "e": 0.29, "a": "audio/palabras/un_73ac434a.mp3"}, {"t": "honor!", "s": 0.325, "e": 0.615, "c": 1, "a": "audio/palabras/honor_7d86d2cf.mp3"}, {"t": "En", "s": 0.94, "e": 1.068}, {"t": "la", "s": 1.091, "e": 1.149, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "boda", "s": 1.196, "e": 1.382}, {"t": "donde", "s": 1.428, "e": 1.637}, {"t": "firman", "s": 1.683, "e": 1.985}, {"t": "ustedes,", "s": 2.009, "e": 2.461}, {"t": "yo", "s": 2.752, "e": 2.891}, {"t": "soy", "s": 2.926, "e": 3.065}, {"t": "la", "s": 3.1, "e": 3.158, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "testigo", "s": 3.216, "e": 3.564, "c": 1, "a": "audio/palabras/testigo_3bcf56ee.mp3"}, {"t": "más", "s": 3.611, "e": 3.75}, {"t": "feliz", "s": 3.808, "e": 4.04}, {"t": "del", "s": 4.063, "e": 4.18, "a": "audio/palabras/del_12b45109.mp3"}, {"t": "mundo.", "s": 4.214, "e": 4.609}]}, {"personaje": "lucia", "texto": "Cuando pienso en la boda, me río: yo al principio no estaba enamorada de Antonio.", "traduccion": "When I think about the wedding, I laugh: at first I wasn't in love with Antonio.", "audio": "audio/d1_l19.mp3", "palabras": [{"t": "Cuando", "s": 0.0, "e": 0.279}, {"t": "pienso", "s": 0.325, "e": 0.58}, {"t": "en", "s": 0.615, "e": 0.662}, {"t": "la", "s": 0.685, "e": 0.743, "a": "audio/palabras/la_d5098c7a.mp3"}, {"t": "boda,", "s": 0.789, "e": 1.103}, {"t": "me", "s": 1.347, "e": 1.451}, {"t": "río:", "s": 1.533, "e": 1.823}, {"t": "yo", "s": 2.194, "e": 2.276}, {"t": "al", "s": 2.31, "e": 2.368, "a": "audio/palabras/al_e2f2c6ec.mp3"}, {"t": "principio", "s": 2.415, "e": 2.81}, {"t": "no", "s": 2.844, "e": 2.891}, {"t": "estaba", "s": 2.914, "e": 3.146}, {"t": "enamorada", "s": 3.17, "e": 3.646, "c": 1, "a": "audio/palabras/enamorada_f9929bff.mp3"}, {"t": "de", "s": 3.68, "e": 3.727}, {"t": "Antonio.", "s": 3.762, "e": 4.203}]}, {"personaje": "marta", "texto": "¿En serio? No lo sabía. Cuéntame.", "traduccion": "Really? I didn't know. Tell me.", "audio": "audio/d1_l20.mp3", "palabras": [{"t": "¿En", "s": 0.058, "e": 0.151}, {"t": "serio?", "s": 0.197, "e": 0.511}, {"t": "No", "s": 0.627, "e": 0.72}, {"t": "lo", "s": 0.766, "e": 0.813, "a": "audio/palabras/lo_84bf9778.mp3"}, {"t": "sabía.", "s": 0.848, "e": 1.196}, {"t": "Cuéntame.", "s": 1.474, "e": 1.927}]}, {"personaje": "lucia", "texto": "No fue amor a primera vista.", "traduccion": "It wasn't love at first sight.", "escena": {"prompt_imagen": "Realistic photo on a sunny café terrace in Valencia: Lucía: 30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face, laughs while telling a story, hands gesturing, and Marta: 32-year-old Spanish woman from Valencia, short brown hair, white t-shirt and jeans, warm and calm expression, listens intrigued with her chin on her hand. Medium shot, natural light, no text.", "alt": "Lucía se ríe mientras empieza a contarle su historia a Marta.", "imagen": "img/d1_l21.jpg"}, "audio": "audio/d1_l21.mp3", "palabras": [{"t": "No", "s": 0.0, "e": 0.163}, {"t": "fue", "s": 0.221, "e": 0.325}, {"t": "amor", "s": 0.348, "e": 0.534}, {"t": "a", "s": 0.569, "e": 0.592}, {"t": "primera", "s": 0.615, "e": 0.906}, {"t": "vista.", "s": 0.94, "e": 1.277}]}, {"personaje": "lucia", "texto": "Era muy ordenado y serio, y eso no me llama la atención en un hombre.", "traduccion": "He was very tidy and serious, and that doesn't appeal to me in a man.", "audio": "audio/d1_l22.mp3", "palabras": [{"t": "Era", "s": 0.0, "e": 0.197}, {"t": "muy", "s": 0.232, "e": 0.337}, {"t": "ordenado", "s": 0.372, "e": 0.743}, {"t": "y", "s": 0.766, "e": 0.789}, {"t": "serio,", "s": 0.836, "e": 1.196}, {"t": "y", "s": 1.312, "e": 1.37}, {"t": "eso", "s": 1.405, "e": 1.533}, {"t": "no", "s": 1.567, "e": 1.625}, {"t": "me", "s": 1.649, "e": 1.718}, {"t": "llama", "s": 1.741, "e": 1.916}, {"t": "la", "s": 1.95, "e": 1.997, "a": "audio/palabras/la_d5098c7a.mp3"}, {"t": "atención", "s": 2.02, "e": 2.438}, {"t": "en", "s": 2.485, "e": 2.531}, {"t": "un", "s": 2.566, "e": 2.624, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "hombre.", "s": 2.659, "e": 2.995}]}, {"personaje": "marta", "texto": "¿Y qué cambió?", "traduccion": "And what changed?", "audio": "audio/d1_l23.mp3", "palabras": [{"t": "¿Y", "s": 0.081, "e": 0.151}, {"t": "qué", "s": 0.221, "e": 0.313}, {"t": "cambió?", "s": 0.36, "e": 0.859}]}, {"personaje": "lucia", "texto": "Primero terminé con Raúl, mi ex, porque me engañó. Antonio era solo un compañero de la academia.", "traduccion": "First I broke up with Raúl, my ex, because he cheated on me. Antonio was just a classmate from the academy.", "audio": "audio/d1_l24.mp3", "palabras": [{"t": "Primero", "s": 0.0, "e": 0.383}, {"t": "terminé", "s": 0.43, "e": 0.72}, {"t": "con", "s": 0.766, "e": 0.894}, {"t": "Raúl,", "s": 0.964, "e": 1.277}, {"t": "mi", "s": 1.347, "e": 1.498}, {"t": "ex,", "s": 1.544, "e": 1.73}, {"t": "porque", "s": 1.8, "e": 2.09}, {"t": "me", "s": 2.136, "e": 2.194}, {"t": "engañó.", "s": 2.218, "e": 2.647}, {"t": "Antonio", "s": 3.065, "e": 3.506}, {"t": "era", "s": 3.529, "e": 3.657}, {"t": "solo", "s": 3.727, "e": 3.936}, {"t": "un", "s": 3.959, "e": 4.005, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "compañero", "s": 4.063, "e": 4.54}, {"t": "de", "s": 4.586, "e": 4.632}, {"t": "la", "s": 4.667, "e": 4.714, "a": "audio/palabras/la_d5098c7a.mp3"}, {"t": "academia.", "s": 4.737, "e": 5.294}]}, {"personaje": "lucia", "texto": "Si esto no hubiera pasado, no habría salido con Antonio.", "traduccion": "If this hadn't happened, I wouldn't have gone out with Antonio.", "audio": "audio/d1_l25.mp3", "palabras": [{"t": "Si", "s": 0.0, "e": 0.174}, {"t": "esto", "s": 0.209, "e": 0.36}, {"t": "no", "s": 0.406, "e": 0.453}, {"t": "hubiera", "s": 0.476, "e": 0.708}, {"t": "pasado,", "s": 0.755, "e": 1.184}, {"t": "no", "s": 1.358, "e": 1.451}, {"t": "habría", "s": 1.486, "e": 1.73}, {"t": "salido", "s": 1.765, "e": 2.067}, {"t": "con", "s": 2.101, "e": 2.218}, {"t": "Antonio.", "s": 2.264, "e": 2.635}]}, {"personaje": "lucia", "texto": "Y si no hubiera salido con Antonio, no habría conectado con él ni descubierto cómo es de verdad.", "traduccion": "And if I hadn't gone out with Antonio, I wouldn't have connected with him or discovered what he's really like.", "audio": "audio/d1_l26.mp3", "palabras": [{"t": "Y", "s": 0.0, "e": 0.093}, {"t": "si", "s": 0.163, "e": 0.244}, {"t": "no", "s": 0.29, "e": 0.348}, {"t": "hubiera", "s": 0.372, "e": 0.569}, {"t": "salido", "s": 0.604, "e": 0.836}, {"t": "con", "s": 0.871, "e": 0.975}, {"t": "Antonio,", "s": 1.022, "e": 1.556}, {"t": "no", "s": 1.846, "e": 1.95}, {"t": "habría", "s": 1.985, "e": 2.229}, {"t": "conectado", "s": 2.264, "e": 2.694}, {"t": "con", "s": 2.728, "e": 2.856}, {"t": "él", "s": 2.902, "e": 3.053}, {"t": "ni", "s": 3.204, "e": 3.367}, {"t": "descubierto", "s": 3.413, "e": 3.924}, {"t": "cómo", "s": 3.982, "e": 4.191}, {"t": "es", "s": 4.226, "e": 4.272}, {"t": "de", "s": 4.319, "e": 4.377}, {"t": "verdad.", "s": 4.412, "e": 4.748}]}, {"personaje": "marta", "texto": "¿Y cómo empezó todo con Antonio?", "traduccion": "And how did it all start with Antonio?", "audio": "audio/d1_l27.mp3", "palabras": [{"t": "¿Y", "s": 0.151, "e": 0.197}, {"t": "cómo", "s": 0.267, "e": 0.43}, {"t": "empezó", "s": 0.453, "e": 0.708}, {"t": "todo", "s": 0.743, "e": 0.906}, {"t": "con", "s": 0.94, "e": 1.045}, {"t": "Antonio?", "s": 1.091, "e": 1.451}]}, {"personaje": "lucia", "texto": "Un día fui a una fiesta de mi academia de baile y Antonio también estaba allí. De repente algo pasó.", "traduccion": "One day I went to a party at my dance academy and Antonio was there too. Suddenly something happened.", "audio": "audio/d1_l28.mp3", "palabras": [{"t": "Un", "s": 0.0, "e": 0.139, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "día", "s": 0.174, "e": 0.313}, {"t": "fui", "s": 0.36, "e": 0.476}, {"t": "a", "s": 0.511, "e": 0.534}, {"t": "una", "s": 0.569, "e": 0.697, "a": "audio/palabras/una_39c1a483.mp3"}, {"t": "fiesta", "s": 0.755, "e": 1.068}, {"t": "de", "s": 1.103, "e": 1.149}, {"t": "mi", "s": 1.184, "e": 1.242}, {"t": "academia", "s": 1.277, "e": 1.683}, {"t": "de", "s": 1.73, "e": 1.8}, {"t": "baile", "s": 1.834, "e": 2.171}, {"t": "y", "s": 2.252, "e": 2.31}, {"t": "Antonio", "s": 2.357, "e": 2.694}, {"t": "también", "s": 2.728, "e": 2.949}, {"t": "estaba", "s": 2.995, "e": 3.286}, {"t": "allí.", "s": 3.309, "e": 3.564}, {"t": "De", "s": 3.808, "e": 3.878}, {"t": "repente", "s": 3.936, "e": 4.296, "c": 1, "a": "audio/palabras/repente_606b1ab5.mp3"}, {"t": "algo", "s": 4.342, "e": 4.528}, {"t": "pasó.", "s": 4.563, "e": 4.876}]}, {"personaje": "lucia", "texto": "Al final fuimos los únicos bailando como locos. Antonio, tan serio, esa noche se soltó.", "traduccion": "In the end we were the only ones dancing like crazy. Antonio, so serious, let loose that night.", "escena": {"prompt_imagen": "Realistic photo inside a dance academy hall during a lively party at night, warm lights: Lucía: 30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face, dances joyfully with a tidy-looking 32-year-old Spanish man with short dark hair in a light blue shirt, both laughing and spinning, a few people in the background. Dynamic shot, slight motion, no text.", "alt": "Lucía y Antonio bailan como locos en la fiesta de la academia.", "imagen": "img/d1_l29.jpg"}, "audio": "audio/d1_l29.mp3", "palabras": [{"t": "Al", "s": 0.0, "e": 0.151, "a": "audio/palabras/al_e2f2c6ec.mp3"}, {"t": "final", "s": 0.174, "e": 0.395}, {"t": "fuimos", "s": 0.418, "e": 0.673}, {"t": "los", "s": 0.697, "e": 0.813, "a": "audio/palabras/los_639ac7f3.mp3"}, {"t": "únicos", "s": 0.859, "e": 1.115}, {"t": "bailando", "s": 1.138, "e": 1.474}, {"t": "como", "s": 1.521, "e": 1.695}, {"t": "locos.", "s": 1.73, "e": 2.067}, {"t": "Antonio,", "s": 2.531, "e": 2.949}, {"t": "tan", "s": 2.995, "e": 3.146}, {"t": "serio,", "s": 3.216, "e": 3.553}, {"t": "esa", "s": 3.646, "e": 3.855}, {"t": "noche", "s": 3.901, "e": 4.098}, {"t": "se", "s": 4.145, "e": 4.226}, {"t": "soltó.", "s": 4.261, "e": 4.656}]}, {"personaje": "lucia", "texto": "Pero parte de mi clase seguía en la sala. Le dije: «No quiero que mi clase nos vea».", "traduccion": "But part of my class was still in the room. I told him: \"I don't want my class to see us.\"", "audio": "audio/d1_l30.mp3", "palabras": [{"t": "Pero", "s": 0.0, "e": 0.255}, {"t": "parte", "s": 0.29, "e": 0.511}, {"t": "de", "s": 0.546, "e": 0.604}, {"t": "mi", "s": 0.639, "e": 0.72}, {"t": "clase", "s": 0.755, "e": 1.033}, {"t": "seguía", "s": 1.091, "e": 1.37}, {"t": "en", "s": 1.393, "e": 1.44}, {"t": "la", "s": 1.474, "e": 1.544, "a": "audio/palabras/la_d5098c7a.mp3"}, {"t": "sala.", "s": 1.591, "e": 1.869}, {"t": "Le", "s": 2.113, "e": 2.218}, {"t": "dije:", "s": 2.264, "e": 2.601}, {"t": "«No", "s": 2.984, "e": 3.123}, {"t": "quiero", "s": 3.17, "e": 3.344}, {"t": "que", "s": 3.367, "e": 3.437}, {"t": "mi", "s": 3.471, "e": 3.541}, {"t": "clase", "s": 3.564, "e": 3.808}, {"t": "nos", "s": 3.843, "e": 3.971}, {"t": "vea».", "s": 4.017, "e": 4.238}]}, {"personaje": "marta", "texto": "¿Y qué hicieron?", "traduccion": "And what did you do?", "audio": "audio/d1_l31.mp3", "palabras": [{"t": "¿Y", "s": 0.174, "e": 0.221}, {"t": "qué", "s": 0.29, "e": 0.406}, {"t": "hicieron?", "s": 0.453, "e": 0.848}]}, {"personaje": "lucia", "texto": "En la pared había un rincón y nos escondimos. Fue solo un beso, pero lo cambió todo.", "traduccion": "There was a corner in the wall and we hid. It was just a kiss, but it changed everything.", "escena": {"prompt_imagen": "Realistic photo of a dimly lit corner of a dance hall: Lucía: 30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face, and a tidy-looking 32-year-old Spanish man with short dark hair in a light blue shirt share a tender kiss hidden behind a wall corner, soft warm light, people blurred far in the background. Romantic, intimate, shot from a distance, no text.", "alt": "Lucía y Antonio se besan escondidos en un rincón de la sala.", "imagen": "img/d1_l32.jpg"}, "audio": "audio/d1_l32.mp3", "palabras": [{"t": "En", "s": 0.0, "e": 0.128}, {"t": "la", "s": 0.151, "e": 0.221, "a": "audio/palabras/la_d5098c7a.mp3"}, {"t": "pared", "s": 0.267, "e": 0.476, "c": 1, "a": "audio/palabras/pared_666c437c.mp3"}, {"t": "había", "s": 0.511, "e": 0.685}, {"t": "un", "s": 0.708, "e": 0.766, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "rincón", "s": 0.824, "e": 1.207, "c": 1, "a": "audio/palabras/rincon_a3f27ad7.mp3"}, {"t": "y", "s": 1.254, "e": 1.277}, {"t": "nos", "s": 1.324, "e": 1.428}, {"t": "escondimos.", "s": 1.486, "e": 2.113}, {"t": "Fue", "s": 2.543, "e": 2.694}, {"t": "solo", "s": 2.728, "e": 2.914}, {"t": "un", "s": 2.937, "e": 2.984, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "beso,", "s": 3.03, "e": 3.32}, {"t": "pero", "s": 3.379, "e": 3.599}, {"t": "lo", "s": 3.634, "e": 3.704, "a": "audio/palabras/lo_843a7fd4.mp3"}, {"t": "cambió", "s": 3.738, "e": 3.982}, {"t": "todo.", "s": 4.029, "e": 4.319}]}, {"personaje": "marta", "texto": "¡Qué romántico! ¿Y Raúl? ¿Supo algo de lo de ustedes?", "traduccion": "How romantic! And Raúl? Did he find out anything about you two?", "audio": "audio/d1_l33.mp3", "palabras": [{"t": "¡Qué", "s": 0.07, "e": 0.174}, {"t": "romántico!", "s": 0.221, "e": 0.813}, {"t": "¿Y", "s": 0.906, "e": 0.964}, {"t": "Raúl?", "s": 1.057, "e": 1.416}, {"t": "¿Supo", "s": 1.637, "e": 1.939}, {"t": "algo", "s": 1.985, "e": 2.171}, {"t": "de", "s": 2.229, "e": 2.287}, {"t": "lo", "s": 2.322, "e": 2.392, "a": "audio/palabras/lo_84bf9778.mp3"}, {"t": "de", "s": 2.45, "e": 2.496}, {"t": "ustedes?", "s": 2.519, "e": 2.972}]}, {"personaje": "lucia", "texto": "Sí. Unas semanas después, una noche, Raúl entró con su llave, que yo olvidé pedirle.", "traduccion": "Yes. A few weeks later, one night, Raúl came in with his key, which I forgot to ask him for.", "audio": "audio/d1_l34.mp3", "palabras": [{"t": "Sí.", "s": 0.0, "e": 0.255}, {"t": "Unas", "s": 0.813, "e": 1.068, "a": "audio/palabras/unas_603c0d02.mp3"}, {"t": "semanas", "s": 1.091, "e": 1.393}, {"t": "después,", "s": 1.416, "e": 1.834}, {"t": "una", "s": 1.916, "e": 2.055, "a": "audio/palabras/una_39c1a483.mp3"}, {"t": "noche,", "s": 2.101, "e": 2.403}, {"t": "Raúl", "s": 2.566, "e": 2.786}, {"t": "entró", "s": 2.833, "e": 3.019}, {"t": "con", "s": 3.053, "e": 3.146}, {"t": "su", "s": 3.17, "e": 3.262}, {"t": "llave,", "s": 3.286, "e": 3.599}, {"t": "que", "s": 3.738, "e": 3.843}, {"t": "yo", "s": 3.936, "e": 4.005}, {"t": "olvidé", "s": 4.04, "e": 4.307}, {"t": "pedirle.", "s": 4.342, "e": 4.772}]}, {"personaje": "lucia", "texto": "Se enteró de lo de Antonio. Yo dormía y tuve que pararme, prender la luz y decirle que se fuera.", "traduccion": "He found out about Antonio. I was sleeping and had to get up, turn on the light and tell him to leave.", "audio": "audio/d1_l35.mp3", "palabras": [{"t": "Se", "s": 0.0, "e": 0.151}, {"t": "enteró", "s": 0.174, "e": 0.511}, {"t": "de", "s": 0.557, "e": 0.604}, {"t": "lo", "s": 0.639, "e": 0.697, "a": "audio/palabras/lo_843a7fd4.mp3"}, {"t": "de", "s": 0.731, "e": 0.778}, {"t": "Antonio.", "s": 0.801, "e": 1.242}, {"t": "Yo", "s": 1.672, "e": 1.823}, {"t": "dormía", "s": 1.858, "e": 2.229}, {"t": "y", "s": 2.264, "e": 2.287}, {"t": "tuve", "s": 2.334, "e": 2.508}, {"t": "que", "s": 2.543, "e": 2.612}, {"t": "pararme,", "s": 2.659, "e": 3.053}, {"t": "prender", "s": 3.1, "e": 3.402, "c": 1, "a": "audio/palabras/prender_9a9be7be.mp3"}, {"t": "la", "s": 3.46, "e": 3.529, "a": "audio/palabras/la_d5098c7a.mp3"}, {"t": "luz", "s": 3.587, "e": 3.773}, {"t": "y", "s": 3.831, "e": 3.913}, {"t": "decirle", "s": 3.982, "e": 4.319}, {"t": "que", "s": 4.354, "e": 4.423}, {"t": "se", "s": 4.458, "e": 4.54}, {"t": "fuera.", "s": 4.586, "e": 4.946}]}, {"personaje": "lucia", "texto": "Raúl quería hablar y acomodar un poco las cosas para que empezáramos de nuevo.", "traduccion": "Raúl wanted to talk and sort things out a bit so that we could start over.", "audio": "audio/d1_l36.mp3", "palabras": [{"t": "Raúl", "s": 0.0, "e": 0.348}, {"t": "quería", "s": 0.395, "e": 0.627}, {"t": "hablar", "s": 0.65, "e": 0.917}, {"t": "y", "s": 0.952, "e": 0.975}, {"t": "acomodar", "s": 1.01, "e": 1.405, "c": 1, "a": "audio/palabras/acomodar_75e38066.mp3"}, {"t": "un", "s": 1.451, "e": 1.498, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "poco", "s": 1.544, "e": 1.741}, {"t": "las", "s": 1.776, "e": 1.892, "a": "audio/palabras/las_fc1b4d51.mp3"}, {"t": "cosas", "s": 1.939, "e": 2.241}, {"t": "para", "s": 2.31, "e": 2.485}, {"t": "que", "s": 2.531, "e": 2.601}, {"t": "empezáramos", "s": 2.624, "e": 3.193}, {"t": "de", "s": 3.228, "e": 3.274}, {"t": "nuevo.", "s": 3.32, "e": 3.622}]}, {"personaje": "marta", "texto": "¿Y no lo perdonaste?", "traduccion": "And you didn't forgive him?", "audio": "audio/d1_l37.mp3", "palabras": [{"t": "¿Y", "s": 0.128, "e": 0.197}, {"t": "no", "s": 0.279, "e": 0.36}, {"t": "lo", "s": 0.395, "e": 0.453, "a": "audio/palabras/lo_84bf9778.mp3"}, {"t": "perdonaste?", "s": 0.499, "e": 1.149}]}, {"personaje": "lucia", "texto": "No puedes perdonar todo. Yo pensaba que él sería la última persona que lo haría.", "traduccion": "You can't forgive everything. I thought he would be the last person to do it.", "audio": "audio/d1_l38.mp3", "palabras": [{"t": "No", "s": 0.0, "e": 0.174}, {"t": "puedes", "s": 0.209, "e": 0.453}, {"t": "perdonar", "s": 0.488, "e": 0.871, "c": 1, "a": "audio/palabras/perdonar_440b7a3d.mp3"}, {"t": "todo.", "s": 0.94, "e": 1.242}, {"t": "Yo", "s": 1.579, "e": 1.718}, {"t": "pensaba", "s": 1.765, "e": 2.113}, {"t": "que", "s": 2.159, "e": 2.229}, {"t": "él", "s": 2.276, "e": 2.357}, {"t": "sería", "s": 2.415, "e": 2.647}, {"t": "la", "s": 2.694, "e": 2.752, "a": "audio/palabras/la_d5098c7a.mp3"}, {"t": "última", "s": 2.798, "e": 3.088}, {"t": "persona", "s": 3.123, "e": 3.437}, {"t": "que", "s": 3.483, "e": 3.553}, {"t": "lo", "s": 3.599, "e": 3.646, "a": "audio/palabras/lo_843a7fd4.mp3"}, {"t": "haría.", "s": 3.669, "e": 3.971}]}, {"personaje": "marta", "texto": "Te entiendo. Yo lo he hecho también: perdoné a un ex que me engañó, y fue un error.", "traduccion": "I understand you. I've done it too: I forgave an ex who cheated on me, and it was a mistake.", "audio": "audio/d1_l39.mp3", "palabras": [{"t": "Te", "s": 0.0, "e": 0.151}, {"t": "entiendo.", "s": 0.174, "e": 0.743}, {"t": "Yo", "s": 1.231, "e": 1.428}, {"t": "lo", "s": 1.463, "e": 1.556, "a": "audio/palabras/lo_84bf9778.mp3"}, {"t": "he", "s": 1.591, "e": 1.66}, {"t": "hecho", "s": 1.683, "e": 1.869}, {"t": "también:", "s": 1.916, "e": 2.334}, {"t": "perdoné", "s": 2.694, "e": 3.088}, {"t": "a", "s": 3.123, "e": 3.146}, {"t": "un", "s": 3.228, "e": 3.309, "a": "audio/palabras/un_73ac434a.mp3"}, {"t": "ex", "s": 3.379, "e": 3.506}, {"t": "que", "s": 3.541, "e": 3.622}, {"t": "me", "s": 3.669, "e": 3.715}, {"t": "engañó,", "s": 3.738, "e": 4.18}, {"t": "y", "s": 4.354, "e": 4.435}, {"t": "fue", "s": 4.493, "e": 4.656}, {"t": "un", "s": 4.714, "e": 4.795, "a": "audio/palabras/un_73ac434a.mp3"}, {"t": "error.", "s": 4.853, "e": 5.155}]}, {"personaje": "lucia", "texto": "Con Raúl me obsesioné. Cuando te obsesionas, no ves nada más.", "traduccion": "I became obsessed with Raúl. When you become obsessed, you don't see anything else.", "audio": "audio/d1_l40.mp3", "palabras": [{"t": "Con", "s": 0.0, "e": 0.209}, {"t": "Raúl", "s": 0.255, "e": 0.453}, {"t": "me", "s": 0.511, "e": 0.58}, {"t": "obsesioné.", "s": 0.615, "e": 1.196}, {"t": "Cuando", "s": 1.324, "e": 1.567}, {"t": "te", "s": 1.614, "e": 1.672}, {"t": "obsesionas,", "s": 1.695, "e": 2.31}, {"t": "no", "s": 2.45, "e": 2.577}, {"t": "ves", "s": 2.612, "e": 2.728}, {"t": "nada", "s": 2.786, "e": 2.949}, {"t": "más.", "s": 2.995, "e": 3.216}]}, {"personaje": "lucia", "texto": "Con Antonio me di cuenta de esto: tiene que haber un balance.", "traduccion": "With Antonio I realized this: there has to be a balance.", "audio": "audio/d1_l41.mp3", "palabras": [{"t": "Con", "s": 0.0, "e": 0.186}, {"t": "Antonio", "s": 0.232, "e": 0.488}, {"t": "me", "s": 0.522, "e": 0.592}, {"t": "di", "s": 0.615, "e": 0.673}, {"t": "cuenta", "s": 0.708, "e": 0.929}, {"t": "de", "s": 0.975, "e": 1.022}, {"t": "esto:", "s": 1.068, "e": 1.405}, {"t": "tiene", "s": 1.567, "e": 1.776}, {"t": "que", "s": 1.811, "e": 1.881}, {"t": "haber", "s": 1.904, "e": 2.136}, {"t": "un", "s": 2.264, "e": 2.357, "a": "audio/palabras/un_4299593f.mp3"}, {"t": "balance.", "s": 2.403, "e": 2.902, "c": 1, "a": "audio/palabras/balance_cc7723c1.mp3"}]}, {"personaje": "marta", "texto": "Qué sabia eres. Es la primera vez que me hablas así de tu pasado.", "traduccion": "How wise you are. This is the first time you've talked to me like this about your past.", "audio": "audio/d1_l42.mp3", "palabras": [{"t": "Qué", "s": 0.0, "e": 0.174}, {"t": "sabia", "s": 0.232, "e": 0.592}, {"t": "eres.", "s": 0.662, "e": 0.998}, {"t": "Es", "s": 1.277, "e": 1.405}, {"t": "la", "s": 1.428, "e": 1.486, "a": "audio/palabras/la_afb3e2a2.mp3"}, {"t": "primera", "s": 1.544, "e": 1.811}, {"t": "vez", "s": 1.846, "e": 1.962}, {"t": "que", "s": 2.02, "e": 2.09}, {"t": "me", "s": 2.136, "e": 2.206}, {"t": "hablas", "s": 2.229, "e": 2.45}, {"t": "así", "s": 2.508, "e": 2.67}, {"t": "de", "s": 2.728, "e": 2.786}, {"t": "tu", "s": 2.833, "e": 2.902}, {"t": "pasado.", "s": 2.949, "e": 3.355}]}, {"personaje": "lucia", "texto": "Es que no tengo arrepentimiento. Todo me llevó hasta Antonio.", "traduccion": "It's just that I have no regrets. Everything led me to Antonio.", "audio": "audio/d1_l43.mp3", "palabras": [{"t": "Es", "s": 0.0, "e": 0.151}, {"t": "que", "s": 0.174, "e": 0.244}, {"t": "no", "s": 0.29, "e": 0.36}, {"t": "tengo", "s": 0.395, "e": 0.569}, {"t": "arrepentimiento.", "s": 0.604, "e": 1.37, "c": 1, "a": "audio/palabras/arrepentimiento_0ec4747f.mp3"}, {"t": "Todo", "s": 1.66, "e": 1.892}, {"t": "me", "s": 1.939, "e": 2.009}, {"t": "llevó", "s": 2.032, "e": 2.252}, {"t": "hasta", "s": 2.276, "e": 2.473}, {"t": "Antonio.", "s": 2.496, "e": 2.984}]}, {"personaje": "marta", "texto": "¡Pues brindemos! Por ti, por Antonio y por una boda inolvidable.", "traduccion": "Then let's toast! To you, to Antonio and to an unforgettable wedding.", "escena": {"prompt_imagen": "Realistic photo on a sunny café terrace in Valencia at golden hour: Marta: 32-year-old Spanish woman from Valencia, short brown hair, white t-shirt and jeans, warm and calm expression, and Lucía: 30-year-old Spanish woman from Valencia, long curly hair, yellow summer dress, cheerful and expressive face, clink two glasses in a toast, both smiling widely and emotional. Close medium shot, warm light, no text.", "alt": "Marta y Lucía brindan por la boda en la terraza.", "imagen": "img/d1_l44.jpg"}, "audio": "audio/d1_l44.mp3", "palabras": [{"t": "¡Pues", "s": 0.081, "e": 0.221}, {"t": "brindemos!", "s": 0.267, "e": 0.906}, {"t": "Por", "s": 1.219, "e": 1.416}, {"t": "ti,", "s": 1.498, "e": 1.672}, {"t": "por", "s": 1.73, "e": 1.881}, {"t": "Antonio", "s": 1.939, "e": 2.519}, {"t": "y", "s": 2.601, "e": 2.647}, {"t": "por", "s": 2.74, "e": 2.868}, {"t": "una", "s": 2.937, "e": 3.065, "a": "audio/palabras/una_21a7708c.mp3"}, {"t": "boda", "s": 3.111, "e": 3.332}, {"t": "inolvidable.", "s": 3.379, "e": 4.191}]}]}], "estructuras": {"explicacion": "Tipo 2: **si + imperfecto de subjuntivo, condicional simple**. Tipo 3: **si + pluscuamperfecto de subjuntivo, condicional compuesto**.", "puntos": [{"titulo": "Condicional tipo 2: situación hipotética en el presente o futuro", "ejemplos": "Si tuvieras que pagar por un hotel en Viena, no sería una ciudad que te recomendaría."}, {"titulo": "Condicional tipo 3: situación imposible en el pasado", "ejemplos": "Si esto no hubiera pasado, no habría salido con Antonio. / Si no hubiera salido con Antonio, no habría conectado con él."}, {"titulo": "Indefinido: acciones terminadas que hacen avanzar la historia", "ejemplos": "Un día fui a una fiesta. / Nos escondimos. / Fue solo un beso. / Raúl entró con su llave."}, {"titulo": "Imperfecto: descripciones, escenario y acciones en curso", "ejemplos": "Era muy ordenado y serio. / Antonio también estaba allí. / Yo dormía. / En la pared había un rincón."}], "nota": "Con el indefinido contamos lo que pasó; con el imperfecto describimos cómo era el momento. En el tipo 3, «hubiera» también puede usarse en lugar de «habría» en la segunda parte."}, "vocabulario": {"explicacion": "Estas son las palabras que vamos a revisar. A la izquierda, cómo se dice en español; a la derecha 🇺🇸, en inglés.", "items": [{"palabra": "quedarse", "traduccion": "to stay (lodge)", "nota": "Para hablar de alojamiento se usa **quedarse**. «Stay» no es «estar». Ojo con «donde te vas a quedar».", "ejemplos": [{"texto": "¿Dónde te vas a quedar en la luna de miel?", "traduccion": "Where are you going to stay on your honeymoon?", "audio": "audio/vocabulario/269c4b03af3f.mp3"}, {"texto": "Nos quedamos en un hostal muy barato.", "traduccion": "We stayed in a very cheap hostel.", "audio": "audio/vocabulario/3f4ebb4cb394.mp3"}], "audio": "audio/vocabulario/f11b6fe8b1d4.mp3", "quien": "Marta"}, {"palabra": "recientemente", "traduccion": "recently", "nota": "Es un adverbio más formal que «hace poco». Suele ir con el indefinido porque habla de algo ya terminado.", "ejemplos": [{"texto": "Estuve en Praga recientemente.", "traduccion": "I was in Prague recently.", "audio": "audio/vocabulario/747c1e458047.mp3"}, {"texto": "Recientemente cambié de trabajo.", "traduccion": "I recently changed jobs.", "audio": "audio/vocabulario/52c3d2291341.mp3"}], "audio": "audio/vocabulario/f56a9985da68.mp3", "quien": "Lucía"}, {"palabra": "reservar con mucha antelación", "traduccion": "to book well in advance", "nota": "**Antelación** significa «con tiempo antes». No confundir con «anticipation» (expectativa). Se dice «con antelación», no «en antelación».", "ejemplos": [{"texto": "Tienes que reservar con mucha antelación.", "traduccion": "You have to book well in advance.", "audio": "audio/vocabulario/f3f15019cac7.mp3"}, {"texto": "Compra los billetes con antelación.", "traduccion": "Buy the tickets in advance.", "audio": "audio/vocabulario/edce0bc50e62.mp3"}], "audio": "audio/vocabulario/392c2949ee7d.mp3", "quien": "Marta"}, {"palabra": "viaje de solo ida / de la madrugada", "traduccion": "one-way trip / early-morning (flight)", "nota": "«Solo ida» es «one-way». **La madrugada** son las horas entre la medianoche y el amanecer, no es «la mañana».", "ejemplos": [{"texto": "Será un viaje de solo ida a Praga.", "traduccion": "It will be a one-way trip to Prague.", "audio": "audio/vocabulario/fa85a17892de.mp3"}, {"texto": "Los vuelos baratos suelen ser de la madrugada.", "traduccion": "Cheap flights are usually in the early morning.", "audio": "audio/vocabulario/84f2a24f0a95.mp3"}], "audio": "audio/vocabulario/4742215f93a9.mp3", "quien": "Lucía"}, {"palabra": "trasladarse", "traduccion": "to get around / to travel (from place to place)", "nota": "No significa «translate» (traducir). Se usa para moverse de un lugar a otro, como en «trasladarte dentro de un país».", "ejemplos": [{"texto": "Para trasladarte dentro de un país, usa los viajes compartidos.", "traduccion": "To get around within a country, use ride-sharing.", "audio": "audio/vocabulario/d10763f620b0.mp3"}, {"texto": "Me traslado al trabajo en autobús.", "traduccion": "I get to work by bus.", "audio": "audio/vocabulario/100a1ad694d8.mp3"}], "audio": "audio/vocabulario/130a1cd7081f.mp3", "quien": "Marta"}, {"palabra": "testigo", "traduccion": "witness (best man / maid of honor, as signer)", "nota": "En una boda civil, el **testigo** firma el acta. Es una palabra masculina o femenina según la persona: «el testigo», «la testigo». «Es un honor» expresa agradecimiento.", "ejemplos": [{"texto": "Soy la testigo más feliz del mundo.", "traduccion": "I'm the happiest witness in the world.", "audio": "audio/vocabulario/b7138abe2479.mp3"}, {"texto": "¡Es un honor ser tu testigo!", "traduccion": "It's an honor to be your witness!", "audio": "audio/vocabulario/ea1a0eabd3d2.mp3"}], "audio": "audio/vocabulario/0c02cf33dc56.mp3", "quien": "Lucía"}, {"palabra": "estar enamorado de", "traduccion": "to be in love with", "nota": "Se usa la preposición **de**, no «en». «Amor a primera vista» lleva **a**, no «at».", "ejemplos": [{"texto": "Yo al principio no estaba enamorada de Antonio.", "traduccion": "At first I wasn't in love with Antonio.", "audio": "audio/vocabulario/1c776e956fc0.mp3"}, {"texto": "No fue amor a primera vista.", "traduccion": "It wasn't love at first sight.", "audio": "audio/vocabulario/f903393c2128.mp3"}], "audio": "audio/vocabulario/56643e28c0f6.mp3", "quien": "Marta"}, {"palabra": "llamar la atención", "traduccion": "to appeal to / to catch one's eye", "nota": "Aquí no es «llamar la atención» como «to call attention», sino «gustar, interesar». También puede significar «regañar», según el contexto.", "ejemplos": [{"texto": "Eso no me llama la atención en un hombre.", "traduccion": "That doesn't appeal to me in a man.", "audio": "audio/vocabulario/3413b29981a9.mp3"}, {"texto": "Esa casa me llamó la atención.", "traduccion": "That house caught my eye.", "audio": "audio/vocabulario/c4db67414d0e.mp3"}], "audio": "audio/vocabulario/582e816c9ca2.mp3", "quien": "Lucía"}, {"palabra": "de repente", "traduccion": "suddenly", "nota": "No tiene relación con «repent». Se usa para un cambio inesperado y va con el indefinido.", "ejemplos": [{"texto": "De repente algo pasó.", "traduccion": "Suddenly something happened.", "audio": "audio/vocabulario/d4a715b98b4d.mp3"}, {"texto": "De repente se fue la luz.", "traduccion": "Suddenly the power went out.", "audio": "audio/vocabulario/89bb8430fc53.mp3"}], "audio": "audio/vocabulario/538ab761b3e9.mp3", "quien": "Marta"}, {"palabra": "prender la luz / acomodar las cosas", "traduccion": "to turn on the light / to sort things out", "nota": "En Latinoamérica es común **prender** la luz (en España, «encender»). **Acomodar** significa poner en orden, también en sentido figurado.", "ejemplos": [{"texto": "Tuve que pararme y prender la luz.", "traduccion": "I had to get up and turn on the light.", "audio": "audio/vocabulario/a1acbef94aec.mp3"}, {"texto": "Quería acomodar un poco las cosas.", "traduccion": "He wanted to sort things out a bit.", "audio": "audio/vocabulario/54f6ba997315.mp3"}], "audio": "audio/vocabulario/7564dcff9eee.mp3", "quien": "Lucía"}, {"palabra": "darse cuenta de", "traduccion": "to realize", "nota": "No se dice «realizar» en este sentido: «realizar» significa llevar a cabo algo. Siempre con **de**.", "ejemplos": [{"texto": "Con Antonio me di cuenta de esto.", "traduccion": "With Antonio I realized this.", "audio": "audio/vocabulario/f983c4766b04.mp3"}, {"texto": "¿Te diste cuenta de la hora?", "traduccion": "Did you realize what time it was?", "audio": "audio/vocabulario/957741083f74.mp3"}], "audio": "audio/vocabulario/3279da24ace7.mp3", "quien": "Marta"}, {"palabra": "arrepentimiento", "traduccion": "regret", "nota": "Es un falso amigo de «repentance». Normalmente significa «regret». El verbo es **arrepentirse**.", "ejemplos": [{"texto": "No tengo arrepentimiento.", "traduccion": "I have no regrets.", "audio": "audio/vocabulario/88ccb7fec6c6.mp3"}, {"texto": "Me arrepiento de no haber viajado más.", "traduccion": "I regret not having traveled more.", "audio": "audio/vocabulario/763e5e190270.mp3"}], "audio": "audio/vocabulario/0ec4747fdb87.mp3", "quien": "Lucía"}]}, "palabras_clave": ["quedar", "recientemente", "preferiría", "antelación", "ida", "madrugada", "alojamientos", "gasolina", "trasladarte", "testigo", "honor", "enamorada", "repente", "rincón", "pared", "prender", "acomodar", "perdonar", "arrepentimiento", "balance"], "preguntas": [{"pregunta": "Si pudieras hacer un viaje a cualquier lugar, ¿adónde irías y por qué?", "apoyo": "Si pudiera viajar a…, iría a… / Me encantaría… porque…"}, {"pregunta": "Si tuvieras que reservar un hotel hoy, ¿qué buscarías?", "apoyo": "Si tuviera que reservar…, buscaría… / No sería…"}, {"pregunta": "¿Qué habría pasado en tu vida si no hubieras estudiado español?", "apoyo": "Si no hubiera estudiado español, no habría… / Habría…"}, {"pregunta": "Cuéntame cómo conociste a una persona importante en tu vida. ¿Cómo era al principio?", "apoyo": "Un día conocí a… / Era muy… / De repente…"}, {"pregunta": "¿Hubo un momento que lo cambió todo para ti?", "apoyo": "Fue cuando… / Si eso no hubiera pasado, no habría…"}, {"pregunta": "¿Qué consejos de viaje le darías a un amigo que va a tu país?", "apoyo": "Te recomendaría… / Tienes que… / Cuando llegues…"}, {"pregunta": "¿Hay algo de tu pasado de lo que no tengas arrepentimiento? ¿Por qué?", "apoyo": "No tengo arrepentimiento de… / Todo me llevó a… / Me di cuenta de…"}], "rasgos_profesor": {"marta": "Marta\n32 años, valenciana, ingeniera, pelo castaño corto, camiseta blanca y vaqueros, voz cálida y tranquila, muy práctica y cariñosa.", "lucia": "Lucía\n30 años, valenciana, profesora de baile, melena larga y rizada, vestido de verano amarillo, voz alegre y expresiva, sincera y soñadora."}, "idioma": "es", "lengua_estudiante": {"nombre": "inglés", "bandera": "🇺🇸"}, "vocabulario_profesor": ["donde te vas a quedar", "es muy tranquilo alla", "yo preferiría", "si tuvieras que pagar por un hotel Viena no seria una ciudad que te recomendaría", "tienes que reservar con mucha antelación", "viaje de solo ida", "de la madrugada", "alojamientos mas baratos", "ellos pagan la gasolina", "que podrias encontrar", "para trasladarte dentro de un pais", "cuando compres", "la boda donde firman", "soy la testigo", "es un honor", "recientemente", "yo al principio no estaba enamorada", "eso no me llama la atencion en un hombre", "de repente algo paso", "no fue amor a primera vista", "cuando te obsesionas", "tiene que haber un balance", "me di cuenta de esto", "fuimos los unicos bailando como locos", "no quiero que mi clase nos vea", "en la pared habia un rincón", "fue solo un beso", "tuve que pararme", "prender la luz y decirle que se fuera", "si esto no hubiera pasado no habria salido con Antonio", "y si no hubiera salidos con Antonio no habria conectado con el", "el queria acomodar un poco las cosas", "no puedes perdonar todo", "no tengo arrepentimiento", "el seria la ultima persona que lo haria", "lo he hecho tambien", "es la primera vez que..."], "voces": {"marta": {"id": "kwNLkNjbQHMw9YUFZsHI", "nombre": "Alejandra", "motivo": "Voz peninsular nativa, cálida y adecuada para explicar con calma; encaja con una Marta práctica y cariñosa. Es de edad media, algo mayor que 32 años, pero es la voz peninsular más cálida y tranquila disponible."}, "lucia": {"id": "3xo8vOwxfBdazUIbWODB", "nombre": "Esther - Spain", "motivo": "Voz peninsular joven, divertida, cálida y entusiasta, que pega con una Lucía alegre, expresiva y soñadora de 30 años. Es distinta de la de Marta."}}};
+const UI = Object.assign({"lang":"es","tts":"es-US","tag":"Español","tema":"Cambiar tema","escuchar":"Escuchar","todo":"▶ Reproducir todo","solo":"▶ Solo habla {n}","elige2":"Elige un modo. En «Solo habla {a}» tú eres {b}; en «Solo habla {b}» tú eres {a}.","eligeN":"Elige un modo. En «Solo habla…» tú dices las frases de los demás.","vocab_titulo":"Vocabulario para revisar","bandera":"","estructuras":"Estructuras clave","ahora":"Ahora tú","detenido":"Detenido.","detener":"■ Detener","frase_habla":"Frase {i} de {n} · Habla <b>{p}</b>","turno_lbl":"🎤 ¡Tu turno! Lee la frase de {p}","turno_st":"Frase {i} de {n} · <b>Tu turno</b> (eres {p})","fin":"¡Excelente! Conversación terminada. Puedes repetirla cuando quieras.","sel":"✂️ Ocultado selectivo","sel_on":"✅ Terminar ocultado","sel_ayuda":"Haz clic en las palabras que quieras ocultar. Otro clic las vuelve a mostrar.","sel_limpiar":"↺ Mostrar todas las palabras","ocultar":"🙈 Ocultar diálogo de {n}","mostrar":"👁 Mostrar diálogo de {n}","ver_frase":"Ver esta frase","tapar_frase":"Ocultar esta frase","palabra":"Toca una palabra para escucharla","mic":"Pronunciar","escuchando":"🎤 Escuchando… habla ahora","te_entendi":"Te entendí","excelente":"¡Excelente pronunciación!","bien":"¡Muy bien! Casi perfecto","regular":"¡Bien! Repite las palabras en rojo","mal":"Inténtalo otra vez","no_oido":"No te escuché. Pulsa 🎤 y habla cerca del micrófono.","no_mic":"Permite el uso del micrófono para practicar la pronunciación.","no_soporte":"🎤 Para practicar la pronunciación abre esta página en Google Chrome o Microsoft Edge.","no_soporte_ios":"🎤 En iPhone y iPad la práctica de pronunciación funciona en Safari con el Dictado activado (Ajustes › General › Teclado › Activar Dictado).","no_dictado":"Activa el Dictado/Siri en tu dispositivo (Ajustes › General › Teclado › Activar Dictado) y permite el micrófono.","evaluar":"Evaluar mi pronunciación","practica":"Practica la pronunciación","practica_sub":"Escucha cada palabra 🔊 y luego dila tú 🎤","vel":"Velocidad","v_normal":"Normal","v_lento":"Lento","v_muy":"Muy lento"}, {"lang": "es", "tts": "es-US", "tag": "Español", "tema": "Cambiar tema", "escuchar": "Escuchar", "todo": "▶ Reproducir todo", "solo": "▶ Solo habla {n}", "elige2": "Elige un modo. En «Solo habla {a}» tú eres {b}; en «Solo habla {b}» tú eres {a}.", "eligeN": "Elige un modo. En «Solo habla…» tú dices las frases de los demás.", "vocab_titulo": "Vocabulario para revisar", "estructuras": "Estructuras clave", "ahora": "Ahora tú", "detenido": "Detenido.", "detener": "■ Detener", "frase_habla": "Frase {i} de {n} · Habla <b>{p}</b>", "turno_lbl": "🎤 ¡Tu turno! Lee la frase de {p}", "turno_st": "Frase {i} de {n} · <b>Tu turno</b> (eres {p})", "fin": "¡Excelente! Conversación terminada. Puedes repetirla cuando quieras.", "sel": "✂️ Ocultado selectivo", "sel_on": "✅ Terminar ocultado", "sel_ayuda": "Haz clic en las palabras que quieras ocultar. Otro clic las vuelve a mostrar.", "sel_limpiar": "↺ Mostrar todas las palabras", "ocultar": "🙈 Ocultar diálogo de {n}", "mostrar": "👁 Mostrar diálogo de {n}", "ver_frase": "Ver esta frase", "tapar_frase": "Ocultar esta frase", "palabra": "Toca una palabra para escucharla", "mic": "Pronunciar", "escuchando": "🎤 Escuchando… habla ahora", "te_entendi": "Te entendí", "excelente": "¡Excelente pronunciación!", "bien": "¡Muy bien! Casi perfecto", "regular": "¡Bien! Repite las palabras en rojo", "mal": "Inténtalo otra vez", "no_oido": "No te escuché. Pulsa 🎤 y habla cerca del micrófono.", "no_mic": "Permite el uso del micrófono para practicar la pronunciación.", "no_soporte": "🎤 Para practicar la pronunciación abre esta página en Google Chrome o Microsoft Edge.", "no_soporte_ios": "🎤 En iPhone y iPad la práctica de pronunciación funciona en Safari con el Dictado activado (Ajustes › General › Teclado › Activar Dictado).", "no_dictado": "Activa el Dictado/Siri en tu dispositivo (Ajustes › General › Teclado › Activar Dictado) y permite el micrófono.", "evaluar": "Evaluar mi pronunciación", "practica": "Practica la pronunciación", "practica_sub": "Escucha cada palabra 🔊 y luego dila tú 🎤", "vel": "Velocidad", "v_normal": "Normal", "v_lento": "Lento", "v_muy": "Muy lento", "tr_etiqueta": "EN", "bandera": "🇺🇸"} || {});
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ES_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Safari (iPhone, iPad y Mac) solo deja sonar por código un audio que ya se activó con un toque.
+// Con el primer toque en la página activamos todos los audios del diálogo (sin que suenen),
+// así «Reproducir todo» y los turnos pueden pasar de una frase a otra solos.
+const AUDIOS_TODOS = [];
+function desbloquearAudios(){
+  AUDIOS_TODOS.forEach(a => { try { if (a.paused) { const p = a.play(); a.pause(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} });
+  try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+}
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, function f(){
+  desbloquearAudios(); ['touchend', 'click', 'keydown'].forEach(x => document.removeEventListener(x, f, true));
+}, true));
+const T = (k, v = {}) => UI[k].replace(/\{(\w+)\}/g, (_, x) => (v[x] != null ? v[x] : ''));
+
+(function(){
+  const L = LECCION, app = document.getElementById('app');
+  const esc = s => String(s != null ? s : '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // **negrita** en los textos de estructuras
+  const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+  // Personajes: color p1/p2/p3 y lado izquierda/derecha
+  const PJ = {};
+  L.personajes.forEach((p, i) => { PJ[p.id] = Object.assign({k: (i % 3) + 1, lado: i % 2 === 0 ? 'izq' : 'der'}, p); });
+  const nombreCorto = p => (p.nombre || '').split(' ')[0];
+
+  // ---------- Cabecera ----------
+  const elencoTxt = p => `<b>${esc(p.nombre)}</b> · ${esc(p.edad)} · ${esc(p.descripcion)}`;
+  let html = `
+  <section class="hero">
+    ${(L.portada && L.portada.imagen) ? `<img src="${L.portada.imagen}" alt="${esc(L.portada.alt)}">` : ''}
+    <div class="txt">
+      <span class="tag">${esc(UI.tag)} ${esc(L.nivel)} · ${esc(L.objetivo_gramatical)}</span>
+      <h1>${esc(L.titulo)}</h1>
+      <p class="sub">${esc(L.contexto)}</p>
+      <div class="cast">${Object.values(PJ).map(p => `<span class="c${p.k}">${elencoTxt(p)}</span>`).join('')}</div>
+    </div>
+  </section>`;
+
+  L.dialogos.forEach((d, di) => {
+    const hablan = Object.values(PJ).filter(p => d.lineas.some(l => l.personaje === p.id));
+    html += `<section class="dlg" data-d="${di}">
+      ${L.dialogos.length > 1 ? `<h2>${di + 1}. ${esc(d.titulo)}</h2>` : ''}
+      <div class="controls">
+        <button class="b mode" data-mode="all">${esc(UI.todo)}</button>
+        ${hablan.map(p => `<button class="b mode k${p.k}" data-mode="${esc(p.id)}">${esc(T('solo', {n: nombreCorto(p)}))}</button>`).join('')}
+        <div class="hidebar">${hablan.map(p => `<button type="button" class="hidebtn k${p.k}" data-pj="${esc(p.id)}" aria-pressed="false">${esc(T('ocultar', {n: nombreCorto(p)}))}</button>`).join('')}
+          <button type="button" class="hidebtn selbtn" aria-pressed="false">${esc(UI.sel)}</button>
+          <button type="button" class="hidebtn limpiarbtn">${esc(UI.sel_limpiar)}</button></div>
+        <div class="speed" role="group" aria-label="${esc(UI.vel)}">🐢 ${esc(UI.vel)}:
+          <button type="button" data-rate="1">${esc(UI.v_normal)}</button>
+          <button type="button" data-rate="0.8">${esc(UI.v_lento)}</button>
+          <button type="button" data-rate="0.65">${esc(UI.v_muy)}</button>
+        </div>
+        ${SR ? `<label class="evalturno"><input type="checkbox" class="evalchk"> 🎤 ${esc(UI.evaluar)}</label>` : ''}
+        <div class="status">${hablan.length === 2
+          ? esc(T('elige2', {a: nombreCorto(hablan[0]), b: nombreCorto(hablan[1])}))
+          : esc(UI.eligeN)}</div>
+      </div>
+      <div class="chat"></div>
+    </section>`;
+  });
+
+  // Palabras clave para practicar (únicas, en orden de aparición)
+  const PRACT = [];
+  { const vistos = new Set();
+    L.dialogos.forEach((d, di) => d.lineas.forEach((ln, li) => (ln.palabras || []).forEach((p, k) => {
+      if (!p.c) return;
+      const n = p.t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+      const key = n.toLowerCase();
+      if (n && !vistos.has(key)) { vistos.add(key); PRACT.push({n, di, li, k}); }
+    }))); }
+  if (PRACT.length) {
+    html += `<h2>${esc(UI.practica)}</h2><p class="sub" style="margin:-6px 0 12px">${esc(UI.practica_sub)}</p>
+      <div class="chips">${PRACT.map((x, j) => `<span class="chip" data-j="${j}">${esc(x.n)}
+        <button class="oir" type="button" aria-label="${esc(UI.escuchar)}">🔊</button>
+        ${SR ? `<button class="mic" type="button" aria-label="${esc(UI.mic)}">🎤</button>` : ''}<span class="nota"></span></span>`).join('')}</div>
+      ${SR ? '' : `<div class="aviso-voz">${esc(UI.no_soporte)}</div>`}`;
+  }
+
+  // Sección final: vocabulario para revisar (nuevo formato o formato antiguo hecho a mano)
+  const VOC = L.vocabulario ? {explicacion: L.vocabulario.explicacion, items: (L.vocabulario.items || []).map(v => ({
+                  p: v.palabra, t: v.traduccion, nota: v.nota, a: v.audio, quien: v.quien,
+                  ej: (v.ejemplos || []).map(x => ({p: x.texto, t: x.traduccion, a: x.audio}))}))}
+            : (L.estructuras && L.estructuras.vocab) ? {explicacion: L.estructuras.explicacion, items: L.estructuras.vocab.map(v => ({
+                  p: v.es, t: v.pt, nota: v.nota, ej: (v.ejemplos || []).map(x => ({p: x.es, t: x.pt}))})), bandera: '🇧🇷'}
+            : null;
+  if (VOC && VOC.items.length) {
+    const B = VOC.bandera || UI.bandera || '';
+    html += `<h2>${esc(UI.vocab_titulo)}</h2>
+      ${VOC.explicacion ? `<p class="sub" style="margin:-6px 0 12px">${neg(VOC.explicacion)}</p>` : ''}
+      <div class="vocab">${VOC.items.map((v, i) => `<div class="card vcard">
+        <div class="vhead"><span class="vnum">${i + 1}</span><span class="ves">${esc(v.p)}</span>
+          <button class="voir" type="button" data-say="${esc(v.p)}" data-vi="${i}" aria-label="${esc(UI.escuchar)}">🔊</button>
+          <span class="vpt">${B} ${esc(v.t)}</span>${v.quien ? `<span class="vvoz">🎙 ${esc(v.quien)}</span>` : ''}</div>
+        ${v.nota ? `<p class="vnota">${neg(v.nota)}</p>` : ''}
+        <ul class="vex">${v.ej.map((x, j) => `<li><span class="xes">${esc(x.p)} <button class="voir" type="button" data-say="${esc(x.p)}" data-vi="${i}" data-ej="${j}" aria-label="${esc(UI.escuchar)}">🔊</button></span><span class="xpt">${B} ${esc(x.t)}</span></li>`).join('')}</ul>
+      </div>`).join('')}</div>`;
+  }
+
+  if (L.estructuras && L.estructuras.puntos) {
+    const E = L.estructuras;
+    html += `<h2>${esc(UI.estructuras)}</h2><div class="card">
+      ${E.explicacion ? `<p style="margin:0 0 8px">${neg(E.explicacion)}</p>` : ''}
+      <ul>${(E.puntos || []).map(p => `<li><b>${esc(p.titulo)}:</b> ${esc(p.ejemplos)}</li>`).join('')}</ul>
+      ${E.nota ? `<p style="margin:14px 0 0"><i>${esc(E.nota)}</i></p>` : ''}
+    </div>`;
+  }
+  if (L.preguntas && L.preguntas.length) {
+    html += `<h2>${esc(UI.ahora)}</h2><div class="card"><ol class="q">
+      ${L.preguntas.map(q => `<li>${esc(q.pregunta)}${q.apoyo ? ` <small>${esc(q.apoyo)}</small>` : ''}</li>`).join('')}
+    </ol></div>`;
+  }
+  app.innerHTML = html;
+
+  // ---------- Reproducción (un controlador para toda la página) ----------
+  let vocesES = [];
+  const cargarVoces = () => { vocesES = (speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith(UI.lang)); };
+  if (window.speechSynthesis) { cargarVoces(); speechSynthesis.onvoiceschanged = cargarVoces; }
+
+  let current = null, currentBtn = null, run = 0, activo = null, timer = null;
+  const todas = [];   // [{sec, msgs, lineas, audios, modeBtns, statusEl}]
+
+  function stopAudio(){
+    if (current) { if (current.pause) { current.pause(); current.currentTime = 0; } }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (currentBtn) { currentBtn.classList.remove('on'); currentBtn.textContent = '🔊'; }
+    current = null; currentBtn = null;
+  }
+  function clearMarks(){
+    todas.forEach(D => D.msgs.forEach(m => { m.classList.remove('now', 'turn'); m.querySelectorAll('.turnbar,.turnlbl').forEach(x => x.remove()); }));
+  }
+  function stopAll(){
+    run++; clearTimeout(timer); stopAudio(); clearMarks(); limpiarPalabras(); activo = null;
+    try { if (recActual) recActual.abort(); } catch (e) {}
+    document.querySelectorAll('.mic.rec').forEach(b => b.classList.remove('rec'));
+    todas.forEach(D => D.modeBtns.forEach(b => { b.classList.remove('active'); b.textContent = D.labels[b.dataset.mode]; }));
+  }
+  // ======== Reconocimiento de voz y puntuación ========
+  let recActual = null;
+  const normTxt = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+                        .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  function lev(a, b){
+    const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+    let prev = Array.from({length: n + 1}, (_, j) => j);
+    for (let i = 1; i <= m; i++){
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  const parecido = (a, b) => { const s = 1 - lev(a, b) / Math.max(a.length, b.length, 1); return s < 0.5 ? 0 : s * s; };
+  // Alinea las palabras esperadas con las oídas (programación dinámica) y da una nota a cada una
+  function puntuar(esperado, oido){
+    const E = esperado.map(normTxt).map(x => x.replace(/\s/g, '')), O = normTxt(oido).split(' ').filter(Boolean);
+    const m = E.length, n = O.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+      dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + (E[i - 1] ? parecido(E[i - 1], O[j - 1]) : 1));
+    const notas = new Array(m).fill(0);
+    let i = m, j = n;
+    while (i > 0 && j > 0){
+      const s = E[i - 1] ? parecido(E[i - 1], O[j - 1]) : 1;
+      if (dp[i][j] === dp[i - 1][j - 1] + s && s > 0){ notas[i - 1] = s; i--; j--; }
+      else if (dp[i][j] === dp[i - 1][j]) i--; else j--;
+    }
+    E.forEach((e, k) => { if (!e) notas[k] = 1; });   // signos sueltos: no cuentan en contra
+    const validas = E.filter(Boolean).length || 1;
+    const total = notas.reduce((a, b, k) => a + (E[k] ? b : 0), 0);
+    let pts = Math.round(100 * total / validas);
+    const extra = Math.max(0, n - validas); pts = Math.max(0, pts - extra * 3);
+    return {pts, notas};
+  }
+  const colorNota = p => p >= 90 ? '#2f9e6b' : p >= 75 ? '#5aa84f' : p >= 50 ? '#e08a28' : '#d64545';
+  const textoNota = p => p >= 90 ? UI.excelente : p >= 75 ? UI.bien : p >= 50 ? UI.regular : UI.mal;
+  function escuchar(esperado){
+    return new Promise(res => {
+      if (!SR) return res({error: 'soporte'});
+      try { if (recActual) recActual.abort(); } catch (e) {}
+      const r = new SR(); recActual = r;
+      r.lang = UI.tts; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+      let hecho = false;
+      const limite = setTimeout(() => { if (!hecho){ hecho = true; try { r.abort(); } catch (e) {} res({error: 'no-speech'}); } }, 12000);
+      r.onresult = ev => {
+        clearTimeout(limite);
+        const alts = Array.from(ev.results[0]).map(a => a.transcript);
+        let mejor = null;
+        alts.forEach(a => { const p = puntuar(esperado, a); if (!mejor || p.pts > mejor.pts) mejor = Object.assign(p, {oido: a}); });
+        hecho = true; res(mejor);
+      };
+      r.onerror = ev => { clearTimeout(limite); if (!hecho){ hecho = true; res({error: ev.error}); } };
+      r.onend = () => { if (!hecho){ hecho = true; res({error: 'no-speech'}); } recActual = null; };
+      try { r.start(); } catch (e) { hecho = true; res({error: 'start'}); }
+    });
+  }
+  function tokensDe(ln){ return ln.texto.split(/\s+/).filter(Boolean).map(tok => /\d/.test(tok) ? tok.replace(/[^\d]+/g, ' ').trim() : tok); }
+  function mostrarResultado(m, wordEls, r){
+    m.querySelectorAll('.eval').forEach(x => x.remove());
+    wordEls.forEach(w => w.classList.remove('ok', 'meh', 'bad'));
+    const box = document.createElement('div'); box.className = 'eval';
+    if (r.error){
+      box.innerHTML = '<span class="msg2"></span>';
+      box.querySelector('.msg2').textContent = r.error === 'service-not-allowed' ? UI.no_dictado : r.error === 'not-allowed' ? UI.no_mic : r.error === 'soporte' ? (ES_IOS ? UI.no_soporte_ios : UI.no_soporte) : UI.no_oido;
+    } else {
+      r.notas.forEach((s, k) => { if (wordEls[k]) wordEls[k].classList.add(s >= 0.8 ? 'ok' : s >= 0.6 ? 'meh' : 'bad'); });
+      box.innerHTML = '<span class="pts"></span><span class="msg2"><b></b><span class="oido"></span></span>';
+      box.querySelector('.pts').textContent = r.pts; box.querySelector('.pts').style.background = colorNota(r.pts);
+      box.querySelector('b').textContent = textoNota(r.pts);
+      box.querySelector('.oido').textContent = UI.te_entendi + ': «' + r.oido + '»';
+    }
+    m.appendChild(box);
+  }
+  async function evaluarLinea(D, i, boton){
+    const ln = D.lineas[i], m = D.msgs[i], ws = [...m.querySelectorAll('.w')];
+    if (boton) { boton.classList.add('rec'); boton.title = UI.escuchando; }
+    D.statusEl.textContent = UI.escuchando;
+    const r = await escuchar(tokensDe(ln));
+    if (boton) { boton.classList.remove('rec'); boton.title = UI.mic; }
+    D.statusEl.textContent = '';
+    mostrarResultado(m, ws, r);
+    return r;
+  }
+
+  function hablarTTS(ln){
+    return new Promise(res => {
+      if (!window.speechSynthesis) return res();
+      const u = new SpeechSynthesisUtterance(ln.texto);
+      u.lang = UI.tts; u.rate = 0.95 * RATE;
+      const p = PJ[ln.personaje] || {};
+      if (vocesES.length) u.voice = vocesES[(p.k - 1) % vocesES.length];
+      u.pitch = p.genero === 'masculino' ? 0.85 : 1.15;
+      u.onend = u.onerror = () => res();
+      current = {}; speechSynthesis.speak(u);
+    });
+  }
+  function playOne(D, i, btn){
+    const same = currentBtn === btn; stopAudio(); if (same) return Promise.resolve();
+    currentBtn = btn; btn.classList.add('on'); btn.textContent = '⏸';
+    const fin = () => { if (currentBtn === btn) stopAudio(); };
+    const a = D.audios[i];
+    if (!a) return hablarTTS(D.lineas[i]).then(fin);
+    a.currentTime = 0; a.preservesPitch = true; a.playbackRate = RATE; current = a;
+    seguirPalabras(D, i, a);
+    return new Promise(res => {
+      a.onended = () => { if (current === a) fin(); limpiarPalabras(); res(); };
+      a.play().catch(res);
+    });
+  }
+
+  // ---- Palabras: resaltado mientras suena y reproducción de una sola palabra ----
+  function limpiarPalabras(){ document.querySelectorAll('.w.wnow').forEach(x => x.classList.remove('wnow')); }
+  function seguirPalabras(D, i, a){
+    const pal = D.lineas[i].palabras; if (!pal) return;
+    const ws = D.msgs[i] ? D.msgs[i].querySelectorAll('.w') : [];
+    const paso = () => {
+      if (current !== a || a.paused || a.ended) { ws.forEach(x => x.classList.remove('wnow')); return; }
+      const t = a.currentTime;
+      pal.forEach((p, k) => { if (ws[k]) ws[k].classList.toggle('wnow', p.s != null && t >= p.s && t < p.e + 0.05); });
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+  function hablarPalabraTTS(texto, el){
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(texto.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''));
+    u.lang = UI.tts; u.rate = 0.9 * RATE;
+    el.classList.add('wnow'); u.onend = u.onerror = () => el.classList.remove('wnow');
+    current = {}; speechSynthesis.speak(u);
+  }
+  let tapar = () => {};
+  const audiosPalabra = {};
+  function playWord(D, i, k, el){
+    const p = (D.lineas[i].palabras || [])[k], a = D.audios[i];
+    if (p && p.a){   // grabación propia de la palabra (palabras clave y artículos)
+      const ap = audiosPalabra[p.a] || (audiosPalabra[p.a] = new Audio(p.a));
+      ap.currentTime = 0; ap.preservesPitch = true; ap.playbackRate = RATE; current = ap;
+      el.classList.add('wnow');
+      ap.onended = ap.onpause = () => el.classList.remove('wnow');
+      ap.play().catch(() => el.classList.remove('wnow'));
+      return;
+    }
+    if (!a || !p || p.s == null) return hablarPalabraTTS(el.textContent, el);
+    const ini = Math.max(0, p.s - 0.04), finT = p.e + 0.08;
+    a.preservesPitch = true; a.playbackRate = RATE; current = a;
+    const arrancar = () => {
+      a.currentTime = ini; el.classList.add('wnow');
+      a.play().catch(() => {});
+      const vigila = () => {
+        if (current !== a || a.paused) { el.classList.remove('wnow'); return; }
+        if (a.currentTime >= finT) { a.pause(); el.classList.remove('wnow'); current = null; return; }
+        requestAnimationFrame(vigila);
+      };
+      requestAnimationFrame(vigila);
+    };
+    if (a.readyState >= 1) arrancar(); else a.addEventListener('loadedmetadata', arrancar, {once: true});
+  }
+  let RATE = 1;
+  try { const g = parseFloat(localStorage.getItem('velocidad_audio')); if (g > 0) RATE = g; } catch (e) {}
+  function aplicarVelocidad(r){
+    RATE = r;
+    try { localStorage.setItem('velocidad_audio', String(r)); } catch (e) {}
+    document.querySelectorAll('.speed button').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.rate) === r)));
+    if (current && current.pause) current.playbackRate = r;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.speed button'); if (b) aplicarVelocidad(parseFloat(b.dataset.rate));
+  });
+  const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  function pauseFor(D, i){
+    const a = D.audios[i], d = a ? a.duration : NaN;
+    const base = (isFinite(d) && d > 0 ? d : D.lineas[i].texto.split(/\s+/).length * 0.45) / RATE;
+    return Math.max(3500, Math.round(base * 2000 + 1500));
+  }
+
+  async function start(D, m){
+    const was = activo; stopAll();
+    if (was === D.idx + ':' + m) { D.statusEl.textContent = UI.detenido; return; }
+    activo = D.idx + ':' + m; const myRun = run;
+    const btn = D.modeBtns.find(b => b.dataset.mode === m);
+    btn.classList.add('active'); btn.textContent = UI.detener;
+    for (let i = 0; i < D.lineas.length; i++){
+      if (run !== myRun) return;
+      const l = D.lineas[i], el = D.msgs[i], nom = nombreCorto(PJ[l.personaje] || {nombre: l.personaje});
+      clearMarks();
+      el.scrollIntoView({behavior: 'smooth', block: 'center'});
+      if (m === 'all' || l.personaje === m){
+        el.classList.add('now');
+        D.statusEl.innerHTML = T('frase_habla', {i: i + 1, n: D.lineas.length, p: esc(nom)});
+        await playOne(D, i, el.querySelector('.play'));
+        if (run !== myRun) return;
+        await wait(m === 'all' ? 600 : 400);
+      } else {
+        const ms = pauseFor(D, i);
+        el.classList.add('turn');
+        const lbl = document.createElement('div'); lbl.className = 'turnlbl'; lbl.textContent = T('turno_lbl', {p: nom});
+        const bar = document.createElement('div'); bar.className = 'turnbar'; bar.innerHTML = '<i></i>';
+        el.append(lbl, bar);
+        D.statusEl.innerHTML = T('turno_st', {i: i + 1, n: D.lineas.length, p: esc(nom)});
+        const fill = bar.firstChild;
+        const evalOn = SR && !!(D.sec.querySelector('.evalchk') || {}).checked;
+        if (evalOn){
+          bar.remove();
+          const r = await evaluarLinea(D, i, el.querySelector('.mic'));
+          if (run !== myRun) return;
+          await wait(r.error ? 1200 : 2200);
+        } else {
+          requestAnimationFrame(() => { fill.style.transition = 'width ' + ms + 'ms linear'; fill.style.width = '100%'; });
+          await wait(ms);
+        }
+      }
+    }
+    if (run === myRun){ stopAll(); D.statusEl.textContent = UI.fin; }
+  }
+
+  document.querySelectorAll('section.dlg').forEach(sec => {
+    const idx = +sec.dataset.d, d = L.dialogos[idx], chat = sec.querySelector('.chat');
+    const D = {idx, sec, lineas: d.lineas, statusEl: sec.querySelector('.status'),
+               modeBtns: [...sec.querySelectorAll('.mode')], labels: {}};
+    D.modeBtns.forEach(b => D.labels[b.dataset.mode] = b.textContent);
+    D.audios = d.lineas.map(l => { if (!l.audio) return null; const a = new Audio(l.audio); a.preload = 'auto'; a.setAttribute('playsinline', ''); AUDIOS_TODOS.push(a); return a; });
+    D.msgs = d.lineas.map((l, i) => {
+      const p = PJ[l.personaje] || {k: 1, lado: 'izq', nombre: l.personaje};
+      const m = document.createElement('div'); m.className = 'msg p' + p.k + ' ' + p.lado;
+      m.innerHTML = '<div class="name"></div><div class="bubble"><button class="play" aria-label="' + esc(UI.escuchar) + '">🔊</button><span class="txt"></span></div>';
+      m.querySelector('.name').textContent = nombreCorto(p);
+      const txt = m.querySelector('.bubble .txt');
+      const toks = l.texto.split(/\s+/).filter(Boolean);
+      toks.forEach((tok, k) => {
+        if (k) txt.appendChild(document.createTextNode(' '));
+        const pk = (l.palabras || [])[k];
+        // Si el número lleva puntuación al final (21:30.), el paréntesis va antes del signo: 21:30 (…).
+        let visible = tok, cola = '';
+        if (pk && pk.n) { const m = tok.match(/^(.*?\d[º°ª%]?)([.,;:!?…)»"]+)$/); if (m) { visible = m[1]; cola = m[2]; } }
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = visible; w.dataset.k = k;
+        if (pk && pk.c) w.classList.add('clave');
+        w.title = UI.palabra;
+        w.onclick = e => {
+          e.stopPropagation();
+          if (D.selectivo) { tapar(D, w, !w.classList.contains('tapada')); return; }
+          if (w.classList.contains('tapada')) { tapar(D, w, false); w.classList.add('descubierta'); }
+          stopAll(); playWord(D, i, k, w);
+        };
+        txt.appendChild(w);
+        if (pk && pk.n) {   // número escrito en letras: 20 (veinte)
+          const n = document.createElement('span'); n.className = 'num'; n.textContent = ' (' + pk.n + ')';
+          txt.appendChild(n);
+          if (cola) txt.appendChild(document.createTextNode(cola));
+        }
+      });
+      if (l.traduccion && UI.tr_etiqueta){
+        const tr = document.createElement('span'); tr.className = 'tr';
+        tr.innerHTML = '<button class="trb" type="button"></button><span class="trp" role="tooltip"></span>';
+        tr.querySelector('.trb').textContent = UI.tr_etiqueta;
+        tr.querySelector('.trb').setAttribute('aria-label', UI.tr_etiqueta);
+        tr.querySelector('.trp').textContent = l.traduccion;
+        // En pantallas táctiles: tocar para mostrar / ocultar
+        tr.querySelector('.trb').addEventListener('click', e => {
+          e.stopPropagation();
+          const abierto = tr.classList.contains('show');
+          document.querySelectorAll('.tr.show').forEach(x => x.classList.remove('show'));
+          if (!abierto) tr.classList.add('show');
+        });
+        m.querySelector('.bubble').appendChild(tr);
+      }
+      const ver = document.createElement('button'); ver.className = 'ver'; ver.type = 'button'; ver.textContent = '👁';
+      ver.title = UI.ver_frase; ver.setAttribute('aria-label', UI.ver_frase);
+      ver.onclick = e => {
+        e.stopPropagation();
+        const visto = m.classList.toggle('visto');
+        ver.textContent = visto ? '🙈' : '👁';
+        ver.title = visto ? UI.tapar_frase : UI.ver_frase; ver.setAttribute('aria-label', ver.title);
+      };
+      m.querySelector('.bubble').appendChild(ver);
+      m.dataset.pj = l.personaje; m.dataset.i = i;
+      if (SR){
+        const mic = document.createElement('button'); mic.className = 'mic'; mic.type = 'button'; mic.textContent = '🎤';
+        mic.title = UI.mic; mic.setAttribute('aria-label', UI.mic);
+        mic.onclick = e => { e.stopPropagation(); stopAll(); evaluarLinea(D, i, mic); };
+        m.querySelector('.bubble').appendChild(mic);
+      }
+      const btn = m.querySelector('.play');
+      btn.onclick = () => { stopAll(); playOne(D, i, btn); };
+      chat.appendChild(m);
+      if (l.escena && l.escena.imagen){
+        const f = document.createElement('figure'); f.className = 'scene';
+        const im = document.createElement('img'); im.src = l.escena.imagen; im.alt = l.escena.alt || '';
+        f.appendChild(im); chat.appendChild(f);
+      }
+      return m;
+    });
+    // ---- Ocultado selectivo de palabras ----
+    const claveGuardado = 'tapadas:' + location.pathname + ':' + idx;
+    D.selectivo = false;
+    const selBtn = sec.querySelector('.selbtn'), limpiarBtn = sec.querySelector('.limpiarbtn');
+    const textoEstado = D.statusEl.innerHTML;
+    function guardarTapadas(){
+      const lista = [...sec.querySelectorAll('.w.tapada')].map(w => w.closest('.msg').dataset.i + ':' + w.dataset.k);
+      sec.classList.toggle('sec-tapadas', lista.length > 0);
+      try { localStorage.setItem(claveGuardado, JSON.stringify(lista)); } catch (e) {}
+    }
+    tapar = function(Dx, w, on){
+      w.classList.toggle('tapada', on); w.classList.remove('descubierta');
+      const n = w.nextElementSibling; if (n && n.classList.contains('num')) n.classList.toggle('tapada', on);
+      (Dx.guardar || guardarTapadas)();
+    };
+    D.guardar = guardarTapadas;
+    selBtn.onclick = () => {
+      D.selectivo = !D.selectivo; stopAll();
+      selBtn.setAttribute('aria-pressed', String(D.selectivo));
+      selBtn.textContent = D.selectivo ? UI.sel_on : UI.sel;
+      sec.classList.toggle('modo-sel', D.selectivo);
+      D.statusEl.innerHTML = D.selectivo ? esc(UI.sel_ayuda) : textoEstado;
+    };
+    limpiarBtn.onclick = () => {
+      sec.querySelectorAll('.w.tapada, .num.tapada').forEach(x => x.classList.remove('tapada'));
+      sec.querySelectorAll('.w.descubierta').forEach(x => x.classList.remove('descubierta'));
+      guardarTapadas();
+    };
+    try {
+      (JSON.parse(localStorage.getItem(claveGuardado) || '[]')).forEach(c => {
+        const [mi, k] = c.split(':'); const m = D.msgs[+mi]; const w = m && m.querySelectorAll('.w')[+k];
+        if (w) { w.classList.add('tapada'); const n = w.nextElementSibling; if (n && n.classList.contains('num')) n.classList.add('tapada'); }
+      });
+      sec.classList.toggle('sec-tapadas', !!sec.querySelector('.w.tapada'));
+    } catch (e) {}
+
+    sec.querySelectorAll('.hidebtn[data-pj]').forEach(hb => hb.onclick = () => {
+      const on = hb.getAttribute('aria-pressed') !== 'true';
+      const p = PJ[hb.dataset.pj];
+      hb.setAttribute('aria-pressed', String(on));
+      hb.textContent = T(on ? 'mostrar' : 'ocultar', {n: nombreCorto(p)});
+      D.msgs.forEach(m => {
+        if (m.dataset.pj !== hb.dataset.pj) return;
+        m.classList.toggle('oculto', on); m.classList.remove('visto');
+        const v = m.querySelector('.ver'); if (v){ v.textContent = '👁'; v.title = UI.ver_frase; }
+      });
+    });
+    D.modeBtns.forEach(b => b.onclick = () => start(D, b.dataset.mode));
+    todas.push(D);
+  });
+
+  document.querySelectorAll('.chip').forEach(ch => {
+    const x = PRACT[+ch.dataset.j], D = todas[x.di];
+    const wEl = D.msgs[x.li].querySelectorAll('.w')[x.k];
+    ch.querySelector('.oir').onclick = e => { e.stopPropagation(); stopAll(); playWord(D, x.li, x.k, wEl); };
+    const mic = ch.querySelector('.mic');
+    if (mic) mic.onclick = async e => {
+      e.stopPropagation(); stopAll();
+      mic.classList.add('rec');
+      const r = await escuchar([x.n]);
+      mic.classList.remove('rec');
+      const nota = ch.querySelector('.nota'); nota.style.display = 'inline-block';
+      if (r.error){ nota.textContent = '?'; nota.style.background = '#999'; nota.title = r.error === 'not-allowed' ? UI.no_mic : UI.no_oido; }
+      else { nota.textContent = r.pts; nota.style.background = colorNota(r.pts); nota.title = UI.te_entendi + ': «' + r.oido + '»'; }
+    };
+  });
+  if (!SR && !PRACT.length) {
+    const av = document.createElement('div'); av.className = 'aviso-voz'; av.textContent = ES_IOS ? UI.no_soporte_ios : UI.no_soporte;
+    { const cc = document.querySelector('section.dlg .controls'); if (cc) cc.parentNode.insertBefore(av, cc.nextSibling); }
+  }
+
+  const audiosVocab = {};
+  document.querySelectorAll('.voir').forEach(b => b.onclick = e => {
+    e.stopPropagation(); stopAll();
+    const it = VOC && b.dataset.vi != null ? VOC.items[+b.dataset.vi] : null;
+    const src = it ? (b.dataset.ej != null ? (it.ej[+b.dataset.ej] || {}).a : it.a) : null;
+    if (src) {   // grabación de ElevenLabs con la voz de un personaje
+      const k = b.dataset.vi + '_' + (b.dataset.ej != null ? b.dataset.ej : 'p');
+      const a = audiosVocab[k] || (audiosVocab[k] = new Audio(src));
+      a.currentTime = 0; a.preservesPitch = true; a.playbackRate = RATE; current = a;
+      b.textContent = '⏸'; a.onended = a.onpause = () => { b.textContent = '🔊'; };
+      a.play().catch(() => { b.textContent = '🔊'; });
+      return;
+    }
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(b.dataset.say.replace(/\(.*?\)/g, ''));
+    u.lang = UI.tts; u.rate = 0.9 * RATE; if (vocesES.length) u.voice = vocesES[0];
+    speechSynthesis.speak(u);
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.tr.show').forEach(x => x.classList.remove('show')));
+  aplicarVelocidad(RATE);
+  document.getElementById('theme').setAttribute('aria-label', UI.tema);
+  document.getElementById('theme').onclick = () => {
+    const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  };
+})();
+
+;(function(){ var x = document.getElementById('sinjs'); if (x && document.querySelector('#app section')) x.remove(); })();
+</script>
+</body>
+</html>
