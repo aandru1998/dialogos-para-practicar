@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noticias peruanas y la triste noticia de Lisandro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5ee; --surface:#ffffff; --ink:#2b2420; --muted:#6f6158; --line:#e8ddd0;
+  --p1:#dfe6f6; --p1ink:#1f2e55; --p1name:#2f4f9e;
+  --p2:#f8e7c2; --p2ink:#553c0c; --p2name:#a06a06;
+  --p3:#dcefe4; --p3ink:#173d29; --p3name:#2c7a50;
+  --accent:#b8612a; --accentink:#fff; --chip:#fff3e4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1814; --surface:#26211c; --ink:#f2ebe3; --muted:#b5a89b; --line:#3a332c;
+    --p1:#263457; --p1ink:#e2e9fb; --p1name:#9db5f2;
+    --p2:#4a3a17; --p2ink:#fbecc9; --p2name:#f0c060;
+    --p3:#1e3a2b; --p3ink:#dcf3e6; --p3name:#7fd3a3;
+    --accent:#e08a4e; --accentink:#1c1814; --chip:#3a2c20;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1814; --surface:#26211c; --ink:#f2ebe3; --muted:#b5a89b; --line:#3a332c;
+  --p1:#263457; --p1ink:#e2e9fb; --p1name:#9db5f2;
+  --p2:#4a3a17; --p2ink:#fbecc9; --p2name:#f0c060;
+  --p3:#1e3a2b; --p3ink:#dcf3e6; --p3name:#7fd3a3;
+  --accent:#e08a4e; --accentink:#1c1814; --chip:#3a2c20;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+.theme{position:fixed;top:12px;right:12px;z-index:5;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer}
+.hero{margin:16px 0 0;border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.hero img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
+.hero .txt{padding:20px 22px 24px}
+.tag{display:inline-block;background:var(--chip);color:var(--accent);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+h1{font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.15;margin:12px 0 8px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:40px 0 14px}
+.sub{color:var(--muted);margin:0}
+.cast{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cast span{font-size:.85rem;padding:6px 12px;border-radius:12px}
+.cast .c1{background:var(--p1);color:var(--p1ink)} .cast .c2{background:var(--p2);color:var(--p2ink)} .cast .c3{background:var(--p3);color:var(--p3ink)}
+.dlg h2{margin-bottom:0}
+.controls{position:sticky;top:0;z-index:4;background:var(--bg);padding:14px 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-top:28px}
+.dlg h2 + .controls{margin-top:10px}
+.speed{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)}
+.speed button{font:inherit;font-size:.82rem;font-weight:700;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:520px){.speed{margin-left:0}}
+button.b{font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+button.b.main{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+button.b:disabled{opacity:.45;cursor:default}
+button.b.mode.k1{border-color:var(--p1name);color:var(--p1name)}
+button.b.mode.k2{border-color:var(--p2name);color:var(--p2name)}
+button.b.mode.k3{border-color:var(--p3name);color:var(--p3name)}
+button.b.mode.active{background:var(--accent);border-color:var(--accent);color:var(--accentink)}
+.status{width:100%;color:var(--muted);font-weight:600;font-size:.9rem;min-height:1.4em}
+.hidebar{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+.hidebtn{font:inherit;font-size:.85rem;font-weight:700;border-radius:10px;padding:7px 12px;cursor:pointer;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink)}
+.hidebtn.k1{border-color:var(--p1name);color:var(--p1name)}.hidebtn.k2{border-color:var(--p2name);color:var(--p2name)}.hidebtn.k3{border-color:var(--p3name);color:var(--p3name)}
+.hidebtn[aria-pressed="true"]{border-style:solid;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.selbtn{border-style:solid}
+.limpiarbtn{display:none}
+.sec-tapadas .limpiarbtn{display:inline-block}
+.modo-sel .chat .w{cursor:crosshair;outline:1px dashed rgba(127,127,127,.5);outline-offset:1px}
+.w.tapada,.num.tapada{color:transparent !important;background:var(--line) !important;border-radius:6px;text-decoration:none;user-select:none;-webkit-user-select:none;box-shadow:none !important}
+.w.tapada{cursor:help}
+.w.tapada.wnow{color:transparent !important;outline:2px solid var(--accent)}
+.w.descubierta{background:rgba(224,138,40,.2);box-shadow:inset 0 -2px 0 #e08a28;border-radius:4px}
+.msg.oculto:not(.visto) .bubble .txt{filter:blur(7px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.msg.oculto:not(.visto) .tr{display:none}
+.ver{display:none;flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:1rem}
+.msg.oculto .ver{display:inline-grid;place-items:center}
+.msg.oculto:not(.visto) .ver{background:var(--accent);border-color:var(--accent);color:var(--accentink)}
+.status b{color:var(--accent)}
+.msg.now .bubble{outline:3px solid var(--accent);outline-offset:2px}
+.msg.turn .bubble{outline:3px dashed var(--accent);outline-offset:2px}
+.turnbar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden;width:100%}
+.turnbar i{display:block;height:100%;background:var(--accent);width:0}
+.turnlbl{font-size:.8rem;font-weight:700;color:var(--accent);margin:6px 6px 0}
+.chat{display:flex;flex-direction:column;gap:14px;padding-top:20px;min-height:120px}
+.msg{max-width:85%;display:flex;flex-direction:column;animation:in .35s ease}
+.msg.izq{align-self:flex-start}.msg.der{align-self:flex-end;align-items:flex-end}
+.name{font-size:.8rem;font-weight:700;margin:0 6px 4px}
+.p1 .name{color:var(--p1name)}.p2 .name{color:var(--p2name)}.p3 .name{color:var(--p3name)}
+.bubble{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;font-size:1.08rem}
+.p1 .bubble{background:var(--p1);color:var(--p1ink)}
+.p2 .bubble{background:var(--p2);color:var(--p2ink)}
+.p3 .bubble{background:var(--p3);color:var(--p3ink)}
+.izq .bubble{border-top-left-radius:6px}.der .bubble{border-top-right-radius:6px}
+.bubble .txt{flex:1}
+.w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .12s}
+.w:hover{background:rgba(0,0,0,.09);text-decoration:underline dotted 1.5px;text-underline-offset:3px}
+.num{opacity:.72;font-style:italic;font-size:.95em}
+.mic{flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.6;cursor:pointer;font-size:.95rem}
+.mic:hover{opacity:1}
+.mic.rec,.chip .mic.rec{opacity:1;background:#d64545;border-color:#d64545;color:#fff;animation:pulso 1s infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(214,69,69,.5)}50%{box-shadow:0 0 0 7px rgba(214,69,69,0)}}
+.w.ok{background:rgba(47,158,107,.22);box-shadow:inset 0 -2px 0 #2f9e6b}
+.w.meh{background:rgba(224,138,40,.22);box-shadow:inset 0 -2px 0 #e08a28}
+.w.bad{background:rgba(214,69,69,.2);box-shadow:inset 0 -2px 0 #d64545}
+.eval{margin:8px 6px 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;display:flex;gap:12px;align-items:center;max-width:100%}
+.eval .pts{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#fff}
+.eval .msg2 b{display:block;font-size:.98rem}
+.eval .oido{color:var(--muted);font-style:italic}
+.evalturno{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer}
+.evalturno input{width:18px;height:18px;accent-color:var(--accent)}
+.aviso-voz{font-size:.85rem;color:var(--muted);background:var(--chip);border-radius:12px;padding:8px 12px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;font-size:1.05rem;font-weight:700}
+.chip .oir{border:none;background:transparent;font-size:1rem;cursor:pointer;padding:2px}
+.chip .mic{width:30px;height:30px;font-size:.85rem}
+.chip .nota{font-size:.8rem;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;display:none}
+.w.clave{border-bottom:2px solid currentColor;border-radius:0;padding-bottom:1px}
+.w.wnow{background:var(--accent);color:var(--accentink);text-decoration:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .w:hover{background:rgba(255,255,255,.12)}}
+:root[data-theme="dark"] .w:hover{background:rgba(255,255,255,.12)}
+.tr{position:relative;flex:none;align-self:center}
+.trb{font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.55;cursor:help}
+.trb:hover,.trb:focus-visible,.tr.show .trb{opacity:1}
+.trp{display:none;position:absolute;bottom:calc(100% + 8px);right:-6px;z-index:6;width:max-content;max-width:min(300px,75vw);background:var(--ink);color:var(--bg);font-size:.92rem;font-weight:600;line-height:1.4;padding:9px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left}
+.trp::after{content:"";position:absolute;top:100%;right:14px;border:7px solid transparent;border-top-color:var(--ink)}
+.tr:hover .trp,.tr.show .trp,.trb:focus-visible + .trp{display:block}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;font-size:1rem;background:rgba(255,255,255,.55)}
+.play.on{background:var(--accent);box-shadow:0 0 0 4px rgba(184,97,42,.25)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .play{background:rgba(0,0,0,.3)}}
+:root[data-theme="dark"] .play{background:rgba(0,0,0,.3)}
+.scene{margin:6px auto;width:100%;max-width:520px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.scene img{display:block;width:100%;height:auto}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card ul{margin:0;padding-left:1.1rem}.card li{margin:8px 0}
+.card b{color:var(--accent)}
+.card i{color:var(--muted)}
+ol.q{margin:0;padding-left:1.3rem}.q li{margin:12px 0;font-size:1.05rem}
+.q small{display:block;color:var(--muted);font-size:.85rem}
+@media (max-width:520px){html{font-size:17px}h1{font-size:1.75rem}.msg{max-width:92%}}
+.vocab{display:grid;gap:12px}
+.vcard{padding:16px 18px}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accentink);font-weight:700;font-size:.85rem}
+.ves{font-weight:700;font-size:1.1rem;color:var(--ink)}
+.vpt{color:var(--muted);font-style:italic}
+.vnota{margin:8px 0 6px;color:var(--muted);font-size:.93rem}
+.vnota b{color:var(--ink)}
+.vex{margin:8px 0 0;padding-left:20px}
+.vex li{margin:6px 0}
+.xes{display:block}
+.xpt{display:block;color:var(--muted);font-size:.92rem;font-style:italic}
+.vvoz{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px;margin-left:auto}
+.voir{border:none;background:transparent;cursor:pointer;font-size:.95rem;padding:0 2px;vertical-align:baseline}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" aria-label="">🌓</button>
+<div class="wrap" id="app"></div>
+<div id="sinjs" style="max-width:560px;margin:40px auto;padding:22px;border-radius:14px;background:#fff3cd;color:#5c4400;font:16px/1.5 -apple-system,system-ui,sans-serif">
+  <b>La página no se abrió bien.</b><br>Ábrela en Safari o Chrome, no en la vista previa de WhatsApp o Archivos: toca el botón de compartir → «Abrir en Safari», o usa el enlace web que te envió tu profesor.<br><br>
+  <b>This page did not open correctly.</b><br>Open it in Safari or Chrome (not in the WhatsApp/Files preview): tap the share icon → «Open in Safari», or use the web link your teacher sent.
+  <div id="sinjs_err" style="margin-top:10px;font-size:12px;opacity:.7"></div>
+</div>
+<script>window.onerror=function(m){var e=document.getElementById('sinjs_err');if(e)e.textContent='Error: '+m;};</script>
+
+<script>
+const LECCION = {"titulo": "Noticias peruanas y la triste noticia de Lisandro", "nivel": "B2", "objetivo_gramatical": "Subjuntivo con verbos y expresiones de emoción/valoración: pluscuamperfecto y perfecto de subjuntivo en estilo indirecto", "contexto": "Es una mañana de clase en un programa de intercambio en Ciudad de México. Valentina, colombiana, y Mateo, peruano, comentan un programa de noticias peruano y cómo la mezcla de dialectos ayuda a aprender. Después hablan de su compañero argentino Lisandro, que llegó triste por dos noticias, y deciden invitarlo a un café.", "personajes": [{"id": "valentina", "nombre": "Valentina Restrepo", "edad": 22, "genero": "femenino", "descripcion": "colombiana de Medellín, estudiante de intercambio en Ciudad de México; simpática, curiosa y de voz joven, cálida y animada", "aspecto_visual_en": "22-year-old Colombian woman with long brown hair, wearing a yellow sweater and jeans, warm friendly smile"}, {"id": "mateo", "nombre": "Mateo Quispe", "edad": 23, "genero": "masculino", "descripcion": "peruano de Lima, estudiante de intercambio en Ciudad de México; amable, bromista y muy aficionado a las noticias, de voz tranquila y clara", "aspecto_visual_en": "23-year-old Peruvian man with short black hair, wearing a gray t-shirt and a blue backpack, calm friendly expression"}], "portada": {"prompt_imagen": "Realistic photo of two exchange students sitting side by side at a desk in a bright university classroom in Mexico City. Valentina: 22-year-old Colombian woman with long brown hair, wearing a yellow sweater and jeans, warm friendly smile. Mateo: 23-year-old Peruvian man with short black hair, wearing a gray t-shirt and a blue backpack, calm friendly expression. Mateo holds a smartphone showing a news video (no readable text on the screen) and Valentina leans over to look at it with curiosity. Medium shot, natural light, friendly atmosphere. No text in the image.", "alt": "Valentina y Mateo miran un programa de noticias en el celular en una clase de Ciudad de México.", "imagen": "img/portada.jpg"}, "dialogos": [{"titulo": "Noticias peruanas y la triste noticia de Lisandro", "lineas": [{"personaje": "valentina", "texto": "Mateo, ¿qué estás viendo en el celular? Parece un programa de noticias.", "traduccion": "Mateo, what are you watching on your phone? It looks like a news program.", "audio": "audio/d1_l01.mp3", "palabras": [{"t": "Mateo,", "s": 0.0, "e": 0.511}, {"t": "¿qué", "s": 0.604, "e": 0.72}, {"t": "estás", "s": 0.755, "e": 0.975}, {"t": "viendo", "s": 1.033, "e": 1.242}, {"t": "en", "s": 1.265, "e": 1.312}, {"t": "el", "s": 1.382, "e": 1.44, "a": "audio/palabras/el_fe98abd9.mp3"}, {"t": "celular?", "s": 1.463, "e": 1.927}, {"t": "Parece", "s": 1.985, "e": 2.252}, {"t": "un", "s": 2.276, "e": 2.322, "a": "audio/palabras/un_f7eadaf5.mp3"}, {"t": "programa", "s": 2.357, "e": 2.763}, {"t": "de", "s": 2.786, "e": 2.844}, {"t": "noticias.", "s": 2.891, "e": 3.599, "c": 1, "a": "audio/palabras/noticias_9794b4f1.mp3"}]}, {"personaje": "mateo", "texto": "Sí, es un programa de noticias peruano. Lo veo todos los días en cortos en YouTube.", "traduccion": "Yes, it's a Peruvian news program. I watch it every day in short clips on YouTube.", "audio": "audio/d1_l02.mp3", "palabras": [{"t": "Sí,", "s": 0.0, "e": 1.416}, {"t": "es", "s": 1.509, "e": 1.66}, {"t": "un", "s": 1.753, "e": 1.811, "a": "audio/palabras/un_9b5fee79.mp3"}, {"t": "programa", "s": 1.858, "e": 2.345}, {"t": "de", "s": 2.368, "e": 2.426}, {"t": "noticias", "s": 2.485, "e": 3.03, "c": 1, "a": "audio/palabras/noticias_af8b69d6.mp3"}, {"t": "peruano.", "s": 3.111, "e": 3.715, "c": 1, "a": "audio/palabras/peruano_ce83a0fa.mp3"}, {"t": "Lo", "s": 4.075, "e": 4.284, "a": "audio/palabras/lo_817fb870.mp3"}, {"t": "veo", "s": 4.307, "e": 4.516}, {"t": "todos", "s": 4.598, "e": 4.876}, {"t": "los", "s": 4.899, "e": 5.05, "a": "audio/palabras/los_7e8ca676.mp3"}, {"t": "días", "s": 5.108, "e": 5.492}, {"t": "en", "s": 5.584, "e": 5.712}, {"t": "cortos", "s": 5.828, "e": 6.409, "c": 1, "a": "audio/palabras/cortos_fe1f0447.mp3"}, {"t": "en", "s": 6.536, "e": 6.653}, {"t": "YouTube.", "s": 6.722, "e": 7.233}]}, {"personaje": "valentina", "texto": "¿Y lo entiendes todo? A mí los acentos distintos me cuestan bastante.", "traduccion": "And do you understand everything? Different accents are quite hard for me.", "audio": "audio/d1_l03.mp3", "palabras": [{"t": "¿Y", "s": 0.046, "e": 0.104}, {"t": "lo", "s": 0.197, "e": 0.279, "a": "audio/palabras/lo_49b3c9a8.mp3"}, {"t": "entiendes", "s": 0.313, "e": 0.906}, {"t": "todo?", "s": 0.929, "e": 1.184}, {"t": "A", "s": 1.335, "e": 1.393}, {"t": "mí", "s": 1.474, "e": 1.544}, {"t": "los", "s": 1.591, "e": 1.707, "a": "audio/palabras/los_8e9ceaeb.mp3"}, {"t": "acentos", "s": 1.765, "e": 2.078}, {"t": "distintos", "s": 2.101, "e": 2.508}, {"t": "me", "s": 2.554, "e": 2.635}, {"t": "cuestan", "s": 2.67, "e": 2.972}, {"t": "bastante.", "s": 3.019, "e": 3.518}]}, {"personaje": "mateo", "texto": "Sí, casi todo. El presentador habla claro y su voz es fácil de entender.", "traduccion": "Yes, almost everything. The presenter speaks clearly and his voice is easy to understand.", "audio": "audio/d1_l04.mp3", "palabras": [{"t": "Sí,", "s": 0.0, "e": 0.337}, {"t": "casi", "s": 0.464, "e": 0.801}, {"t": "todo.", "s": 0.882, "e": 1.231}, {"t": "El", "s": 1.544, "e": 1.683, "a": "audio/palabras/el_b6494ef0.mp3"}, {"t": "presentador", "s": 1.753, "e": 2.461}, {"t": "habla", "s": 2.508, "e": 2.752}, {"t": "claro", "s": 2.821, "e": 3.204}, {"t": "y", "s": 3.32, "e": 3.39}, {"t": "su", "s": 3.471, "e": 3.599}, {"t": "voz", "s": 3.646, "e": 3.843}, {"t": "es", "s": 3.913, "e": 3.994}, {"t": "fácil", "s": 4.052, "e": 4.389, "c": 1, "a": "audio/palabras/facil_94855bc4.mp3"}, {"t": "de", "s": 4.423, "e": 4.493}, {"t": "entender.", "s": 4.516, "e": 5.097, "c": 1, "a": "audio/palabras/entender_fab021de.mp3"}]}, {"personaje": "mateo", "texto": "Además, el presentador habla de manera informal, casi como una persona común, como nosotros.", "traduccion": "Also, the presenter speaks informally, almost like an ordinary person, like us.", "audio": "audio/d1_l05.mp3", "palabras": [{"t": "Además,", "s": 0.0, "e": 0.929}, {"t": "el", "s": 1.068, "e": 1.219, "a": "audio/palabras/el_b6494ef0.mp3"}, {"t": "presentador", "s": 1.312, "e": 2.078}, {"t": "habla", "s": 2.125, "e": 2.392}, {"t": "de", "s": 2.438, "e": 2.508}, {"t": "manera", "s": 2.577, "e": 2.926}, {"t": "informal,", "s": 2.961, "e": 3.622, "c": 1, "a": "audio/palabras/informal_0eafbc38.mp3"}, {"t": "casi", "s": 4.017, "e": 4.365}, {"t": "como", "s": 4.435, "e": 4.644}, {"t": "una", "s": 4.737, "e": 4.911, "a": "audio/palabras/una_7b1c912c.mp3"}, {"t": "persona", "s": 4.981, "e": 5.457}, {"t": "común,", "s": 5.526, "e": 5.991, "c": 1, "a": "audio/palabras/comun_df7cd88d.mp3"}, {"t": "como", "s": 6.293, "e": 6.548}, {"t": "nosotros.", "s": 6.606, "e": 7.279}]}, {"personaje": "valentina", "texto": "Se nota que eres un fanático. ¡Qué constancia!", "traduccion": "You can tell you're a fan. What consistency!", "audio": "audio/d1_l06.mp3", "palabras": [{"t": "Se", "s": 0.0, "e": 0.163}, {"t": "nota", "s": 0.209, "e": 0.43}, {"t": "que", "s": 0.476, "e": 0.546}, {"t": "eres", "s": 0.569, "e": 0.72}, {"t": "un", "s": 0.789, "e": 0.836, "a": "audio/palabras/un_f7eadaf5.mp3"}, {"t": "fanático.", "s": 0.894, "e": 1.44, "c": 1, "a": "audio/palabras/fanatico_933c2096.mp3"}, {"t": "¡Qué", "s": 1.509, "e": 1.614}, {"t": "constancia!", "s": 1.672, "e": 2.368}]}, {"personaje": "mateo", "texto": "Es verdad. Y además creo que la mezcla de cada dialecto crea oportunidades para aprender palabras nuevas.", "traduccion": "That's true. And I also think the mix of each dialect creates opportunities to learn new words.", "audio": "audio/d1_l07.mp3", "palabras": [{"t": "Es", "s": 0.0, "e": 0.186}, {"t": "verdad.", "s": 0.244, "e": 0.72}, {"t": "Y", "s": 1.173, "e": 1.242}, {"t": "además", "s": 1.312, "e": 1.73}, {"t": "creo", "s": 1.8, "e": 1.985}, {"t": "que", "s": 2.043, "e": 2.125}, {"t": "la", "s": 2.171, "e": 2.264, "a": "audio/palabras/la_d522dc1f.mp3"}, {"t": "mezcla", "s": 2.334, "e": 2.786, "c": 1, "a": "audio/palabras/mezcla_ade3456a.mp3"}, {"t": "de", "s": 2.833, "e": 2.914}, {"t": "cada", "s": 3.007, "e": 3.309}, {"t": "dialecto", "s": 3.379, "e": 4.133, "c": 1, "a": "audio/palabras/dialecto_339f8e9b.mp3"}, {"t": "crea", "s": 4.412, "e": 4.737}, {"t": "oportunidades", "s": 4.783, "e": 5.84, "c": 1, "a": "audio/palabras/oportunidades_c45f0cd3.mp3"}, {"t": "para", "s": 5.956, "e": 6.188}, {"t": "aprender", "s": 6.211, "e": 6.827}, {"t": "palabras", "s": 6.943, "e": 7.512}, {"t": "nuevas.", "s": 7.581, "e": 8.081}]}, {"personaje": "valentina", "texto": "Totalmente. En esta clase aprendo de colombianos, españoles, peruanos y argentinos.", "traduccion": "Totally. In this class I learn from Colombians, Spaniards, Peruvians and Argentinians.", "audio": "audio/d1_l08.mp3", "palabras": [{"t": "Totalmente.", "s": 0.0, "e": 0.755}, {"t": "En", "s": 0.813, "e": 0.929}, {"t": "esta", "s": 0.987, "e": 1.138}, {"t": "clase", "s": 1.173, "e": 1.405}, {"t": "aprendo", "s": 1.428, "e": 1.73}, {"t": "de", "s": 1.753, "e": 1.8}, {"t": "colombianos,", "s": 1.858, "e": 2.473}, {"t": "españoles,", "s": 2.531, "e": 3.111}, {"t": "peruanos", "s": 3.17, "e": 3.553}, {"t": "y", "s": 3.599, "e": 3.622}, {"t": "argentinos.", "s": 3.657, "e": 4.307}]}, {"personaje": "mateo", "texto": "Hablando de argentinos, hoy Lisandro llegó muy triste. Hablé con él en el pasillo.", "traduccion": "Speaking of Argentinians, Lisandro arrived very sad today. I talked to him in the hallway.", "escena": {"prompt_imagen": "Realistic photo in a university hallway in Mexico City. Mateo: 23-year-old Peruvian man with short black hair, wearing a gray t-shirt and a blue backpack, calm friendly expression, speaks quietly to Valentina: 22-year-old Colombian woman with long brown hair, wearing a yellow sweater and jeans, warm friendly smile. Both look concerned, glancing toward the end of the hallway where a blurred figure of a sad young man sits on a bench. Medium shot from the side, soft natural light. No text in the image.", "alt": "Mateo le cuenta a Valentina que Lisandro llegó muy triste.", "imagen": "img/d1_l09.jpg"}, "audio": "audio/d1_l09.mp3", "palabras": [{"t": "Hablando", "s": 0.0, "e": 1.567}, {"t": "de", "s": 1.602, "e": 1.649}, {"t": "argentinos,", "s": 1.672, "e": 2.589}, {"t": "hoy", "s": 2.914, "e": 3.204}, {"t": "Lisandro", "s": 3.297, "e": 3.924}, {"t": "llegó", "s": 3.959, "e": 4.203}, {"t": "muy", "s": 4.261, "e": 4.458}, {"t": "triste.", "s": 4.516, "e": 5.062}, {"t": "Hablé", "s": 5.619, "e": 5.956}, {"t": "con", "s": 6.014, "e": 6.177}, {"t": "él", "s": 6.269, "e": 6.374}, {"t": "en", "s": 6.42, "e": 6.49}, {"t": "el", "s": 6.56, "e": 6.629, "a": "audio/palabras/el_b6494ef0.mp3"}, {"t": "pasillo.", "s": 6.699, "e": 7.303}]}, {"personaje": "valentina", "texto": "¿Y qué te contó? No lo vi en toda la mañana.", "traduccion": "And what did he tell you? I didn't see him all morning.", "audio": "audio/d1_l10.mp3", "palabras": [{"t": "¿Y", "s": 0.058, "e": 0.104}, {"t": "qué", "s": 0.174, "e": 0.255}, {"t": "te", "s": 0.313, "e": 0.383}, {"t": "contó?", "s": 0.441, "e": 0.685}, {"t": "No", "s": 0.743, "e": 0.813}, {"t": "lo", "s": 0.871, "e": 0.94, "a": "audio/palabras/lo_49b3c9a8.mp3"}, {"t": "vi", "s": 0.975, "e": 1.022}, {"t": "en", "s": 1.057, "e": 1.115}, {"t": "toda", "s": 1.173, "e": 1.312}, {"t": "la", "s": 1.358, "e": 1.44, "a": "audio/palabras/la_07397591.mp3"}, {"t": "mañana.", "s": 1.498, "e": 2.009}]}, {"personaje": "mateo", "texto": "Me dijo que le dolía que su equipo hubiera perdido el partido.", "traduccion": "He told me it hurt him that his team had lost the game.", "audio": "audio/d1_l11.mp3", "palabras": [{"t": "Me", "s": 0.0, "e": 0.174}, {"t": "dijo", "s": 0.221, "e": 0.476}, {"t": "que", "s": 0.534, "e": 0.615}, {"t": "le", "s": 0.65, "e": 0.731}, {"t": "dolía", "s": 0.766, "e": 1.184}, {"t": "que", "s": 1.265, "e": 1.37}, {"t": "su", "s": 1.428, "e": 1.533}, {"t": "equipo", "s": 1.556, "e": 1.974}, {"t": "hubiera", "s": 2.009, "e": 2.322, "c": 1, "a": "audio/palabras/hubiera_a6d7c8e3.mp3"}, {"t": "perdido", "s": 2.38, "e": 2.786}, {"t": "el", "s": 2.81, "e": 2.856, "a": "audio/palabras/el_b6494ef0.mp3"}, {"t": "partido.", "s": 2.937, "e": 3.495}]}, {"personaje": "valentina", "texto": "Pobre Lisandro. Entiendo cómo se siente, es duro cuando tu equipo pierde un partido importante.", "traduccion": "Poor Lisandro. I understand how he feels; it's hard when your team loses an important game.", "audio": "audio/d1_l12.mp3", "palabras": [{"t": "Pobre", "s": 0.0, "e": 0.36}, {"t": "Lisandro.", "s": 0.418, "e": 0.998}, {"t": "Entiendo", "s": 1.08, "e": 1.579}, {"t": "cómo", "s": 1.625, "e": 1.846}, {"t": "se", "s": 1.892, "e": 1.985}, {"t": "siente,", "s": 2.043, "e": 2.461}, {"t": "es", "s": 2.543, "e": 2.694}, {"t": "duro", "s": 2.728, "e": 2.937}, {"t": "cuando", "s": 2.984, "e": 3.193}, {"t": "tu", "s": 3.251, "e": 3.309}, {"t": "equipo", "s": 3.332, "e": 3.611}, {"t": "pierde", "s": 3.657, "e": 3.866}, {"t": "un", "s": 3.889, "e": 3.936, "a": "audio/palabras/un_f7eadaf5.mp3"}, {"t": "partido", "s": 3.982, "e": 4.284}, {"t": "importante.", "s": 4.331, "e": 4.981}]}, {"personaje": "mateo", "texto": "Pero no es solo eso. Lisandro dijo que era una sorpresa que sus padres hubieran vendido su casa.", "traduccion": "But it's not just that. Lisandro said it was a surprise that his parents had sold their house.", "audio": "audio/d1_l13.mp3", "palabras": [{"t": "Pero", "s": 0.0, "e": 0.29}, {"t": "no", "s": 0.36, "e": 0.488}, {"t": "es", "s": 0.557, "e": 0.627}, {"t": "solo", "s": 0.662, "e": 0.964}, {"t": "eso.", "s": 1.045, "e": 1.37}, {"t": "Lisandro", "s": 1.753, "e": 2.345}, {"t": "dijo", "s": 2.38, "e": 2.647}, {"t": "que", "s": 2.717, "e": 2.821}, {"t": "era", "s": 2.868, "e": 3.019}, {"t": "una", "s": 3.065, "e": 3.216, "a": "audio/palabras/una_7b1c912c.mp3"}, {"t": "sorpresa", "s": 3.274, "e": 3.855, "c": 1, "a": "audio/palabras/sorpresa_42e55584.mp3"}, {"t": "que", "s": 3.913, "e": 4.005}, {"t": "sus", "s": 4.052, "e": 4.249}, {"t": "padres", "s": 4.331, "e": 4.83}, {"t": "hubieran", "s": 5.004, "e": 5.573, "c": 1, "a": "audio/palabras/hubieran_b425aea0.mp3"}, {"t": "vendido", "s": 5.631, "e": 6.084, "c": 1, "a": "audio/palabras/vendido_d92d1b8e.mp3"}, {"t": "su", "s": 6.13, "e": 6.246}, {"t": "casa.", "s": 6.316, "e": 6.711}]}, {"personaje": "valentina", "texto": "¿En serio? ¿Y cuándo se enteró?", "traduccion": "Really? And when did he find out?", "audio": "audio/d1_l14.mp3", "palabras": [{"t": "¿En", "s": 0.058, "e": 0.174}, {"t": "serio?", "s": 0.232, "e": 0.499}, {"t": "¿Y", "s": 0.592, "e": 0.615}, {"t": "cuándo", "s": 0.673, "e": 0.917}, {"t": "se", "s": 0.964, "e": 1.01}, {"t": "enteró?", "s": 1.033, "e": 1.44}]}, {"personaje": "mateo", "texto": "Se enteró anoche y todavía no lo puede creer; no sabía que sus padres querían venderla.", "traduccion": "He found out last night and still can't believe it; he didn't know his parents wanted to sell it.", "audio": "audio/d1_l15.mp3", "palabras": [{"t": "Se", "s": 0.0, "e": 0.163}, {"t": "enteró", "s": 0.186, "e": 0.592}, {"t": "anoche", "s": 0.65, "e": 1.091}, {"t": "y", "s": 1.207, "e": 1.289}, {"t": "todavía", "s": 1.382, "e": 1.8}, {"t": "no", "s": 1.858, "e": 1.962}, {"t": "lo", "s": 2.02, "e": 2.09, "a": "audio/palabras/lo_817fb870.mp3"}, {"t": "puede", "s": 2.159, "e": 2.438}, {"t": "creer;", "s": 2.496, "e": 2.856}, {"t": "no", "s": 3.309, "e": 3.46}, {"t": "sabía", "s": 3.518, "e": 3.866}, {"t": "que", "s": 3.924, "e": 4.017}, {"t": "sus", "s": 4.063, "e": 4.249}, {"t": "padres", "s": 4.331, "e": 4.714}, {"t": "querían", "s": 4.783, "e": 5.132}, {"t": "venderla.", "s": 5.19, "e": 5.77}]}, {"personaje": "mateo", "texto": "Lisandro dice que es una sorpresa que sus padres hayan vendido su casa.", "traduccion": "Lisandro says it's a surprise that his parents have sold their house.", "audio": "audio/d1_l16.mp3", "palabras": [{"t": "Lisandro", "s": 0.0, "e": 0.627}, {"t": "dice", "s": 0.673, "e": 0.964}, {"t": "que", "s": 1.022, "e": 1.115}, {"t": "es", "s": 1.149, "e": 1.219}, {"t": "una", "s": 1.289, "e": 1.428, "a": "audio/palabras/una_7b1c912c.mp3"}, {"t": "sorpresa", "s": 1.486, "e": 2.067, "c": 1, "a": "audio/palabras/sorpresa_42e55584.mp3"}, {"t": "que", "s": 2.125, "e": 2.218}, {"t": "sus", "s": 2.264, "e": 2.426}, {"t": "padres", "s": 2.508, "e": 2.902}, {"t": "hayan", "s": 2.961, "e": 3.204, "c": 1, "a": "audio/palabras/hayan_74399c94.mp3"}, {"t": "vendido", "s": 3.251, "e": 3.669, "c": 1, "a": "audio/palabras/vendido_d92d1b8e.mp3"}, {"t": "su", "s": 3.715, "e": 3.831}, {"t": "casa.", "s": 3.901, "e": 4.296}]}, {"personaje": "valentina", "texto": "¿Por qué le afecta tanto? ¿Era una casa especial?", "traduccion": "Why does it affect him so much? Was it a special house?", "audio": "audio/d1_l17.mp3", "palabras": [{"t": "¿Por", "s": 0.07, "e": 0.197}, {"t": "qué", "s": 0.244, "e": 0.337}, {"t": "le", "s": 0.372, "e": 0.441}, {"t": "afecta", "s": 0.464, "e": 0.813}, {"t": "tanto?", "s": 0.871, "e": 1.231}, {"t": "¿Era", "s": 1.3, "e": 1.393}, {"t": "una", "s": 1.416, "e": 1.556, "a": "audio/palabras/una_205c0557.mp3"}, {"t": "casa", "s": 1.602, "e": 1.811}, {"t": "especial?", "s": 1.834, "e": 2.415}]}, {"personaje": "mateo", "texto": "Sí, era la casa de su familia en Bariloche. Me contó que pasaba allí todos los inviernos con sus primos.", "traduccion": "Yes, it was his family's house in Bariloche. He told me he spent every winter there with his cousins.", "escena": {"prompt_imagen": "Realistic photo of a wooden family house in Bariloche, Argentina, in winter, surrounded by snow and pine trees with mountains in the background. In the front yard, a group of cheerful young cousins in winter coats throw snowballs and build a snowman. Warm, nostalgic golden light, wide shot. No text in the image.", "alt": "La casa de la familia de Lisandro en Bariloche, con niños jugando en la nieve.", "imagen": "img/d1_l18.jpg"}, "audio": "audio/d1_l18.mp3", "palabras": [{"t": "Sí,", "s": 0.0, "e": 0.313}, {"t": "era", "s": 0.639, "e": 0.848}, {"t": "la", "s": 0.917, "e": 0.987, "a": "audio/palabras/la_d522dc1f.mp3"}, {"t": "casa", "s": 1.057, "e": 1.358}, {"t": "de", "s": 1.382, "e": 1.44}, {"t": "su", "s": 1.486, "e": 1.614}, {"t": "familia", "s": 1.683, "e": 2.148}, {"t": "en", "s": 2.206, "e": 2.276}, {"t": "Bariloche.", "s": 2.334, "e": 2.984}, {"t": "Me", "s": 3.425, "e": 3.553}, {"t": "contó", "s": 3.599, "e": 3.913}, {"t": "que", "s": 3.982, "e": 4.063}, {"t": "pasaba", "s": 4.122, "e": 4.574}, {"t": "allí", "s": 4.598, "e": 4.807}, {"t": "todos", "s": 4.899, "e": 5.178}, {"t": "los", "s": 5.201, "e": 5.341, "a": "audio/palabras/los_7e8ca676.mp3"}, {"t": "inviernos", "s": 5.457, "e": 5.968}, {"t": "con", "s": 6.026, "e": 6.142}, {"t": "sus", "s": 6.188, "e": 6.351}, {"t": "primos.", "s": 6.432, "e": 6.943}]}, {"personaje": "valentina", "texto": "¡Qué bonito! Seguro tenía muchos recuerdos ahí. Con razón le duele tanto.", "traduccion": "How lovely! He surely had a lot of memories there. No wonder it hurts him so much.", "audio": "audio/d1_l19.mp3", "palabras": [{"t": "¡Qué", "s": 0.093, "e": 0.209}, {"t": "bonito!", "s": 0.255, "e": 0.778}, {"t": "Seguro", "s": 0.848, "e": 1.184}, {"t": "tenía", "s": 1.231, "e": 1.428}, {"t": "muchos", "s": 1.474, "e": 1.73}, {"t": "recuerdos", "s": 1.765, "e": 2.241}, {"t": "ahí.", "s": 2.299, "e": 2.473}, {"t": "Con", "s": 2.543, "e": 2.694}, {"t": "razón", "s": 2.763, "e": 3.03}, {"t": "le", "s": 3.065, "e": 3.135}, {"t": "duele", "s": 3.158, "e": 3.379}, {"t": "tanto.", "s": 3.425, "e": 3.866}]}, {"personaje": "mateo", "texto": "Exacto. Por eso está tan triste.", "traduccion": "Exactly. That's why he's so sad.", "audio": "audio/d1_l20.mp3", "palabras": [{"t": "Exacto.", "s": 0.0, "e": 0.731}, {"t": "Por", "s": 0.917, "e": 1.091}, {"t": "eso", "s": 1.149, "e": 1.312}, {"t": "está", "s": 1.358, "e": 1.556}, {"t": "tan", "s": 1.649, "e": 1.788}, {"t": "triste.", "s": 1.881, "e": 2.415}]}, {"personaje": "valentina", "texto": "Entonces vamos a invitarlo a un café después de clase. Seguro se anima.", "traduccion": "Then let's invite him for a coffee after class. I'm sure he'll cheer up.", "audio": "audio/d1_l21.mp3", "palabras": [{"t": "Entonces", "s": 0.0, "e": 0.639}, {"t": "vamos", "s": 0.662, "e": 0.882}, {"t": "a", "s": 0.906, "e": 0.929}, {"t": "invitarlo", "s": 0.952, "e": 1.393}, {"t": "a", "s": 1.428, "e": 1.451}, {"t": "un", "s": 1.533, "e": 1.614, "a": "audio/palabras/un_f7eadaf5.mp3"}, {"t": "café", "s": 1.66, "e": 1.95}, {"t": "después", "s": 1.985, "e": 2.31}, {"t": "de", "s": 2.334, "e": 2.403}, {"t": "clase.", "s": 2.438, "e": 2.844}, {"t": "Seguro", "s": 3.1, "e": 3.471}, {"t": "se", "s": 3.506, "e": 3.553}, {"t": "anima.", "s": 3.587, "e": 3.855}]}, {"personaje": "mateo", "texto": "Buena idea. Y de paso nos enseña más palabras argentinas.", "traduccion": "Good idea. And while we're at it, he can teach us more Argentinian words.", "escena": {"prompt_imagen": "Realistic photo of a cozy café in Mexico City. Valentina: 22-year-old Colombian woman with long brown hair, wearing a yellow sweater and jeans, warm friendly smile. Mateo: 23-year-old Peruvian man with short black hair, wearing a gray t-shirt and a blue backpack, calm friendly expression. They sit at a small table with coffee cups, laughing kindly with a young man between them who is slowly starting to smile. Medium shot, warm light. No text in the image.", "alt": "Valentina y Mateo toman un café con Lisandro para animarlo.", "imagen": "img/d1_l22.jpg"}, "audio": "audio/d1_l22.mp3", "palabras": [{"t": "Buena", "s": 0.0, "e": 0.313}, {"t": "idea.", "s": 0.337, "e": 0.697}, {"t": "Y", "s": 1.033, "e": 1.115}, {"t": "de", "s": 1.231, "e": 1.3}, {"t": "paso", "s": 1.37, "e": 1.637}, {"t": "nos", "s": 1.695, "e": 1.834}, {"t": "enseña", "s": 1.916, "e": 2.345}, {"t": "más", "s": 2.403, "e": 2.601}, {"t": "palabras", "s": 2.67, "e": 3.135}, {"t": "argentinas.", "s": 3.193, "e": 3.971}]}]}], "estructuras": {"explicacion": "Emoción o valoración + **que** + subjuntivo: **haya/hayan + participio** (perfecto) y **hubiera/hubieran + participio** (pluscuamperfecto).", "puntos": [{"titulo": "Presente + perfecto de subjuntivo: una emoción sobre algo ya terminado", "ejemplos": "Me duele que mi equipo haya perdido el partido. / Es una sorpresa que mis padres hayan vendido nuestra casa. / Lisandro dice que es una sorpresa que sus padres hayan vendido su casa."}, {"titulo": "Estilo indirecto en pasado: el perfecto pasa a pluscuamperfecto", "ejemplos": "Lisandro me dijo que le dolía que su equipo hubiera perdido el partido. / Lisandro dijo que era una sorpresa que sus padres hubieran vendido su casa."}], "nota": "Cuando el verbo de emoción está en presente (dice que es), se usa el perfecto; si pasa al pasado (dijo que era), se usa el pluscuamperfecto."}, "palabras_clave": ["noticias", "peruano", "cortos", "fácil", "entender", "informal", "común", "fanático", "mezcla", "dialecto", "oportunidades", "hubiera", "hayan", "hubieran", "sorpresa", "vendido"], "preguntas": [{"pregunta": "¿Hay algún programa o canal que veas todos los días? ¿Eres un fanático de algo?", "apoyo": "Veo todos los días… / Soy un fanático de… / Me gusta porque su voz es fácil de entender…"}, {"pregunta": "¿Qué acentos o dialectos del español te cuestan más? ¿Cuáles te resultan fáciles?", "apoyo": "Me cuestan… / Es fácil entender a… / La mezcla de acentos me ayuda a…"}, {"pregunta": "¿Qué cosa te duele o te molesta que haya pasado esta semana?", "apoyo": "Me duele que… haya… / Me molesta que… hayan… / Es una pena que…"}, {"pregunta": "¿Qué noticia reciente te ha sorprendido? ¿Qué le dijiste a un amigo sobre eso?", "apoyo": "Es una sorpresa que… hayan… / Le dije que era una sorpresa que… hubieran…"}, {"pregunta": "Piensa en un amigo que te contó una mala noticia. ¿Qué te dijo exactamente?", "apoyo": "Me dijo que le dolía que… hubiera… / Me contó que era una sorpresa que… hubieran…"}, {"pregunta": "¿Tienes un lugar de tu infancia con muchos recuerdos? ¿Qué hacías allí?", "apoyo": "Pasaba allí… / Me encantaba lanzar bolas de nieve / crear muñecos de nieve… / Sería triste que vendieran…"}, {"pregunta": "¿Cómo animas a un amigo cuando está triste?", "apoyo": "Lo invito a… / Seguro se anima si… / De paso podemos…"}], "vocabulario": {"explicacion": "Estas son las palabras que vamos a revisar. A la izquierda, cómo se dice en español; a la derecha 🇺🇸, en inglés.", "items": [{"palabra": "fácil de entender", "traduccion": "easy to understand", "nota": "En español se usa **de** + infinitivo después del adjetivo; no se dice «fácil a entender» ni «fácil para entender».", "ejemplos": [{"texto": "Su voz es fácil de entender.", "traduccion": "His voice is easy to understand.", "audio": "audio/vocabulario/3d59df5d2d96.mp3"}, {"texto": "Los acentos claros son más fáciles de entender.", "traduccion": "Clear accents are easier to understand.", "audio": "audio/vocabulario/a8a909e6d1b3.mp3"}], "audio": "audio/vocabulario/ec6980f334b9.mp3", "quien": "Valentina"}, {"palabra": "una persona común", "traduccion": "an ordinary person", "nota": "**Común** significa normal, corriente. No es «common» en el sentido de «vulgar»; tampoco es lo mismo que «compartido».", "ejemplos": [{"texto": "Habla casi como una persona común.", "traduccion": "He speaks almost like an ordinary person.", "audio": "audio/vocabulario/43799cbf1b0d.mp3"}, {"texto": "Es una persona común, sin lujos.", "traduccion": "He's an ordinary person, with no luxuries.", "audio": "audio/vocabulario/aed3b74cc109.mp3"}], "audio": "audio/vocabulario/65f03ce74076.mp3", "quien": "Mateo"}, {"palabra": "de manera informal", "traduccion": "informally", "nota": "**Informal** no es «informal» en el sentido de «no oficial» únicamente: indica un registro relajado, cercano. Se puede decir también «de forma informal».", "ejemplos": [{"texto": "El presentador habla de manera informal.", "traduccion": "The presenter speaks informally.", "audio": "audio/vocabulario/f0d9e90e06e7.mp3"}, {"texto": "Con amigos escribo de manera informal.", "traduccion": "With friends I write informally.", "audio": "audio/vocabulario/ad4b2207dd1d.mp3"}], "audio": "audio/vocabulario/e53239a4b654.mp3", "quien": "Valentina"}, {"palabra": "la mezcla", "traduccion": "the mix", "nota": "Es un sustantivo femenino. Verbo: **mezclar**. Con «crear oportunidades» suena natural: «la mezcla crea oportunidades».", "ejemplos": [{"texto": "La mezcla de cada dialecto crea oportunidades.", "traduccion": "The mix of each dialect creates opportunities.", "audio": "audio/vocabulario/0fec6afa8a92.mp3"}, {"texto": "Me encanta la mezcla de culturas en mi clase.", "traduccion": "I love the mix of cultures in my class.", "audio": "audio/vocabulario/b14b76eac2f8.mp3"}], "audio": "audio/vocabulario/bdd8f7da07ef.mp3", "quien": "Mateo"}, {"palabra": "los cortos (en YouTube)", "traduccion": "short clips / shorts", "nota": "**Un corto** es un video breve (también «cortometraje» en cine). No confundir con «short» de ropa, que es «pantalones cortos».", "ejemplos": [{"texto": "Lo veo todos los días en cortos en YouTube.", "traduccion": "I watch it every day in short clips on YouTube.", "audio": "audio/vocabulario/26db5c5a623e.mp3"}, {"texto": "Me gustan los cortos porque duran un minuto.", "traduccion": "I like shorts because they last one minute.", "audio": "audio/vocabulario/3df0d49f4c77.mp3"}], "audio": "audio/vocabulario/a6ce00138a0f.mp3", "quien": "Valentina"}, {"palabra": "un programa de noticias", "traduccion": "a news program", "nota": "**Noticias** va en plural: «las noticias», no «la noticia» para el género. Con «programa»: «programa de noticias peruano».", "ejemplos": [{"texto": "Es un programa de noticias peruano.", "traduccion": "It's a Peruvian news program.", "audio": "audio/vocabulario/f9df18cda414.mp3"}, {"texto": "Veo las noticias antes de dormir.", "traduccion": "I watch the news before bed.", "audio": "audio/vocabulario/a7d6372b8085.mp3"}], "audio": "audio/vocabulario/e7ecdc5a3dca.mp3", "quien": "Mateo"}, {"palabra": "un fanático", "traduccion": "a fan", "nota": "En español **fanático** puede sonar fuerte (como «fanatic»). En tono amistoso significa muy aficionado. Sinónimos: «fan», «aficionado».", "ejemplos": [{"texto": "Se nota que eres un fanático.", "traduccion": "You can tell you're a fan.", "audio": "audio/vocabulario/a27a93081308.mp3"}, {"texto": "Mi hermano es fanático del fútbol.", "traduccion": "My brother is a football fan.", "audio": "audio/vocabulario/23b7acfa1e03.mp3"}], "audio": "audio/vocabulario/456d3caf0bc3.mp3", "quien": "Valentina"}, {"palabra": "lanzar bolas de nieve", "traduccion": "to throw snowballs", "nota": "Se dice **lanzar** (o «tirar») bolas de nieve; no se dice «tirar snowballs». «Bola» es la forma redonda.", "ejemplos": [{"texto": "En Bariloche me encantaba lanzar bolas de nieve con mis primos.", "traduccion": "In Bariloche I loved throwing snowballs with my cousins.", "audio": "audio/vocabulario/2cd56935b5b2.mp3"}, {"texto": "Los niños pasaron la tarde lanzando bolas de nieve.", "traduccion": "The kids spent the afternoon throwing snowballs.", "audio": "audio/vocabulario/c44d137c808b.mp3"}], "audio": "audio/vocabulario/cfd09b41b8ef.mp3", "quien": "Mateo"}, {"palabra": "crear muñecos de nieve", "traduccion": "to build snowmen", "nota": "**Muñeco** es un figura de forma humana; «un muñeco de nieve» = snowman. Con nieve también se dice «hacer un muñeco de nieve».", "ejemplos": [{"texto": "En invierno pasaban horas creando muñecos de nieve.", "traduccion": "In winter they spent hours building snowmen.", "audio": "audio/vocabulario/c2483e82447c.mp3"}, {"texto": "Hicimos un muñeco de nieve enorme.", "traduccion": "We made a huge snowman.", "audio": "audio/vocabulario/962dd1f3742f.mp3"}], "audio": "audio/vocabulario/188e8dd39f14.mp3", "quien": "Valentina"}, {"palabra": "Me duele que mi equipo haya perdido el partido.", "traduccion": "It hurts me that my team has lost the game.", "nota": "**Doler** + que + subjuntivo (**haya perdido**). En inglés se usa indicativo («that my team lost»); en español la emoción pide subjuntivo.", "ejemplos": [{"texto": "Me duele que mi equipo haya perdido el partido.", "traduccion": "It hurts me that my team lost the game.", "audio": "audio/vocabulario/a4379186d7a5.mp3"}, {"texto": "Me duele que no hayas venido a la fiesta.", "traduccion": "It hurts me that you didn't come to the party.", "audio": "audio/vocabulario/f99ccb6459e7.mp3"}], "audio": "audio/vocabulario/a4379186d7a5.mp3", "quien": "Mateo"}, {"palabra": "Lisandro me dijo que le dolía que su equipo hubiera perdido el partido.", "traduccion": "Lisandro told me it hurt him that his team had lost the game.", "nota": "En estilo indirecto en pasado, «haya perdido» pasa a **hubiera perdido**; «me duele» pasa a **le dolía**.", "ejemplos": [{"texto": "Lisandro me dijo que le dolía que su equipo hubiera perdido el partido.", "traduccion": "Lisandro told me it hurt him that his team had lost the game.", "audio": "audio/vocabulario/e40530f8505f.mp3"}, {"texto": "Ella dijo que le molestaba que no la hubieran llamado.", "traduccion": "She said it bothered her that they hadn't called her.", "audio": "audio/vocabulario/6cb82a16515f.mp3"}], "audio": "audio/vocabulario/e40530f8505f.mp3", "quien": "Valentina"}, {"palabra": "Es una sorpresa que mis padres hayan vendido nuestra casa.", "traduccion": "It's a surprise that my parents have sold our house.", "nota": "**Es una sorpresa que** + subjuntivo. Con «dijo que era…» usa **hubieran vendido**; con «dice que es…» usa **hayan vendido**.", "ejemplos": [{"texto": "Lisandro dijo que era una sorpresa que sus padres hubieran vendido su casa.", "traduccion": "Lisandro said it was a surprise that his parents had sold their house.", "audio": "audio/vocabulario/42fbee2d5bde.mp3"}, {"texto": "Lisandro dice que es una sorpresa que sus padres hayan vendido su casa.", "traduccion": "Lisandro says it's a surprise that his parents have sold their house.", "audio": "audio/vocabulario/a2d123d03816.mp3"}], "audio": "audio/vocabulario/57f9e1cc1706.mp3", "quien": "Mateo"}]}, "rasgos_profesor": {"valentina": "Valentina\n22 años, colombiana de Medellín, estudiante de intercambio; pelo largo castaño, suéter amarillo y jeans; voz joven, cálida y animada; simpática y curiosa.", "mateo": "Mateo\n23 años, peruano de Lima, estudiante de intercambio; pelo corto negro, camiseta gris y mochila azul; voz tranquila y clara; amable, bromista y muy aficionado a las noticias."}, "idioma": "es", "lengua_estudiante": {"nombre": "inglés", "bandera": "🇺🇸"}, "vocabulario_profesor": ["la voz del presentador es facil de entender", "una persona común que habla de manera informal", "la mezcla de cada dialecto crea oportunidades", "cortos en youtube", "es un programa de noticias peruana", "eres un fanatico", "para lanzar bolas de nieve", "para crear muñecos de nieve", "Me duele que mi equipo haya perdido el partido", "Lisandro me dijo que le dolia que su equipo hubiera perdido el partido", "Es una sorpresa que mis padres hayan vendido nuestra casa", "Lisandro dijo que era una sorpresa que sus padres hubieran vendido su casa", "Lisandro dice que es una sorpresa que sus padres hayan vendido su casa"], "voces": {"valentina": {"id": "qHkrJuifPpn95wK3rm2A", "nombre": "ANDREA MEDELLIN COLOMBIA", "motivo": "Mujer joven colombiana con acento paisa, de Medellín, igual que Valentina; voz joven y cálida."}, "mateo": {"id": "qXvyMc4erc4RzqXLpiiR", "nombre": "Alejandro - Articulated, Clear and Smart", "motivo": "No hay voz masculina peruana disponible. Elijo una voz mexicana joven, clara y articulada, de unos veinte años, que encaja con la voz tranquila y clara de Mateo. Es un acento latinoamericano neutro y distinto del colombiano de Valentina."}}};
+const UI = Object.assign({"lang":"es","tts":"es-US","tag":"Español","tema":"Cambiar tema","escuchar":"Escuchar","todo":"▶ Reproducir todo","solo":"▶ Solo habla {n}","elige2":"Elige un modo. En «Solo habla {a}» tú eres {b}; en «Solo habla {b}» tú eres {a}.","eligeN":"Elige un modo. En «Solo habla…» tú dices las frases de los demás.","vocab_titulo":"Vocabulario para revisar","bandera":"","estructuras":"Estructuras clave","ahora":"Ahora tú","detenido":"Detenido.","detener":"■ Detener","frase_habla":"Frase {i} de {n} · Habla <b>{p}</b>","turno_lbl":"🎤 ¡Tu turno! Lee la frase de {p}","turno_st":"Frase {i} de {n} · <b>Tu turno</b> (eres {p})","fin":"¡Excelente! Conversación terminada. Puedes repetirla cuando quieras.","sel":"✂️ Ocultado selectivo","sel_on":"✅ Terminar ocultado","sel_ayuda":"Haz clic en las palabras que quieras ocultar. Otro clic las vuelve a mostrar.","sel_limpiar":"↺ Mostrar todas las palabras","ocultar":"🙈 Ocultar diálogo de {n}","mostrar":"👁 Mostrar diálogo de {n}","ver_frase":"Ver esta frase","tapar_frase":"Ocultar esta frase","palabra":"Toca una palabra para escucharla","mic":"Pronunciar","escuchando":"🎤 Escuchando… habla ahora","te_entendi":"Te entendí","excelente":"¡Excelente pronunciación!","bien":"¡Muy bien! Casi perfecto","regular":"¡Bien! Repite las palabras en rojo","mal":"Inténtalo otra vez","no_oido":"No te escuché. Pulsa 🎤 y habla cerca del micrófono.","no_mic":"Permite el uso del micrófono para practicar la pronunciación.","no_soporte":"🎤 Para practicar la pronunciación abre esta página en Google Chrome o Microsoft Edge.","no_soporte_ios":"🎤 En iPhone y iPad la práctica de pronunciación funciona en Safari con el Dictado activado (Ajustes › General › Teclado › Activar Dictado).","no_dictado":"Activa el Dictado/Siri en tu dispositivo (Ajustes › General › Teclado › Activar Dictado) y permite el micrófono.","evaluar":"Evaluar mi pronunciación","practica":"Practica la pronunciación","practica_sub":"Escucha cada palabra 🔊 y luego dila tú 🎤","vel":"Velocidad","v_normal":"Normal","v_lento":"Lento","v_muy":"Muy lento"}, {"lang": "es", "tts": "es-US", "tag": "Español", "tema": "Cambiar tema", "escuchar": "Escuchar", "todo": "▶ Reproducir todo", "solo": "▶ Solo habla {n}", "elige2": "Elige un modo. En «Solo habla {a}» tú eres {b}; en «Solo habla {b}» tú eres {a}.", "eligeN": "Elige un modo. En «Solo habla…» tú dices las frases de los demás.", "vocab_titulo": "Vocabulario para revisar", "estructuras": "Estructuras clave", "ahora": "Ahora tú", "detenido": "Detenido.", "detener": "■ Detener", "frase_habla": "Frase {i} de {n} · Habla <b>{p}</b>", "turno_lbl": "🎤 ¡Tu turno! Lee la frase de {p}", "turno_st": "Frase {i} de {n} · <b>Tu turno</b> (eres {p})", "fin": "¡Excelente! Conversación terminada. Puedes repetirla cuando quieras.", "sel": "✂️ Ocultado selectivo", "sel_on": "✅ Terminar ocultado", "sel_ayuda": "Haz clic en las palabras que quieras ocultar. Otro clic las vuelve a mostrar.", "sel_limpiar": "↺ Mostrar todas las palabras", "ocultar": "🙈 Ocultar diálogo de {n}", "mostrar": "👁 Mostrar diálogo de {n}", "ver_frase": "Ver esta frase", "tapar_frase": "Ocultar esta frase", "palabra": "Toca una palabra para escucharla", "mic": "Pronunciar", "escuchando": "🎤 Escuchando… habla ahora", "te_entendi": "Te entendí", "excelente": "¡Excelente pronunciación!", "bien": "¡Muy bien! Casi perfecto", "regular": "¡Bien! Repite las palabras en rojo", "mal": "Inténtalo otra vez", "no_oido": "No te escuché. Pulsa 🎤 y habla cerca del micrófono.", "no_mic": "Permite el uso del micrófono para practicar la pronunciación.", "no_soporte": "🎤 Para practicar la pronunciación abre esta página en Google Chrome o Microsoft Edge.", "no_soporte_ios": "🎤 En iPhone y iPad la práctica de pronunciación funciona en Safari con el Dictado activado (Ajustes › General › Teclado › Activar Dictado).", "no_dictado": "Activa el Dictado/Siri en tu dispositivo (Ajustes › General › Teclado › Activar Dictado) y permite el micrófono.", "evaluar": "Evaluar mi pronunciación", "practica": "Practica la pronunciación", "practica_sub": "Escucha cada palabra 🔊 y luego dila tú 🎤", "vel": "Velocidad", "v_normal": "Normal", "v_lento": "Lento", "v_muy": "Muy lento", "tr_etiqueta": "EN", "bandera": "🇺🇸"} || {});
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ES_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Safari (iPhone, iPad y Mac) solo deja sonar por código un audio que ya se activó con un toque.
+// Con el primer toque en la página activamos todos los audios del diálogo (sin que suenen),
+// así «Reproducir todo» y los turnos pueden pasar de una frase a otra solos.
+const AUDIOS_TODOS = [];
+function desbloquearAudios(){
+  AUDIOS_TODOS.forEach(a => { try { if (a.paused) { const p = a.play(); a.pause(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} });
+  try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+}
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, function f(){
+  desbloquearAudios(); ['touchend', 'click', 'keydown'].forEach(x => document.removeEventListener(x, f, true));
+}, true));
+const T = (k, v = {}) => UI[k].replace(/\{(\w+)\}/g, (_, x) => (v[x] != null ? v[x] : ''));
+
+(function(){
+  const L = LECCION, app = document.getElementById('app');
+  const esc = s => String(s != null ? s : '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // **negrita** en los textos de estructuras
+  const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+  // Personajes: color p1/p2/p3 y lado izquierda/derecha
+  const PJ = {};
+  L.personajes.forEach((p, i) => { PJ[p.id] = Object.assign({k: (i % 3) + 1, lado: i % 2 === 0 ? 'izq' : 'der'}, p); });
+  const nombreCorto = p => (p.nombre || '').split(' ')[0];
+
+  // ---------- Cabecera ----------
+  const elencoTxt = p => `<b>${esc(p.nombre)}</b> · ${esc(p.edad)} · ${esc(p.descripcion)}`;
+  let html = `
+  <section class="hero">
+    ${(L.portada && L.portada.imagen) ? `<img src="${L.portada.imagen}" alt="${esc(L.portada.alt)}">` : ''}
+    <div class="txt">
+      <span class="tag">${esc(UI.tag)} ${esc(L.nivel)} · ${esc(L.objetivo_gramatical)}</span>
+      <h1>${esc(L.titulo)}</h1>
+      <p class="sub">${esc(L.contexto)}</p>
+      <div class="cast">${Object.values(PJ).map(p => `<span class="c${p.k}">${elencoTxt(p)}</span>`).join('')}</div>
+    </div>
+  </section>`;
+
+  L.dialogos.forEach((d, di) => {
+    const hablan = Object.values(PJ).filter(p => d.lineas.some(l => l.personaje === p.id));
+    html += `<section class="dlg" data-d="${di}">
+      ${L.dialogos.length > 1 ? `<h2>${di + 1}. ${esc(d.titulo)}</h2>` : ''}
+      <div class="controls">
+        <button class="b mode" data-mode="all">${esc(UI.todo)}</button>
+        ${hablan.map(p => `<button class="b mode k${p.k}" data-mode="${esc(p.id)}">${esc(T('solo', {n: nombreCorto(p)}))}</button>`).join('')}
+        <div class="hidebar">${hablan.map(p => `<button type="button" class="hidebtn k${p.k}" data-pj="${esc(p.id)}" aria-pressed="false">${esc(T('ocultar', {n: nombreCorto(p)}))}</button>`).join('')}
+          <button type="button" class="hidebtn selbtn" aria-pressed="false">${esc(UI.sel)}</button>
+          <button type="button" class="hidebtn limpiarbtn">${esc(UI.sel_limpiar)}</button></div>
+        <div class="speed" role="group" aria-label="${esc(UI.vel)}">🐢 ${esc(UI.vel)}:
+          <button type="button" data-rate="1">${esc(UI.v_normal)}</button>
+          <button type="button" data-rate="0.8">${esc(UI.v_lento)}</button>
+          <button type="button" data-rate="0.65">${esc(UI.v_muy)}</button>
+        </div>
+        ${SR ? `<label class="evalturno"><input type="checkbox" class="evalchk"> 🎤 ${esc(UI.evaluar)}</label>` : ''}
+        <div class="status">${hablan.length === 2
+          ? esc(T('elige2', {a: nombreCorto(hablan[0]), b: nombreCorto(hablan[1])}))
+          : esc(UI.eligeN)}</div>
+      </div>
+      <div class="chat"></div>
+    </section>`;
+  });
+
+  // Palabras clave para practicar (únicas, en orden de aparición)
+  const PRACT = [];
+  { const vistos = new Set();
+    L.dialogos.forEach((d, di) => d.lineas.forEach((ln, li) => (ln.palabras || []).forEach((p, k) => {
+      if (!p.c) return;
+      const n = p.t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+      const key = n.toLowerCase();
+      if (n && !vistos.has(key)) { vistos.add(key); PRACT.push({n, di, li, k}); }
+    }))); }
+  if (PRACT.length) {
+    html += `<h2>${esc(UI.practica)}</h2><p class="sub" style="margin:-6px 0 12px">${esc(UI.practica_sub)}</p>
+      <div class="chips">${PRACT.map((x, j) => `<span class="chip" data-j="${j}">${esc(x.n)}
+        <button class="oir" type="button" aria-label="${esc(UI.escuchar)}">🔊</button>
+        ${SR ? `<button class="mic" type="button" aria-label="${esc(UI.mic)}">🎤</button>` : ''}<span class="nota"></span></span>`).join('')}</div>
+      ${SR ? '' : `<div class="aviso-voz">${esc(UI.no_soporte)}</div>`}`;
+  }
+
+  // Sección final: vocabulario para revisar (nuevo formato o formato antiguo hecho a mano)
+  const VOC = L.vocabulario ? {explicacion: L.vocabulario.explicacion, items: (L.vocabulario.items || []).map(v => ({
+                  p: v.palabra, t: v.traduccion, nota: v.nota, a: v.audio, quien: v.quien,
+                  ej: (v.ejemplos || []).map(x => ({p: x.texto, t: x.traduccion, a: x.audio}))}))}
+            : (L.estructuras && L.estructuras.vocab) ? {explicacion: L.estructuras.explicacion, items: L.estructuras.vocab.map(v => ({
+                  p: v.es, t: v.pt, nota: v.nota, ej: (v.ejemplos || []).map(x => ({p: x.es, t: x.pt}))})), bandera: '🇧🇷'}
+            : null;
+  if (VOC && VOC.items.length) {
+    const B = VOC.bandera || UI.bandera || '';
+    html += `<h2>${esc(UI.vocab_titulo)}</h2>
+      ${VOC.explicacion ? `<p class="sub" style="margin:-6px 0 12px">${neg(VOC.explicacion)}</p>` : ''}
+      <div class="vocab">${VOC.items.map((v, i) => `<div class="card vcard">
+        <div class="vhead"><span class="vnum">${i + 1}</span><span class="ves">${esc(v.p)}</span>
+          <button class="voir" type="button" data-say="${esc(v.p)}" data-vi="${i}" aria-label="${esc(UI.escuchar)}">🔊</button>
+          <span class="vpt">${B} ${esc(v.t)}</span>${v.quien ? `<span class="vvoz">🎙 ${esc(v.quien)}</span>` : ''}</div>
+        ${v.nota ? `<p class="vnota">${neg(v.nota)}</p>` : ''}
+        <ul class="vex">${v.ej.map((x, j) => `<li><span class="xes">${esc(x.p)} <button class="voir" type="button" data-say="${esc(x.p)}" data-vi="${i}" data-ej="${j}" aria-label="${esc(UI.escuchar)}">🔊</button></span><span class="xpt">${B} ${esc(x.t)}</span></li>`).join('')}</ul>
+      </div>`).join('')}</div>`;
+  }
+
+  if (L.estructuras && L.estructuras.puntos) {
+    const E = L.estructuras;
+    html += `<h2>${esc(UI.estructuras)}</h2><div class="card">
+      ${E.explicacion ? `<p style="margin:0 0 8px">${neg(E.explicacion)}</p>` : ''}
+      <ul>${(E.puntos || []).map(p => `<li><b>${esc(p.titulo)}:</b> ${esc(p.ejemplos)}</li>`).join('')}</ul>
+      ${E.nota ? `<p style="margin:14px 0 0"><i>${esc(E.nota)}</i></p>` : ''}
+    </div>`;
+  }
+  if (L.preguntas && L.preguntas.length) {
+    html += `<h2>${esc(UI.ahora)}</h2><div class="card"><ol class="q">
+      ${L.preguntas.map(q => `<li>${esc(q.pregunta)}${q.apoyo ? ` <small>${esc(q.apoyo)}</small>` : ''}</li>`).join('')}
+    </ol></div>`;
+  }
+  app.innerHTML = html;
+
+  // ---------- Reproducción (un controlador para toda la página) ----------
+  let vocesES = [];
+  const cargarVoces = () => { vocesES = (speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith(UI.lang)); };
+  if (window.speechSynthesis) { cargarVoces(); speechSynthesis.onvoiceschanged = cargarVoces; }
+
+  let current = null, currentBtn = null, run = 0, activo = null, timer = null;
+  const todas = [];   // [{sec, msgs, lineas, audios, modeBtns, statusEl}]
+
+  function stopAudio(){
+    if (current) { if (current.pause) { current.pause(); current.currentTime = 0; } }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (currentBtn) { currentBtn.classList.remove('on'); currentBtn.textContent = '🔊'; }
+    current = null; currentBtn = null;
+  }
+  function clearMarks(){
+    todas.forEach(D => D.msgs.forEach(m => { m.classList.remove('now', 'turn'); m.querySelectorAll('.turnbar,.turnlbl').forEach(x => x.remove()); }));
+  }
+  function stopAll(){
+    run++; clearTimeout(timer); stopAudio(); clearMarks(); limpiarPalabras(); activo = null;
+    try { if (recActual) recActual.abort(); } catch (e) {}
+    document.querySelectorAll('.mic.rec').forEach(b => b.classList.remove('rec'));
+    todas.forEach(D => D.modeBtns.forEach(b => { b.classList.remove('active'); b.textContent = D.labels[b.dataset.mode]; }));
+  }
+  // ======== Reconocimiento de voz y puntuación ========
+  let recActual = null;
+  const normTxt = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+                        .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  function lev(a, b){
+    const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+    let prev = Array.from({length: n + 1}, (_, j) => j);
+    for (let i = 1; i <= m; i++){
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  const parecido = (a, b) => { const s = 1 - lev(a, b) / Math.max(a.length, b.length, 1); return s < 0.5 ? 0 : s * s; };
+  // Alinea las palabras esperadas con las oídas (programación dinámica) y da una nota a cada una
+  function puntuar(esperado, oido){
+    const E = esperado.map(normTxt).map(x => x.replace(/\s/g, '')), O = normTxt(oido).split(' ').filter(Boolean);
+    const m = E.length, n = O.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+      dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + (E[i - 1] ? parecido(E[i - 1], O[j - 1]) : 1));
+    const notas = new Array(m).fill(0);
+    let i = m, j = n;
+    while (i > 0 && j > 0){
+      const s = E[i - 1] ? parecido(E[i - 1], O[j - 1]) : 1;
+      if (dp[i][j] === dp[i - 1][j - 1] + s && s > 0){ notas[i - 1] = s; i--; j--; }
+      else if (dp[i][j] === dp[i - 1][j]) i--; else j--;
+    }
+    E.forEach((e, k) => { if (!e) notas[k] = 1; });   // signos sueltos: no cuentan en contra
+    const validas = E.filter(Boolean).length || 1;
+    const total = notas.reduce((a, b, k) => a + (E[k] ? b : 0), 0);
+    let pts = Math.round(100 * total / validas);
+    const extra = Math.max(0, n - validas); pts = Math.max(0, pts - extra * 3);
+    return {pts, notas};
+  }
+  const colorNota = p => p >= 90 ? '#2f9e6b' : p >= 75 ? '#5aa84f' : p >= 50 ? '#e08a28' : '#d64545';
+  const textoNota = p => p >= 90 ? UI.excelente : p >= 75 ? UI.bien : p >= 50 ? UI.regular : UI.mal;
+  function escuchar(esperado){
+    return new Promise(res => {
+      if (!SR) return res({error: 'soporte'});
+      try { if (recActual) recActual.abort(); } catch (e) {}
+      const r = new SR(); recActual = r;
+      r.lang = UI.tts; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+      let hecho = false;
+      const limite = setTimeout(() => { if (!hecho){ hecho = true; try { r.abort(); } catch (e) {} res({error: 'no-speech'}); } }, 12000);
+      r.onresult = ev => {
+        clearTimeout(limite);
+        const alts = Array.from(ev.results[0]).map(a => a.transcript);
+        let mejor = null;
+        alts.forEach(a => { const p = puntuar(esperado, a); if (!mejor || p.pts > mejor.pts) mejor = Object.assign(p, {oido: a}); });
+        hecho = true; res(mejor);
+      };
+      r.onerror = ev => { clearTimeout(limite); if (!hecho){ hecho = true; res({error: ev.error}); } };
+      r.onend = () => { if (!hecho){ hecho = true; res({error: 'no-speech'}); } recActual = null; };
+      try { r.start(); } catch (e) { hecho = true; res({error: 'start'}); }
+    });
+  }
+  function tokensDe(ln){ return ln.texto.split(/\s+/).filter(Boolean).map(tok => /\d/.test(tok) ? tok.replace(/[^\d]+/g, ' ').trim() : tok); }
+  function mostrarResultado(m, wordEls, r){
+    m.querySelectorAll('.eval').forEach(x => x.remove());
+    wordEls.forEach(w => w.classList.remove('ok', 'meh', 'bad'));
+    const box = document.createElement('div'); box.className = 'eval';
+    if (r.error){
+      box.innerHTML = '<span class="msg2"></span>';
+      box.querySelector('.msg2').textContent = r.error === 'service-not-allowed' ? UI.no_dictado : r.error === 'not-allowed' ? UI.no_mic : r.error === 'soporte' ? (ES_IOS ? UI.no_soporte_ios : UI.no_soporte) : UI.no_oido;
+    } else {
+      r.notas.forEach((s, k) => { if (wordEls[k]) wordEls[k].classList.add(s >= 0.8 ? 'ok' : s >= 0.6 ? 'meh' : 'bad'); });
+      box.innerHTML = '<span class="pts"></span><span class="msg2"><b></b><span class="oido"></span></span>';
+      box.querySelector('.pts').textContent = r.pts; box.querySelector('.pts').style.background = colorNota(r.pts);
+      box.querySelector('b').textContent = textoNota(r.pts);
+      box.querySelector('.oido').textContent = UI.te_entendi + ': «' + r.oido + '»';
+    }
+    m.appendChild(box);
+  }
+  async function evaluarLinea(D, i, boton){
+    const ln = D.lineas[i], m = D.msgs[i], ws = [...m.querySelectorAll('.w')];
+    if (boton) { boton.classList.add('rec'); boton.title = UI.escuchando; }
+    D.statusEl.textContent = UI.escuchando;
+    const r = await escuchar(tokensDe(ln));
+    if (boton) { boton.classList.remove('rec'); boton.title = UI.mic; }
+    D.statusEl.textContent = '';
+    mostrarResultado(m, ws, r);
+    return r;
+  }
+
+  function hablarTTS(ln){
+    return new Promise(res => {
+      if (!window.speechSynthesis) return res();
+      const u = new SpeechSynthesisUtterance(ln.texto);
+      u.lang = UI.tts; u.rate = 0.95 * RATE;
+      const p = PJ[ln.personaje] || {};
+      if (vocesES.length) u.voice = vocesES[(p.k - 1) % vocesES.length];
+      u.pitch = p.genero === 'masculino' ? 0.85 : 1.15;
+      u.onend = u.onerror = () => res();
+      current = {}; speechSynthesis.speak(u);
+    });
+  }
+  function playOne(D, i, btn){
+    const same = currentBtn === btn; stopAudio(); if (same) return Promise.resolve();
+    currentBtn = btn; btn.classList.add('on'); btn.textContent = '⏸';
+    const fin = () => { if (currentBtn === btn) stopAudio(); };
+    const a = D.audios[i];
+    if (!a) return hablarTTS(D.lineas[i]).then(fin);
+    a.currentTime = 0; a.preservesPitch = true; a.playbackRate = RATE; current = a;
+    seguirPalabras(D, i, a);
+    return new Promise(res => {
+      a.onended = () => { if (current === a) fin(); limpiarPalabras(); res(); };
+      a.play().catch(res);
+    });
+  }
+
+  // ---- Palabras: resaltado mientras suena y reproducción de una sola palabra ----
+  function limpiarPalabras(){ document.querySelectorAll('.w.wnow').forEach(x => x.classList.remove('wnow')); }
+  function seguirPalabras(D, i, a){
+    const pal = D.lineas[i].palabras; if (!pal) return;
+    const ws = D.msgs[i] ? D.msgs[i].querySelectorAll('.w') : [];
+    const paso = () => {
+      if (current !== a || a.paused || a.ended) { ws.forEach(x => x.classList.remove('wnow')); return; }
+      const t = a.currentTime;
+      pal.forEach((p, k) => { if (ws[k]) ws[k].classList.toggle('wnow', p.s != null && t >= p.s && t < p.e + 0.05); });
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+  function hablarPalabraTTS(texto, el){
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(texto.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''));
+    u.lang = UI.tts; u.rate = 0.9 * RATE;
+    el.classList.add('wnow'); u.onend = u.onerror = () => el.classList.remove('wnow');
+    current = {}; speechSynthesis.speak(u);
+  }
+  let tapar = () => {};
+  const audiosPalabra = {};
+  function playWord(D, i, k, el){
+    const p = (D.lineas[i].palabras || [])[k], a = D.audios[i];
+    if (p && p.a){   // grabación propia de la palabra (palabras clave y artículos)
+      const ap = audiosPalabra[p.a] || (audiosPalabra[p.a] = new Audio(p.a));
+      ap.currentTime = 0; ap.preservesPitch = true; ap.playbackRate = RATE; current = ap;
+      el.classList.add('wnow');
+      ap.onended = ap.onpause = () => el.classList.remove('wnow');
+      ap.play().catch(() => el.classList.remove('wnow'));
+      return;
+    }
+    if (!a || !p || p.s == null) return hablarPalabraTTS(el.textContent, el);
+    const ini = Math.max(0, p.s - 0.04), finT = p.e + 0.08;
+    a.preservesPitch = true; a.playbackRate = RATE; current = a;
+    const arrancar = () => {
+      a.currentTime = ini; el.classList.add('wnow');
+      a.play().catch(() => {});
+      const vigila = () => {
+        if (current !== a || a.paused) { el.classList.remove('wnow'); return; }
+        if (a.currentTime >= finT) { a.pause(); el.classList.remove('wnow'); current = null; return; }
+        requestAnimationFrame(vigila);
+      };
+      requestAnimationFrame(vigila);
+    };
+    if (a.readyState >= 1) arrancar(); else a.addEventListener('loadedmetadata', arrancar, {once: true});
+  }
+  let RATE = 1;
+  try { const g = parseFloat(localStorage.getItem('velocidad_audio')); if (g > 0) RATE = g; } catch (e) {}
+  function aplicarVelocidad(r){
+    RATE = r;
+    try { localStorage.setItem('velocidad_audio', String(r)); } catch (e) {}
+    document.querySelectorAll('.speed button').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.rate) === r)));
+    if (current && current.pause) current.playbackRate = r;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.speed button'); if (b) aplicarVelocidad(parseFloat(b.dataset.rate));
+  });
+  const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  function pauseFor(D, i){
+    const a = D.audios[i], d = a ? a.duration : NaN;
+    const base = (isFinite(d) && d > 0 ? d : D.lineas[i].texto.split(/\s+/).length * 0.45) / RATE;
+    return Math.max(3500, Math.round(base * 2000 + 1500));
+  }
+
+  async function start(D, m){
+    const was = activo; stopAll();
+    if (was === D.idx + ':' + m) { D.statusEl.textContent = UI.detenido; return; }
+    activo = D.idx + ':' + m; const myRun = run;
+    const btn = D.modeBtns.find(b => b.dataset.mode === m);
+    btn.classList.add('active'); btn.textContent = UI.detener;
+    for (let i = 0; i < D.lineas.length; i++){
+      if (run !== myRun) return;
+      const l = D.lineas[i], el = D.msgs[i], nom = nombreCorto(PJ[l.personaje] || {nombre: l.personaje});
+      clearMarks();
+      el.scrollIntoView({behavior: 'smooth', block: 'center'});
+      if (m === 'all' || l.personaje === m){
+        el.classList.add('now');
+        D.statusEl.innerHTML = T('frase_habla', {i: i + 1, n: D.lineas.length, p: esc(nom)});
+        await playOne(D, i, el.querySelector('.play'));
+        if (run !== myRun) return;
+        await wait(m === 'all' ? 600 : 400);
+      } else {
+        const ms = pauseFor(D, i);
+        el.classList.add('turn');
+        const lbl = document.createElement('div'); lbl.className = 'turnlbl'; lbl.textContent = T('turno_lbl', {p: nom});
+        const bar = document.createElement('div'); bar.className = 'turnbar'; bar.innerHTML = '<i></i>';
+        el.append(lbl, bar);
+        D.statusEl.innerHTML = T('turno_st', {i: i + 1, n: D.lineas.length, p: esc(nom)});
+        const fill = bar.firstChild;
+        const evalOn = SR && !!(D.sec.querySelector('.evalchk') || {}).checked;
+        if (evalOn){
+          bar.remove();
+          const r = await evaluarLinea(D, i, el.querySelector('.mic'));
+          if (run !== myRun) return;
+          await wait(r.error ? 1200 : 2200);
+        } else {
+          requestAnimationFrame(() => { fill.style.transition = 'width ' + ms + 'ms linear'; fill.style.width = '100%'; });
+          await wait(ms);
+        }
+      }
+    }
+    if (run === myRun){ stopAll(); D.statusEl.textContent = UI.fin; }
+  }
+
+  document.querySelectorAll('section.dlg').forEach(sec => {
+    const idx = +sec.dataset.d, d = L.dialogos[idx], chat = sec.querySelector('.chat');
+    const D = {idx, sec, lineas: d.lineas, statusEl: sec.querySelector('.status'),
+               modeBtns: [...sec.querySelectorAll('.mode')], labels: {}};
+    D.modeBtns.forEach(b => D.labels[b.dataset.mode] = b.textContent);
+    D.audios = d.lineas.map(l => { if (!l.audio) return null; const a = new Audio(l.audio); a.preload = 'auto'; a.setAttribute('playsinline', ''); AUDIOS_TODOS.push(a); return a; });
+    D.msgs = d.lineas.map((l, i) => {
+      const p = PJ[l.personaje] || {k: 1, lado: 'izq', nombre: l.personaje};
+      const m = document.createElement('div'); m.className = 'msg p' + p.k + ' ' + p.lado;
+      m.innerHTML = '<div class="name"></div><div class="bubble"><button class="play" aria-label="' + esc(UI.escuchar) + '">🔊</button><span class="txt"></span></div>';
+      m.querySelector('.name').textContent = nombreCorto(p);
+      const txt = m.querySelector('.bubble .txt');
+      const toks = l.texto.split(/\s+/).filter(Boolean);
+      toks.forEach((tok, k) => {
+        if (k) txt.appendChild(document.createTextNode(' '));
+        const pk = (l.palabras || [])[k];
+        // Si el número lleva puntuación al final (21:30.), el paréntesis va antes del signo: 21:30 (…).
+        let visible = tok, cola = '';
+        if (pk && pk.n) { const m = tok.match(/^(.*?\d[º°ª%]?)([.,;:!?…)»"]+)$/); if (m) { visible = m[1]; cola = m[2]; } }
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = visible; w.dataset.k = k;
+        if (pk && pk.c) w.classList.add('clave');
+        w.title = UI.palabra;
+        w.onclick = e => {
+          e.stopPropagation();
+          if (D.selectivo) { tapar(D, w, !w.classList.contains('tapada')); return; }
+          if (w.classList.contains('tapada')) { tapar(D, w, false); w.classList.add('descubierta'); }
+          stopAll(); playWord(D, i, k, w);
+        };
+        txt.appendChild(w);
+        if (pk && pk.n) {   // número escrito en letras: 20 (veinte)
+          const n = document.createElement('span'); n.className = 'num'; n.textContent = ' (' + pk.n + ')';
+          txt.appendChild(n);
+          if (cola) txt.appendChild(document.createTextNode(cola));
+        }
+      });
+      if (l.traduccion && UI.tr_etiqueta){
+        const tr = document.createElement('span'); tr.className = 'tr';
+        tr.innerHTML = '<button class="trb" type="button"></button><span class="trp" role="tooltip"></span>';
+        tr.querySelector('.trb').textContent = UI.tr_etiqueta;
+        tr.querySelector('.trb').setAttribute('aria-label', UI.tr_etiqueta);
+        tr.querySelector('.trp').textContent = l.traduccion;
+        // En pantallas táctiles: tocar para mostrar / ocultar
+        tr.querySelector('.trb').addEventListener('click', e => {
+          e.stopPropagation();
+          const abierto = tr.classList.contains('show');
+          document.querySelectorAll('.tr.show').forEach(x => x.classList.remove('show'));
+          if (!abierto) tr.classList.add('show');
+        });
+        m.querySelector('.bubble').appendChild(tr);
+      }
+      const ver = document.createElement('button'); ver.className = 'ver'; ver.type = 'button'; ver.textContent = '👁';
+      ver.title = UI.ver_frase; ver.setAttribute('aria-label', UI.ver_frase);
+      ver.onclick = e => {
+        e.stopPropagation();
+        const visto = m.classList.toggle('visto');
+        ver.textContent = visto ? '🙈' : '👁';
+        ver.title = visto ? UI.tapar_frase : UI.ver_frase; ver.setAttribute('aria-label', ver.title);
+      };
+      m.querySelector('.bubble').appendChild(ver);
+      m.dataset.pj = l.personaje; m.dataset.i = i;
+      if (SR){
+        const mic = document.createElement('button'); mic.className = 'mic'; mic.type = 'button'; mic.textContent = '🎤';
+        mic.title = UI.mic; mic.setAttribute('aria-label', UI.mic);
+        mic.onclick = e => { e.stopPropagation(); stopAll(); evaluarLinea(D, i, mic); };
+        m.querySelector('.bubble').appendChild(mic);
+      }
+      const btn = m.querySelector('.play');
+      btn.onclick = () => { stopAll(); playOne(D, i, btn); };
+      chat.appendChild(m);
+      if (l.escena && l.escena.imagen){
+        const f = document.createElement('figure'); f.className = 'scene';
+        const im = document.createElement('img'); im.src = l.escena.imagen; im.alt = l.escena.alt || '';
+        f.appendChild(im); chat.appendChild(f);
+      }
+      return m;
+    });
+    // ---- Ocultado selectivo de palabras ----
+    const claveGuardado = 'tapadas:' + location.pathname + ':' + idx;
+    D.selectivo = false;
+    const selBtn = sec.querySelector('.selbtn'), limpiarBtn = sec.querySelector('.limpiarbtn');
+    const textoEstado = D.statusEl.innerHTML;
+    function guardarTapadas(){
+      const lista = [...sec.querySelectorAll('.w.tapada')].map(w => w.closest('.msg').dataset.i + ':' + w.dataset.k);
+      sec.classList.toggle('sec-tapadas', lista.length > 0);
+      try { localStorage.setItem(claveGuardado, JSON.stringify(lista)); } catch (e) {}
+    }
+    tapar = function(Dx, w, on){
+      w.classList.toggle('tapada', on); w.classList.remove('descubierta');
+      const n = w.nextElementSibling; if (n && n.classList.contains('num')) n.classList.toggle('tapada', on);
+      (Dx.guardar || guardarTapadas)();
+    };
+    D.guardar = guardarTapadas;
+    selBtn.onclick = () => {
+      D.selectivo = !D.selectivo; stopAll();
+      selBtn.setAttribute('aria-pressed', String(D.selectivo));
+      selBtn.textContent = D.selectivo ? UI.sel_on : UI.sel;
+      sec.classList.toggle('modo-sel', D.selectivo);
+      D.statusEl.innerHTML = D.selectivo ? esc(UI.sel_ayuda) : textoEstado;
+    };
+    limpiarBtn.onclick = () => {
+      sec.querySelectorAll('.w.tapada, .num.tapada').forEach(x => x.classList.remove('tapada'));
+      sec.querySelectorAll('.w.descubierta').forEach(x => x.classList.remove('descubierta'));
+      guardarTapadas();
+    };
+    try {
+      (JSON.parse(localStorage.getItem(claveGuardado) || '[]')).forEach(c => {
+        const [mi, k] = c.split(':'); const m = D.msgs[+mi]; const w = m && m.querySelectorAll('.w')[+k];
+        if (w) { w.classList.add('tapada'); const n = w.nextElementSibling; if (n && n.classList.contains('num')) n.classList.add('tapada'); }
+      });
+      sec.classList.toggle('sec-tapadas', !!sec.querySelector('.w.tapada'));
+    } catch (e) {}
+
+    sec.querySelectorAll('.hidebtn[data-pj]').forEach(hb => hb.onclick = () => {
+      const on = hb.getAttribute('aria-pressed') !== 'true';
+      const p = PJ[hb.dataset.pj];
+      hb.setAttribute('aria-pressed', String(on));
+      hb.textContent = T(on ? 'mostrar' : 'ocultar', {n: nombreCorto(p)});
+      D.msgs.forEach(m => {
+        if (m.dataset.pj !== hb.dataset.pj) return;
+        m.classList.toggle('oculto', on); m.classList.remove('visto');
+        const v = m.querySelector('.ver'); if (v){ v.textContent = '👁'; v.title = UI.ver_frase; }
+      });
+    });
+    D.modeBtns.forEach(b => b.onclick = () => start(D, b.dataset.mode));
+    todas.push(D);
+  });
+
+  document.querySelectorAll('.chip').forEach(ch => {
+    const x = PRACT[+ch.dataset.j], D = todas[x.di];
+    const wEl = D.msgs[x.li].querySelectorAll('.w')[x.k];
+    ch.querySelector('.oir').onclick = e => { e.stopPropagation(); stopAll(); playWord(D, x.li, x.k, wEl); };
+    const mic = ch.querySelector('.mic');
+    if (mic) mic.onclick = async e => {
+      e.stopPropagation(); stopAll();
+      mic.classList.add('rec');
+      const r = await escuchar([x.n]);
+      mic.classList.remove('rec');
+      const nota = ch.querySelector('.nota'); nota.style.display = 'inline-block';
+      if (r.error){ nota.textContent = '?'; nota.style.background = '#999'; nota.title = r.error === 'not-allowed' ? UI.no_mic : UI.no_oido; }
+      else { nota.textContent = r.pts; nota.style.background = colorNota(r.pts); nota.title = UI.te_entendi + ': «' + r.oido + '»'; }
+    };
+  });
+  if (!SR && !PRACT.length) {
+    const av = document.createElement('div'); av.className = 'aviso-voz'; av.textContent = ES_IOS ? UI.no_soporte_ios : UI.no_soporte;
+    { const cc = document.querySelector('section.dlg .controls'); if (cc) cc.parentNode.insertBefore(av, cc.nextSibling); }
+  }
+
+  const audiosVocab = {};
+  document.querySelectorAll('.voir').forEach(b => b.onclick = e => {
+    e.stopPropagation(); stopAll();
+    const it = VOC && b.dataset.vi != null ? VOC.items[+b.dataset.vi] : null;
+    const src = it ? (b.dataset.ej != null ? (it.ej[+b.dataset.ej] || {}).a : it.a) : null;
+    if (src) {   // grabación de ElevenLabs con la voz de un personaje
+      const k = b.dataset.vi + '_' + (b.dataset.ej != null ? b.dataset.ej : 'p');
+      const a = audiosVocab[k] || (audiosVocab[k] = new Audio(src));
+      a.currentTime = 0; a.preservesPitch = true; a.playbackRate = RATE; current = a;
+      b.textContent = '⏸'; a.onended = a.onpause = () => { b.textContent = '🔊'; };
+      a.play().catch(() => { b.textContent = '🔊'; });
+      return;
+    }
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(b.dataset.say.replace(/\(.*?\)/g, ''));
+    u.lang = UI.tts; u.rate = 0.9 * RATE; if (vocesES.length) u.voice = vocesES[0];
+    speechSynthesis.speak(u);
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.tr.show').forEach(x => x.classList.remove('show')));
+  aplicarVelocidad(RATE);
+  document.getElementById('theme').setAttribute('aria-label', UI.tema);
+  document.getElementById('theme').onclick = () => {
+    const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  };
+})();
+
+;(function(){ var x = document.getElementById('sinjs'); if (x && document.querySelector('#app section')) x.remove(); })();
+</script>
+</body>
+</html>
