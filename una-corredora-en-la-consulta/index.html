@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una consulta después del maratón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf5ee; --surface:#ffffff; --ink:#2b2420; --muted:#6f6158; --line:#e8ddd0;
+  --p1:#dfe6f6; --p1ink:#1f2e55; --p1name:#2f4f9e;
+  --p2:#f8e7c2; --p2ink:#553c0c; --p2name:#a06a06;
+  --p3:#dcefe4; --p3ink:#173d29; --p3name:#2c7a50;
+  --accent:#b8612a; --accentink:#fff; --chip:#fff3e4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1814; --surface:#26211c; --ink:#f2ebe3; --muted:#b5a89b; --line:#3a332c;
+    --p1:#263457; --p1ink:#e2e9fb; --p1name:#9db5f2;
+    --p2:#4a3a17; --p2ink:#fbecc9; --p2name:#f0c060;
+    --p3:#1e3a2b; --p3ink:#dcf3e6; --p3name:#7fd3a3;
+    --accent:#e08a4e; --accentink:#1c1814; --chip:#3a2c20;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1814; --surface:#26211c; --ink:#f2ebe3; --muted:#b5a89b; --line:#3a332c;
+  --p1:#263457; --p1ink:#e2e9fb; --p1name:#9db5f2;
+  --p2:#4a3a17; --p2ink:#fbecc9; --p2name:#f0c060;
+  --p3:#1e3a2b; --p3ink:#dcf3e6; --p3name:#7fd3a3;
+  --accent:#e08a4e; --accentink:#1c1814; --chip:#3a2c20;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
+.theme{position:fixed;top:12px;right:12px;z-index:5;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer}
+.hero{margin:16px 0 0;border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
+.hero img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
+.hero .txt{padding:20px 22px 24px}
+.tag{display:inline-block;background:var(--chip);color:var(--accent);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:999px;letter-spacing:.02em}
+h1{font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.15;margin:12px 0 8px}
+h2{font-family:Fraunces,Georgia,serif;font-size:1.5rem;margin:40px 0 14px}
+.sub{color:var(--muted);margin:0}
+.cast{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cast span{font-size:.85rem;padding:6px 12px;border-radius:12px}
+.cast .c1{background:var(--p1);color:var(--p1ink)} .cast .c2{background:var(--p2);color:var(--p2ink)} .cast .c3{background:var(--p3);color:var(--p3ink)}
+.dlg h2{margin-bottom:0}
+.controls{position:sticky;top:0;z-index:4;background:var(--bg);padding:14px 0 10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-top:28px}
+.dlg h2 + .controls{margin-top:10px}
+.speed{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:.82rem;font-weight:700;color:var(--muted)}
+.speed button{font:inherit;font-size:.82rem;font-weight:700;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:520px){.speed{margin-left:0}}
+button.b{font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+button.b.main{background:var(--accent);color:var(--accentink);border-color:var(--accent)}
+button.b:disabled{opacity:.45;cursor:default}
+button.b.mode.k1{border-color:var(--p1name);color:var(--p1name)}
+button.b.mode.k2{border-color:var(--p2name);color:var(--p2name)}
+button.b.mode.k3{border-color:var(--p3name);color:var(--p3name)}
+button.b.mode.active{background:var(--accent);border-color:var(--accent);color:var(--accentink)}
+.status{width:100%;color:var(--muted);font-weight:600;font-size:.9rem;min-height:1.4em}
+.hidebar{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+.hidebtn{font:inherit;font-size:.85rem;font-weight:700;border-radius:10px;padding:7px 12px;cursor:pointer;border:1.5px dashed var(--line);background:var(--surface);color:var(--ink)}
+.hidebtn.k1{border-color:var(--p1name);color:var(--p1name)}.hidebtn.k2{border-color:var(--p2name);color:var(--p2name)}.hidebtn.k3{border-color:var(--p3name);color:var(--p3name)}
+.hidebtn[aria-pressed="true"]{border-style:solid;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.selbtn{border-style:solid}
+.limpiarbtn{display:none}
+.sec-tapadas .limpiarbtn{display:inline-block}
+.modo-sel .chat .w{cursor:crosshair;outline:1px dashed rgba(127,127,127,.5);outline-offset:1px}
+.w.tapada,.num.tapada{color:transparent !important;background:var(--line) !important;border-radius:6px;text-decoration:none;user-select:none;-webkit-user-select:none;box-shadow:none !important}
+.w.tapada{cursor:help}
+.w.tapada.wnow{color:transparent !important;outline:2px solid var(--accent)}
+.w.descubierta{background:rgba(224,138,40,.2);box-shadow:inset 0 -2px 0 #e08a28;border-radius:4px}
+.msg.oculto:not(.visto) .bubble .txt{filter:blur(7px);user-select:none;-webkit-user-select:none;pointer-events:none}
+.msg.oculto:not(.visto) .tr{display:none}
+.ver{display:none;flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:1rem}
+.msg.oculto .ver{display:inline-grid;place-items:center}
+.msg.oculto:not(.visto) .ver{background:var(--accent);border-color:var(--accent);color:var(--accentink)}
+.status b{color:var(--accent)}
+.msg.now .bubble{outline:3px solid var(--accent);outline-offset:2px}
+.msg.turn .bubble{outline:3px dashed var(--accent);outline-offset:2px}
+.turnbar{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden;width:100%}
+.turnbar i{display:block;height:100%;background:var(--accent);width:0}
+.turnlbl{font-size:.8rem;font-weight:700;color:var(--accent);margin:6px 6px 0}
+.chat{display:flex;flex-direction:column;gap:14px;padding-top:20px;min-height:120px}
+.msg{max-width:85%;display:flex;flex-direction:column;animation:in .35s ease}
+.msg.izq{align-self:flex-start}.msg.der{align-self:flex-end;align-items:flex-end}
+.name{font-size:.8rem;font-weight:700;margin:0 6px 4px}
+.p1 .name{color:var(--p1name)}.p2 .name{color:var(--p2name)}.p3 .name{color:var(--p3name)}
+.bubble{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:18px;font-size:1.08rem}
+.p1 .bubble{background:var(--p1);color:var(--p1ink)}
+.p2 .bubble{background:var(--p2);color:var(--p2ink)}
+.p3 .bubble{background:var(--p3);color:var(--p3ink)}
+.izq .bubble{border-top-left-radius:6px}.der .bubble{border-top-right-radius:6px}
+.bubble .txt{flex:1}
+.w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .12s}
+.w:hover{background:rgba(0,0,0,.09);text-decoration:underline dotted 1.5px;text-underline-offset:3px}
+.num{opacity:.72;font-style:italic;font-size:.95em}
+.mic{flex:none;align-self:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.6;cursor:pointer;font-size:.95rem}
+.mic:hover{opacity:1}
+.mic.rec,.chip .mic.rec{opacity:1;background:#d64545;border-color:#d64545;color:#fff;animation:pulso 1s infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(214,69,69,.5)}50%{box-shadow:0 0 0 7px rgba(214,69,69,0)}}
+.w.ok{background:rgba(47,158,107,.22);box-shadow:inset 0 -2px 0 #2f9e6b}
+.w.meh{background:rgba(224,138,40,.22);box-shadow:inset 0 -2px 0 #e08a28}
+.w.bad{background:rgba(214,69,69,.2);box-shadow:inset 0 -2px 0 #d64545}
+.eval{margin:8px 6px 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);font-size:.9rem;display:flex;gap:12px;align-items:center;max-width:100%}
+.eval .pts{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#fff}
+.eval .msg2 b{display:block;font-size:.98rem}
+.eval .oido{color:var(--muted);font-style:italic}
+.evalturno{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer}
+.evalturno input{width:18px;height:18px;accent-color:var(--accent)}
+.aviso-voz{font-size:.85rem;color:var(--muted);background:var(--chip);border-radius:12px;padding:8px 12px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 14px;font-size:1.05rem;font-weight:700}
+.chip .oir{border:none;background:transparent;font-size:1rem;cursor:pointer;padding:2px}
+.chip .mic{width:30px;height:30px;font-size:.85rem}
+.chip .nota{font-size:.8rem;font-weight:800;padding:2px 8px;border-radius:999px;color:#fff;display:none}
+.w.clave{border-bottom:2px solid currentColor;border-radius:0;padding-bottom:1px}
+.w.wnow{background:var(--accent);color:var(--accentink);text-decoration:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .w:hover{background:rgba(255,255,255,.12)}}
+:root[data-theme="dark"] .w:hover{background:rgba(255,255,255,.12)}
+.tr{position:relative;flex:none;align-self:center}
+.trb{font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:8px;border:1.5px solid currentColor;background:transparent;color:inherit;opacity:.55;cursor:help}
+.trb:hover,.trb:focus-visible,.tr.show .trb{opacity:1}
+.trp{display:none;position:absolute;bottom:calc(100% + 8px);right:-6px;z-index:6;width:max-content;max-width:min(300px,75vw);background:var(--ink);color:var(--bg);font-size:.92rem;font-weight:600;line-height:1.4;padding:9px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18);text-align:left}
+.trp::after{content:"";position:absolute;top:100%;right:14px;border:7px solid transparent;border-top-color:var(--ink)}
+.tr:hover .trp,.tr.show .trp,.trb:focus-visible + .trp{display:block}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;font-size:1rem;background:rgba(255,255,255,.55)}
+.play.on{background:var(--accent);box-shadow:0 0 0 4px rgba(184,97,42,.25)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .play{background:rgba(0,0,0,.3)}}
+:root[data-theme="dark"] .play{background:rgba(0,0,0,.3)}
+.scene{margin:6px auto;width:100%;max-width:520px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.scene img{display:block;width:100%;height:auto}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card ul{margin:0;padding-left:1.1rem}.card li{margin:8px 0}
+.card b{color:var(--accent)}
+.card i{color:var(--muted)}
+ol.q{margin:0;padding-left:1.3rem}.q li{margin:12px 0;font-size:1.05rem}
+.q small{display:block;color:var(--muted);font-size:.85rem}
+@media (max-width:520px){html{font-size:17px}h1{font-size:1.75rem}.msg{max-width:92%}}
+.vocab{display:grid;gap:12px}
+.vcard{padding:16px 18px}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.vnum{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accentink);font-weight:700;font-size:.85rem}
+.ves{font-weight:700;font-size:1.1rem;color:var(--ink)}
+.vpt{color:var(--muted);font-style:italic}
+.vnota{margin:8px 0 6px;color:var(--muted);font-size:.93rem}
+.vnota b{color:var(--ink)}
+.vex{margin:8px 0 0;padding-left:20px}
+.vex li{margin:6px 0}
+.xes{display:block}
+.xpt{display:block;color:var(--muted);font-size:.92rem;font-style:italic}
+.vvoz{font-size:.78rem;font-weight:700;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px;margin-left:auto}
+.voir{border:none;background:transparent;cursor:pointer;font-size:.95rem;padding:0 2px;vertical-align:baseline}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" aria-label="">🌓</button>
+<div class="wrap" id="app"></div>
+<div id="sinjs" style="max-width:560px;margin:40px auto;padding:22px;border-radius:14px;background:#fff3cd;color:#5c4400;font:16px/1.5 -apple-system,system-ui,sans-serif">
+  <b>La página no se abrió bien.</b><br>Ábrela en Safari o Chrome, no en la vista previa de WhatsApp o Archivos: toca el botón de compartir → «Abrir en Safari», o usa el enlace web que te envió tu profesor.<br><br>
+  <b>This page did not open correctly.</b><br>Open it in Safari or Chrome (not in the WhatsApp/Files preview): tap the share icon → «Open in Safari», or use the web link your teacher sent.
+  <div id="sinjs_err" style="margin-top:10px;font-size:12px;opacity:.7"></div>
+</div>
+<script>window.onerror=function(m){var e=document.getElementById('sinjs_err');if(e)e.textContent='Error: '+m;};</script>
+
+<script>
+const LECCION = {"titulo": "Una consulta después del maratón", "nivel": "B1", "objetivo_gramatical": "Verbos como gustar/doler (me duelen...), pretérito indefinido, partes del cuerpo y cláusulas con «cuando»", "contexto": "Lucía, una corredora mexicana de 32 años, acude a una cita de seguimiento con el doctor Ramírez, su fisioterapeuta, en la Ciudad de México. Le explica dónde le duele el cuerpo después de correr un maratón en Brasil. Al final pregunta cuánto cuesta la consulta y hablan de quién paga.", "personajes": [{"id": "ramirez", "nombre": "Doctor Ramírez", "edad": 45, "genero": "masculino", "descripcion": "mexicano (Ciudad de México), fisioterapeuta con consulta propia; voz grave, tranquila y profesional", "aspecto_visual_en": "45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, calm professional expression"}, {"id": "lucia", "nombre": "Lucía Herrera", "edad": 32, "genero": "femenino", "descripcion": "mexicana (Guadalajara), corredora aficionada y paciente de fisioterapia; independiente y amable", "aspecto_visual_en": "32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top, black running leggings and white running shoes, friendly confident expression"}], "portada": {"prompt_imagen": "Realistic photo inside a bright modern physiotherapy clinic in Mexico City. A 45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, calm professional expression, sits on a stool talking to a 32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top, black running leggings and white running shoes, friendly confident expression, who sits on the edge of an examination table. An anatomical poster with no readable text hangs on the wall. Warm natural light, medium shot, no text in the image.", "alt": "El doctor Ramírez y Lucía conversan en la consulta de fisioterapia.", "imagen": "img/portada.jpg"}, "dialogos": [{"titulo": "Una consulta médica después del maratón", "lineas": [{"personaje": "ramirez", "texto": "Buenas tardes, Lucía. Bienvenida de nuevo. Cuénteme, ¿qué le molesta ahora?", "traduccion": "Good afternoon, Lucía. Welcome back. Tell me, what is bothering you now?", "audio": "audio/d1_l01.mp3", "palabras": [{"t": "Buenas", "s": 0.0, "e": 0.29}, {"t": "tardes,", "s": 0.337, "e": 0.615}, {"t": "Lucía.", "s": 0.662, "e": 1.103}, {"t": "Bienvenida", "s": 1.695, "e": 2.159}, {"t": "de", "s": 2.194, "e": 2.252}, {"t": "nuevo.", "s": 2.287, "e": 2.624}, {"t": "Cuénteme,", "s": 3.181, "e": 3.727}, {"t": "¿qué", "s": 4.168, "e": 4.284}, {"t": "le", "s": 4.331, "e": 4.4}, {"t": "molesta", "s": 4.435, "e": 4.83}, {"t": "ahora?", "s": 4.899, "e": 5.271}]}, {"personaje": "lucia", "texto": "Buenas tardes, doctor. Últimamente me duelen muchas partes del cuerpo.", "traduccion": "Good afternoon, doctor. Lately many parts of my body hurt.", "audio": "audio/d1_l02.mp3", "palabras": [{"t": "Buenas", "s": 0.0, "e": 0.337}, {"t": "tardes,", "s": 0.383, "e": 0.708}, {"t": "doctor.", "s": 0.755, "e": 1.161}, {"t": "Últimamente", "s": 1.927, "e": 2.554}, {"t": "me", "s": 2.601, "e": 2.694}, {"t": "duelen", "s": 2.728, "e": 2.984, "c": 1, "a": "audio/palabras/duelen_8bc51564.mp3"}, {"t": "muchas", "s": 3.019, "e": 3.262}, {"t": "partes", "s": 3.32, "e": 3.646}, {"t": "del", "s": 3.669, "e": 3.773, "a": "audio/palabras/del_8f829158.mp3"}, {"t": "cuerpo.", "s": 3.808, "e": 4.133}]}, {"personaje": "ramirez", "texto": "Empecemos por arriba. ¿Dónde siente el dolor exactamente?", "traduccion": "Let's start at the top. Where exactly do you feel the pain?", "audio": "audio/d1_l03.mp3", "palabras": [{"t": "Empecemos", "s": 0.0, "e": 0.604}, {"t": "por", "s": 0.662, "e": 0.801}, {"t": "arriba.", "s": 0.848, "e": 1.231}, {"t": "¿Dónde", "s": 1.974, "e": 2.264}, {"t": "siente", "s": 2.299, "e": 2.601}, {"t": "el", "s": 2.624, "e": 2.67, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "dolor", "s": 2.728, "e": 2.972}, {"t": "exactamente?", "s": 3.007, "e": 3.796}]}, {"personaje": "lucia", "texto": "Me duelen los dientes. Creo que es por el estrés.", "traduccion": "My teeth hurt. I think it's because of stress.", "escena": {"prompt_imagen": "Realistic photo in a physiotherapy clinic in Mexico City. A 32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top, black running leggings and white running shoes, friendly confident expression, sits on an examination table touching her jaw with a slightly pained expression. Beside her stands a 45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, calm professional expression, listening attentively. Close-up two-shot, soft natural light, no text in the image.", "alt": "Lucía se toca la mandíbula mientras el doctor la escucha.", "imagen": "img/d1_l04.jpg"}, "audio": "audio/d1_l04.mp3", "palabras": [{"t": "Me", "s": 0.0, "e": 0.186}, {"t": "duelen", "s": 0.209, "e": 0.43, "c": 1, "a": "audio/palabras/duelen_8bc51564.mp3"}, {"t": "los", "s": 0.464, "e": 0.604, "a": "audio/palabras/los_308f8b80.mp3"}, {"t": "dientes.", "s": 0.627, "e": 0.998, "c": 1, "a": "audio/palabras/dientes_161eab01.mp3"}, {"t": "Creo", "s": 1.045, "e": 1.219}, {"t": "que", "s": 1.265, "e": 1.335}, {"t": "es", "s": 1.358, "e": 1.405}, {"t": "por", "s": 1.463, "e": 1.614}, {"t": "el", "s": 1.649, "e": 1.718, "a": "audio/palabras/el_4e3cca6a.mp3"}, {"t": "estrés.", "s": 1.776, "e": 2.183}]}, {"personaje": "ramirez", "texto": "Es común. Cuando apretamos la mandíbula, también se tensa el cuello.", "traduccion": "That's common. When we clench our jaw, the neck also tenses up.", "audio": "audio/d1_l05.mp3", "palabras": [{"t": "Es", "s": 0.0, "e": 0.163}, {"t": "común.", "s": 0.209, "e": 0.569}, {"t": "Cuando", "s": 1.289, "e": 1.544}, {"t": "apretamos", "s": 1.567, "e": 1.974}, {"t": "la", "s": 2.02, "e": 2.078, "a": "audio/palabras/la_41f6a835.mp3"}, {"t": "mandíbula,", "s": 2.125, "e": 2.705}, {"t": "también", "s": 3.181, "e": 3.576}, {"t": "se", "s": 3.622, "e": 3.704}, {"t": "tensa", "s": 3.75, "e": 4.017}, {"t": "el", "s": 4.04, "e": 4.098, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "cuello.", "s": 4.156, "e": 4.528}]}, {"personaje": "lucia", "texto": "Además, tengo mucho dolor en el hombro derecho.", "traduccion": "Also, I have a lot of pain in my right shoulder.", "audio": "audio/d1_l06.mp3", "palabras": [{"t": "Además,", "s": 0.0, "e": 0.557}, {"t": "tengo", "s": 0.604, "e": 0.848}, {"t": "mucho", "s": 0.894, "e": 1.149}, {"t": "dolor", "s": 1.196, "e": 1.474}, {"t": "en", "s": 1.533, "e": 1.591}, {"t": "el", "s": 1.66, "e": 1.741, "a": "audio/palabras/el_4e3cca6a.mp3"}, {"t": "hombro", "s": 1.788, "e": 2.043, "c": 1, "a": "audio/palabras/hombro_3192eebf.mp3"}, {"t": "derecho.", "s": 2.078, "e": 2.519}]}, {"personaje": "ramirez", "texto": "Levante el brazo despacio. ¿Y siente algo en las manos?", "traduccion": "Raise your arm slowly. And do you feel anything in your hands?", "audio": "audio/d1_l07.mp3", "palabras": [{"t": "Levante", "s": 0.0, "e": 0.418}, {"t": "el", "s": 0.441, "e": 0.488, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "brazo", "s": 0.534, "e": 0.789}, {"t": "despacio.", "s": 0.836, "e": 1.44}, {"t": "¿Y", "s": 2.067, "e": 2.136}, {"t": "siente", "s": 2.218, "e": 2.543}, {"t": "algo", "s": 2.601, "e": 2.821}, {"t": "en", "s": 2.844, "e": 2.891}, {"t": "las", "s": 2.937, "e": 3.053, "a": "audio/palabras/las_0a90e34a.mp3"}, {"t": "manos?", "s": 3.111, "e": 3.495}]}, {"personaje": "lucia", "texto": "Sí, a veces se me duermen los dedos de las manos.", "traduccion": "Yes, sometimes my fingers go numb.", "escena": {"prompt_imagen": "Realistic photo in a physiotherapy clinic. A 45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, gently holds the raised right arm of a 32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top, black running leggings and white running shoes, who looks at her own fingers with a concerned expression. Medium shot from the side, bright clinic light, no text in the image.", "alt": "El doctor revisa el brazo de Lucía mientras ella mira sus dedos.", "imagen": "img/d1_l08.jpg"}, "audio": "audio/d1_l08.mp3", "palabras": [{"t": "Sí,", "s": 0.0, "e": 0.302}, {"t": "a", "s": 0.395, "e": 0.43}, {"t": "veces", "s": 0.476, "e": 0.72}, {"t": "se", "s": 0.743, "e": 0.824}, {"t": "me", "s": 0.894, "e": 0.987}, {"t": "duermen", "s": 1.022, "e": 1.312}, {"t": "los", "s": 1.347, "e": 1.486, "a": "audio/palabras/los_308f8b80.mp3"}, {"t": "dedos", "s": 1.521, "e": 1.695, "c": 1, "a": "audio/palabras/dedos_58c39278.mp3"}, {"t": "de", "s": 1.73, "e": 1.788}, {"t": "las", "s": 1.846, "e": 1.985, "a": "audio/palabras/las_b8f627d2.mp3"}, {"t": "manos.", "s": 2.055, "e": 2.392}]}, {"personaje": "ramirez", "texto": "Entiendo. Ahora hablemos de la parte de abajo. ¿Le duelen las nalgas?", "traduccion": "I see. Now let's talk about the lower part. Do your buttocks hurt?", "audio": "audio/d1_l09.mp3", "palabras": [{"t": "Entiendo.", "s": 0.0, "e": 0.615}, {"t": "Ahora", "s": 1.242, "e": 1.509}, {"t": "hablemos", "s": 1.533, "e": 1.916}, {"t": "de", "s": 1.939, "e": 1.985}, {"t": "la", "s": 2.02, "e": 2.078, "a": "audio/palabras/la_41f6a835.mp3"}, {"t": "parte", "s": 2.125, "e": 2.38}, {"t": "de", "s": 2.426, "e": 2.485}, {"t": "abajo.", "s": 2.519, "e": 2.902}, {"t": "¿Le", "s": 3.553, "e": 3.657}, {"t": "duelen", "s": 3.692, "e": 3.959, "c": 1, "a": "audio/palabras/duelen_f4b7c50b.mp3"}, {"t": "las", "s": 4.005, "e": 4.133, "a": "audio/palabras/las_0a90e34a.mp3"}, {"t": "nalgas?", "s": 4.191, "e": 4.621, "c": 1, "a": "audio/palabras/nalgas_5f1a2436.mp3"}]}, {"personaje": "lucia", "texto": "Sí, me duelen las nalgas después de las carreras largas.", "traduccion": "Yes, my buttocks hurt after long runs.", "audio": "audio/d1_l10.mp3", "palabras": [{"t": "Sí,", "s": 0.0, "e": 0.244}, {"t": "me", "s": 0.313, "e": 0.418}, {"t": "duelen", "s": 0.441, "e": 0.72, "c": 1, "a": "audio/palabras/duelen_8bc51564.mp3"}, {"t": "las", "s": 0.766, "e": 0.882, "a": "audio/palabras/las_b8f627d2.mp3"}, {"t": "nalgas", "s": 0.94, "e": 1.3, "c": 1, "a": "audio/palabras/nalgas_e477f4ce.mp3"}, {"t": "después", "s": 1.335, "e": 1.602}, {"t": "de", "s": 1.625, "e": 1.683}, {"t": "las", "s": 1.73, "e": 1.846, "a": "audio/palabras/las_b8f627d2.mp3"}, {"t": "carreras", "s": 1.904, "e": 2.264}, {"t": "largas.", "s": 2.322, "e": 2.752}]}, {"personaje": "ramirez", "texto": "¿Y las piernas? ¿Siente cargada la pantorrilla?", "traduccion": "And your legs? Does your calf feel heavy?", "audio": "audio/d1_l11.mp3", "palabras": [{"t": "¿Y", "s": 0.104, "e": 0.163}, {"t": "las", "s": 0.244, "e": 0.372, "a": "audio/palabras/las_0a90e34a.mp3"}, {"t": "piernas?", "s": 0.43, "e": 0.952, "c": 1, "a": "audio/palabras/piernas_b56e18c5.mp3"}, {"t": "¿Siente", "s": 1.625, "e": 1.962}, {"t": "cargada", "s": 2.009, "e": 2.38}, {"t": "la", "s": 2.415, "e": 2.473, "a": "audio/palabras/la_41f6a835.mp3"}, {"t": "pantorrilla?", "s": 2.519, "e": 3.17, "c": 1, "a": "audio/palabras/pantorrilla_2158e696.mp3"}]}, {"personaje": "lucia", "texto": "Las piernas están cansadas y la pantorrilla izquierda está muy dura.", "traduccion": "My legs are tired and my left calf is very tight.", "audio": "audio/d1_l12.mp3", "palabras": [{"t": "Las", "s": 0.0, "e": 0.209, "a": "audio/palabras/las_b8f627d2.mp3"}, {"t": "piernas", "s": 0.267, "e": 0.592, "c": 1, "a": "audio/palabras/piernas_2490e849.mp3"}, {"t": "están", "s": 0.65, "e": 0.859}, {"t": "cansadas", "s": 0.929, "e": 1.463}, {"t": "y", "s": 1.509, "e": 1.544}, {"t": "la", "s": 1.591, "e": 1.66, "a": "audio/palabras/la_d038f067.mp3"}, {"t": "pantorrilla", "s": 1.707, "e": 2.241, "c": 1, "a": "audio/palabras/pantorrilla_9b3b42de.mp3"}, {"t": "izquierda", "s": 2.276, "e": 2.635}, {"t": "está", "s": 2.659, "e": 2.821}, {"t": "muy", "s": 2.879, "e": 3.065}, {"t": "dura.", "s": 3.1, "e": 3.413}]}, {"personaje": "ramirez", "texto": "Muéstreme el tobillo. Se ve un poco inflamado. ¿Qué hizo últimamente?", "traduccion": "Show me your ankle. It looks a little swollen. What have you done lately?", "audio": "audio/d1_l13.mp3", "palabras": [{"t": "Muéstreme", "s": 0.0, "e": 0.476}, {"t": "el", "s": 0.499, "e": 0.569, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "tobillo.", "s": 0.627, "e": 1.08, "c": 1, "a": "audio/palabras/tobillo_2325f77a.mp3"}, {"t": "Se", "s": 1.602, "e": 1.718}, {"t": "ve", "s": 1.753, "e": 1.823}, {"t": "un", "s": 1.858, "e": 1.904, "a": "audio/palabras/un_7a6246b9.mp3"}, {"t": "poco", "s": 1.95, "e": 2.159}, {"t": "inflamado.", "s": 2.194, "e": 2.786}, {"t": "¿Qué", "s": 3.437, "e": 3.576}, {"t": "hizo", "s": 3.634, "e": 3.855}, {"t": "últimamente?", "s": 3.901, "e": 4.644}]}, {"personaje": "lucia", "texto": "El tobillo me duele y el talón también. Corrí un maratón.", "traduccion": "My ankle hurts and so does my heel. I ran a marathon.", "escena": {"prompt_imagen": "Realistic photo in a physiotherapy clinic. A 45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, kneels and carefully examines the bare ankle and heel of a 32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top and black running leggings, sitting on the examination table with a running shoe beside her. Low-angle medium shot, warm light, no text in the image.", "alt": "El doctor examina el tobillo y el talón de Lucía.", "imagen": "img/d1_l14.jpg"}, "audio": "audio/d1_l14.mp3", "palabras": [{"t": "El", "s": 0.0, "e": 0.139, "a": "audio/palabras/el_4e3cca6a.mp3"}, {"t": "tobillo", "s": 0.197, "e": 0.534, "c": 1, "a": "audio/palabras/tobillo_bdc00e25.mp3"}, {"t": "me", "s": 0.58, "e": 0.662}, {"t": "duele", "s": 0.708, "e": 1.033}, {"t": "y", "s": 1.126, "e": 1.161}, {"t": "el", "s": 1.207, "e": 1.265, "a": "audio/palabras/el_4e3cca6a.mp3"}, {"t": "talón", "s": 1.324, "e": 1.556, "c": 1, "a": "audio/palabras/talon_70e0992b.mp3"}, {"t": "también.", "s": 1.602, "e": 1.974}, {"t": "Corrí", "s": 2.125, "e": 2.392}, {"t": "un", "s": 2.438, "e": 2.485, "a": "audio/palabras/un_ee459c82.mp3"}, {"t": "maratón.", "s": 2.531, "e": 3.007}]}, {"personaje": "ramirez", "texto": "Qué bien. ¿Dónde fue el maratón?", "traduccion": "How great. Where was the marathon?", "audio": "audio/d1_l15.mp3", "palabras": [{"t": "Qué", "s": 0.0, "e": 0.174}, {"t": "bien.", "s": 0.209, "e": 0.476}, {"t": "¿Dónde", "s": 1.057, "e": 1.289}, {"t": "fue", "s": 1.335, "e": 1.451}, {"t": "el", "s": 1.486, "e": 1.544, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "maratón?", "s": 1.602, "e": 2.009}]}, {"personaje": "lucia", "texto": "Fue el mes pasado en Brasil.", "traduccion": "It was last month in Brazil.", "audio": "audio/d1_l16.mp3", "palabras": [{"t": "Fue", "s": 0.0, "e": 0.255}, {"t": "el", "s": 0.279, "e": 0.337, "a": "audio/palabras/el_4e3cca6a.mp3"}, {"t": "mes", "s": 0.372, "e": 0.476}, {"t": "pasado", "s": 0.522, "e": 0.813}, {"t": "en", "s": 0.836, "e": 0.882}, {"t": "Brasil.", "s": 0.917, "e": 1.289}]}, {"personaje": "ramirez", "texto": "¿Y cómo se preparó?", "traduccion": "And how did you prepare?", "audio": "audio/d1_l17.mp3", "palabras": [{"t": "¿Y", "s": 0.128, "e": 0.186}, {"t": "cómo", "s": 0.267, "e": 0.464}, {"t": "se", "s": 0.511, "e": 0.592}, {"t": "preparó?", "s": 0.639, "e": 1.091}]}, {"personaje": "lucia", "texto": "Entrené cuarenta kilómetros por semana.", "traduccion": "I trained forty kilometers a week.", "audio": "audio/d1_l18.mp3", "palabras": [{"t": "Entrené", "s": 0.0, "e": 0.441}, {"t": "cuarenta", "s": 0.476, "e": 0.824}, {"t": "kilómetros", "s": 0.871, "e": 1.37}, {"t": "por", "s": 1.428, "e": 1.544}, {"t": "semana.", "s": 1.602, "e": 1.997}]}, {"personaje": "ramirez", "texto": "Es mucho impacto para el talón. ¿Descansó después del maratón?", "traduccion": "That's a lot of impact on the heel. Did you rest after the marathon?", "audio": "audio/d1_l19.mp3", "palabras": [{"t": "Es", "s": 0.0, "e": 0.163}, {"t": "mucho", "s": 0.221, "e": 0.441}, {"t": "impacto", "s": 0.476, "e": 0.894}, {"t": "para", "s": 0.94, "e": 1.115}, {"t": "el", "s": 1.138, "e": 1.196, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "talón.", "s": 1.254, "e": 1.614, "c": 1, "a": "audio/palabras/talon_bd94ac33.mp3"}, {"t": "¿Descansó", "s": 2.392, "e": 2.891}, {"t": "después", "s": 2.949, "e": 3.251}, {"t": "del", "s": 3.274, "e": 3.367, "a": "audio/palabras/del_139e9cee.mp3"}, {"t": "maratón?", "s": 3.425, "e": 3.889}]}, {"personaje": "lucia", "texto": "Solo dos días. Luego conocí a otros corredores en Brasil.", "traduccion": "Only two days. Then I met other runners in Brazil.", "audio": "audio/d1_l20.mp3", "palabras": [{"t": "Solo", "s": 0.0, "e": 0.313}, {"t": "dos", "s": 0.36, "e": 0.522}, {"t": "días.", "s": 0.569, "e": 0.882}, {"t": "Luego", "s": 1.033, "e": 1.254}, {"t": "conocí", "s": 1.312, "e": 1.625}, {"t": "a", "s": 1.672, "e": 1.695}, {"t": "otros", "s": 1.718, "e": 1.927}, {"t": "corredores", "s": 1.985, "e": 2.461}, {"t": "en", "s": 2.519, "e": 2.577}, {"t": "Brasil.", "s": 2.612, "e": 2.995}]}, {"personaje": "ramirez", "texto": "Qué interesante. ¿Pudo comunicarse con ellos?", "traduccion": "How interesting. Were you able to communicate with them?", "audio": "audio/d1_l21.mp3", "palabras": [{"t": "Qué", "s": 0.0, "e": 0.163}, {"t": "interesante.", "s": 0.209, "e": 0.975}, {"t": "¿Pudo", "s": 1.428, "e": 1.637}, {"t": "comunicarse", "s": 1.683, "e": 2.218}, {"t": "con", "s": 2.264, "e": 2.392}, {"t": "ellos?", "s": 2.461, "e": 2.763}]}, {"personaje": "lucia", "texto": "Les hablé un poco en español y ellos me entendieron.", "traduccion": "I spoke to them a little in Spanish and they understood me.", "audio": "audio/d1_l22.mp3", "palabras": [{"t": "Les", "s": 0.0, "e": 0.209}, {"t": "hablé", "s": 0.267, "e": 0.453}, {"t": "un", "s": 0.476, "e": 0.522, "a": "audio/palabras/un_ee459c82.mp3"}, {"t": "poco", "s": 0.569, "e": 0.778}, {"t": "en", "s": 0.801, "e": 0.848}, {"t": "español", "s": 0.906, "e": 1.393}, {"t": "y", "s": 1.463, "e": 1.486}, {"t": "ellos", "s": 1.521, "e": 1.73}, {"t": "me", "s": 1.776, "e": 1.834}, {"t": "entendieron.", "s": 1.858, "e": 2.392}]}, {"personaje": "ramirez", "texto": "Excelente. Ahora respire profundo, por favor.", "traduccion": "Excellent. Now breathe deeply, please.", "audio": "audio/d1_l23.mp3", "palabras": [{"t": "Excelente.", "s": 0.0, "e": 0.697}, {"t": "Ahora", "s": 1.3, "e": 1.556}, {"t": "respire", "s": 1.602, "e": 1.916}, {"t": "profundo,", "s": 1.962, "e": 2.415}, {"t": "por", "s": 2.461, "e": 2.589}, {"t": "favor.", "s": 2.647, "e": 2.984}]}, {"personaje": "ramirez", "texto": "Así, al respirar profundo, los pulmones se expanden.", "traduccion": "Like that, when you breathe deeply, the lungs expand.", "audio": "audio/d1_l24.mp3", "palabras": [{"t": "Así,", "s": 0.0, "e": 0.395}, {"t": "al", "s": 0.894, "e": 1.01, "a": "audio/palabras/al_c9724aea.mp3"}, {"t": "respirar", "s": 1.068, "e": 1.451}, {"t": "profundo,", "s": 1.509, "e": 2.067}, {"t": "los", "s": 2.601, "e": 2.74, "a": "audio/palabras/los_0b87d97d.mp3"}, {"t": "pulmones", "s": 2.798, "e": 3.239, "c": 1, "a": "audio/palabras/pulmones_ae187d18.mp3"}, {"t": "se", "s": 3.262, "e": 3.332}, {"t": "expanden.", "s": 3.355, "e": 3.959}]}, {"personaje": "ramirez", "texto": "Al hacer ejercicio ocurre lo mismo y el cuerpo recibe más oxígeno.", "traduccion": "When you exercise the same thing happens and the body receives more oxygen.", "escena": {"prompt_imagen": "Realistic photo in a physiotherapy clinic. A 32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top, black running leggings and white running shoes, sits upright with eyes closed breathing deeply, chest expanded. A 45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, stands next to her pointing at an anatomical lung model with no text on it. Medium shot, bright natural light, no text in the image.", "alt": "Lucía respira profundo mientras el doctor señala un modelo de pulmones.", "imagen": "img/d1_l25.jpg"}, "audio": "audio/d1_l25.mp3", "palabras": [{"t": "Al", "s": 0.0, "e": 0.151, "a": "audio/palabras/al_c9724aea.mp3"}, {"t": "hacer", "s": 0.186, "e": 0.383}, {"t": "ejercicio", "s": 0.406, "e": 0.917}, {"t": "ocurre", "s": 0.998, "e": 1.335}, {"t": "lo", "s": 1.37, "e": 1.44, "a": "audio/palabras/lo_c12b38e5.mp3"}, {"t": "mismo", "s": 1.498, "e": 1.904}, {"t": "y", "s": 2.508, "e": 2.589}, {"t": "el", "s": 2.635, "e": 2.705, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "cuerpo", "s": 2.763, "e": 3.077}, {"t": "recibe", "s": 3.135, "e": 3.437}, {"t": "más", "s": 3.483, "e": 3.646}, {"t": "oxígeno.", "s": 3.715, "e": 4.272}]}, {"personaje": "lucia", "texto": "Qué interesante. Quiero entender mejor mi cuerpo.", "traduccion": "How interesting. I want to understand my body better.", "audio": "audio/d1_l26.mp3", "palabras": [{"t": "Qué", "s": 0.0, "e": 0.163}, {"t": "interesante.", "s": 0.197, "e": 0.894}, {"t": "Quiero", "s": 0.998, "e": 1.231}, {"t": "entender", "s": 1.254, "e": 1.614}, {"t": "mejor", "s": 1.66, "e": 1.904}, {"t": "mi", "s": 1.962, "e": 2.032}, {"t": "cuerpo.", "s": 2.078, "e": 2.392}]}, {"personaje": "ramirez", "texto": "Volviendo al estrés que mencionó, le recomiendo una actividad tranquila.", "traduccion": "Going back to the stress you mentioned, I recommend a calm activity.", "audio": "audio/d1_l27.mp3", "palabras": [{"t": "Volviendo", "s": 0.0, "e": 0.499}, {"t": "al", "s": 0.534, "e": 0.58, "a": "audio/palabras/al_c9724aea.mp3"}, {"t": "estrés", "s": 0.639, "e": 0.906}, {"t": "que", "s": 0.952, "e": 1.022}, {"t": "mencionó,", "s": 1.068, "e": 1.579}, {"t": "le", "s": 2.194, "e": 2.264}, {"t": "recomiendo", "s": 2.334, "e": 2.833}, {"t": "una", "s": 2.949, "e": 3.135, "a": "audio/palabras/una_0190cae6.mp3"}, {"t": "actividad", "s": 3.158, "e": 3.611}, {"t": "tranquila.", "s": 3.646, "e": 4.238}]}, {"personaje": "ramirez", "texto": "Por ejemplo, jugar ajedrez es bueno para la mente.", "traduccion": "For example, playing chess is good for the mind.", "audio": "audio/d1_l28.mp3", "palabras": [{"t": "Por", "s": 0.0, "e": 0.197}, {"t": "ejemplo,", "s": 0.232, "e": 0.72}, {"t": "jugar", "s": 1.138, "e": 1.393}, {"t": "ajedrez", "s": 1.428, "e": 1.741, "c": 1, "a": "audio/palabras/ajedrez_99b6f00f.mp3"}, {"t": "es", "s": 1.811, "e": 1.869}, {"t": "bueno", "s": 1.916, "e": 2.183}, {"t": "para", "s": 2.229, "e": 2.392}, {"t": "la", "s": 2.438, "e": 2.508, "a": "audio/palabras/la_41f6a835.mp3"}, {"t": "mente.", "s": 2.554, "e": 2.937}]}, {"personaje": "lucia", "texto": "Buena idea. Mi hermano juega y siempre me invita.", "traduccion": "Good idea. My brother plays and always invites me.", "audio": "audio/d1_l29.mp3", "palabras": [{"t": "Buena", "s": 0.0, "e": 0.325}, {"t": "idea.", "s": 0.36, "e": 0.662}, {"t": "Mi", "s": 0.987, "e": 1.103}, {"t": "hermano", "s": 1.126, "e": 1.463}, {"t": "juega", "s": 1.498, "e": 1.823}, {"t": "y", "s": 1.858, "e": 1.881}, {"t": "siempre", "s": 1.939, "e": 2.264}, {"t": "me", "s": 2.299, "e": 2.357}, {"t": "invita.", "s": 2.38, "e": 2.728}]}, {"personaje": "ramirez", "texto": "Otra cosa: ¿usted corre al aire libre?", "traduccion": "Another thing: do you run outdoors?", "audio": "audio/d1_l30.mp3", "palabras": [{"t": "Otra", "s": 0.0, "e": 0.255}, {"t": "cosa:", "s": 0.29, "e": 0.65}, {"t": "¿usted", "s": 1.138, "e": 1.44}, {"t": "corre", "s": 1.498, "e": 1.753}, {"t": "al", "s": 1.788, "e": 1.858, "a": "audio/palabras/al_c9724aea.mp3"}, {"t": "aire", "s": 1.904, "e": 2.078}, {"t": "libre?", "s": 2.125, "e": 2.461}]}, {"personaje": "lucia", "texto": "Sí, casi siempre corro por la mañana, cuando ya hay sol.", "traduccion": "Yes, I almost always run in the morning, when it's already sunny.", "audio": "audio/d1_l31.mp3", "palabras": [{"t": "Sí,", "s": 0.0, "e": 0.279}, {"t": "casi", "s": 0.639, "e": 0.894}, {"t": "siempre", "s": 0.94, "e": 1.196}, {"t": "corro", "s": 1.231, "e": 1.428}, {"t": "por", "s": 1.474, "e": 1.591}, {"t": "la", "s": 1.637, "e": 1.707, "a": "audio/palabras/la_d038f067.mp3"}, {"t": "mañana,", "s": 1.753, "e": 2.125}, {"t": "cuando", "s": 2.171, "e": 2.426}, {"t": "ya", "s": 2.496, "e": 2.566}, {"t": "hay", "s": 2.589, "e": 2.705}, {"t": "sol.", "s": 2.763, "e": 3.019}]}, {"personaje": "ramirez", "texto": "Eso es malo para la piel si no se protege.", "traduccion": "That's bad for the skin if you don't protect it.", "audio": "audio/d1_l32.mp3", "palabras": [{"t": "Eso", "s": 0.0, "e": 0.279}, {"t": "es", "s": 0.325, "e": 0.372}, {"t": "malo", "s": 0.43, "e": 0.627}, {"t": "para", "s": 0.673, "e": 0.824}, {"t": "la", "s": 0.859, "e": 0.929, "a": "audio/palabras/la_41f6a835.mp3"}, {"t": "piel", "s": 0.975, "e": 1.161, "c": 1, "a": "audio/palabras/piel_b82f0c83.mp3"}, {"t": "si", "s": 1.207, "e": 1.277}, {"t": "no", "s": 1.335, "e": 1.405}, {"t": "se", "s": 1.451, "e": 1.521}, {"t": "protege.", "s": 1.567, "e": 2.067}]}, {"personaje": "lucia", "texto": "Es verdad. Cuando yo tomo el sol me pongo roja.", "traduccion": "That's true. When I sunbathe I turn red.", "escena": {"prompt_imagen": "Realistic photo in a physiotherapy clinic. A 32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top, black running leggings and white running shoes, shows her slightly reddened forearm and smiles ruefully. A 45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, holds a tube of sunscreen with no readable label and nods. Medium two-shot, soft light, no text in the image.", "alt": "Lucía muestra su brazo enrojecido y el doctor sostiene un protector solar.", "imagen": "img/d1_l33.jpg"}, "audio": "audio/d1_l33.mp3", "palabras": [{"t": "Es", "s": 0.0, "e": 0.174}, {"t": "verdad.", "s": 0.221, "e": 0.592}, {"t": "Cuando", "s": 0.708, "e": 0.964}, {"t": "yo", "s": 1.01, "e": 1.08}, {"t": "tomo", "s": 1.138, "e": 1.3}, {"t": "el", "s": 1.324, "e": 1.37, "a": "audio/palabras/el_4e3cca6a.mp3"}, {"t": "sol", "s": 1.416, "e": 1.556}, {"t": "me", "s": 1.591, "e": 1.672}, {"t": "pongo", "s": 1.718, "e": 1.962}, {"t": "roja.", "s": 2.02, "e": 2.357, "c": 1, "a": "audio/palabras/roja_28bb12b1.mp3"}]}, {"personaje": "ramirez", "texto": "Use protector solar.", "traduccion": "Use sunscreen.", "audio": "audio/d1_l34.mp3", "palabras": [{"t": "Use", "s": 0.0, "e": 0.279}, {"t": "protector", "s": 0.313, "e": 0.731}, {"t": "solar.", "s": 0.789, "e": 1.115}]}, {"personaje": "ramirez", "texto": "¿Leyó el plan de estiramientos que le envié después de la primera cita?", "traduccion": "Did you read the stretching plan I sent you after the first appointment?", "audio": "audio/d1_l35.mp3", "palabras": [{"t": "¿Leyó", "s": 0.07, "e": 0.313}, {"t": "el", "s": 0.348, "e": 0.395, "a": "audio/palabras/el_bf4912ba.mp3"}, {"t": "plan", "s": 0.453, "e": 0.627}, {"t": "de", "s": 0.673, "e": 0.72}, {"t": "estiramientos", "s": 0.743, "e": 1.382}, {"t": "que", "s": 1.416, "e": 1.486}, {"t": "le", "s": 1.521, "e": 1.579}, {"t": "envié", "s": 1.602, "e": 1.823}, {"t": "después", "s": 1.858, "e": 2.183}, {"t": "de", "s": 2.206, "e": 2.252}, {"t": "la", "s": 2.287, "e": 2.357, "a": "audio/palabras/la_41f6a835.mp3"}, {"t": "primera", "s": 2.392, "e": 2.728}, {"t": "cita?", "s": 2.763, "e": 3.123}]}, {"personaje": "lucia", "texto": "Sí, lo revisé un par de veces. Es muy claro.", "traduccion": "Yes, I went over it a couple of times. It's very clear.", "audio": "audio/d1_l36.mp3", "palabras": [{"t": "Sí,", "s": 0.0, "e": 0.244}, {"t": "lo", "s": 0.325, "e": 0.395, "a": "audio/palabras/lo_f6cee4f3.mp3"}, {"t": "revisé", "s": 0.453, "e": 0.708}, {"t": "un", "s": 0.731, "e": 0.778, "a": "audio/palabras/un_ee459c82.mp3"}, {"t": "par", "s": 0.824, "e": 0.964}, {"t": "de", "s": 1.033, "e": 1.091}, {"t": "veces.", "s": 1.126, "e": 1.382}, {"t": "Es", "s": 1.451, "e": 1.509}, {"t": "muy", "s": 1.556, "e": 1.695}, {"t": "claro.", "s": 1.73, "e": 2.032}]}, {"personaje": "lucia", "texto": "Doctor, antes de irme, ¿cuánto es la consulta?", "traduccion": "Doctor, before I leave, how much is the consultation?", "audio": "audio/d1_l37.mp3", "palabras": [{"t": "Doctor,", "s": 0.0, "e": 0.43}, {"t": "antes", "s": 0.499, "e": 0.778}, {"t": "de", "s": 0.801, "e": 0.848}, {"t": "irme,", "s": 0.906, "e": 1.161}, {"t": "¿cuánto", "s": 1.231, "e": 1.486}, {"t": "es", "s": 1.509, "e": 1.556}, {"t": "la", "s": 1.579, "e": 1.637, "a": "audio/palabras/la_d038f067.mp3"}, {"t": "consulta?", "s": 1.683, "e": 2.136}]}, {"personaje": "ramirez", "texto": "Son ochocientos pesos, Lucía.", "traduccion": "It's eight hundred pesos, Lucía.", "audio": "audio/d1_l38.mp3", "palabras": [{"t": "Son", "s": 0.0, "e": 0.221}, {"t": "ochocientos", "s": 0.267, "e": 0.813}, {"t": "pesos,", "s": 0.882, "e": 1.161}, {"t": "Lucía.", "s": 1.207, "e": 1.614}]}, {"personaje": "lucia", "texto": "Mi amigo Pedro me trajo en coche y me ofreció pagarla.", "traduccion": "My friend Pedro drove me here and offered to pay for it.", "audio": "audio/d1_l39.mp3", "palabras": [{"t": "Mi", "s": 0.0, "e": 0.139}, {"t": "amigo", "s": 0.174, "e": 0.441}, {"t": "Pedro", "s": 0.499, "e": 0.743}, {"t": "me", "s": 0.789, "e": 0.871}, {"t": "trajo", "s": 0.906, "e": 1.149}, {"t": "en", "s": 1.173, "e": 1.219}, {"t": "coche", "s": 1.289, "e": 1.591}, {"t": "y", "s": 1.637, "e": 1.66}, {"t": "me", "s": 1.73, "e": 1.8}, {"t": "ofreció", "s": 1.823, "e": 2.171}, {"t": "pagarla.", "s": 2.229, "e": 2.705}]}, {"personaje": "ramirez", "texto": "¿Y usted aceptó?", "traduccion": "And did you accept?", "audio": "audio/d1_l40.mp3", "palabras": [{"t": "¿Y", "s": 0.174, "e": 0.232}, {"t": "usted", "s": 0.29, "e": 0.557}, {"t": "aceptó?", "s": 0.604, "e": 0.998}]}, {"personaje": "lucia", "texto": "No. Cuando él me dice que quiere pagar, le digo que no.", "traduccion": "No. When he tells me he wants to pay, I say no.", "audio": "audio/d1_l41.mp3", "palabras": [{"t": "No.", "s": 0.0, "e": 0.302}, {"t": "Cuando", "s": 0.395, "e": 0.685}, {"t": "él", "s": 0.72, "e": 0.778}, {"t": "me", "s": 0.836, "e": 0.906}, {"t": "dice", "s": 0.94, "e": 1.138}, {"t": "que", "s": 1.184, "e": 1.254}, {"t": "quiere", "s": 1.312, "e": 1.509}, {"t": "pagar,", "s": 1.567, "e": 1.858}, {"t": "le", "s": 1.927, "e": 1.997}, {"t": "digo", "s": 2.032, "e": 2.229}, {"t": "que", "s": 2.276, "e": 2.357}, {"t": "no.", "s": 2.415, "e": 2.589}]}, {"personaje": "ramirez", "texto": "¿Por qué? Es un detalle amable de su parte.", "traduccion": "Why? It's a kind gesture on his part.", "audio": "audio/d1_l42.mp3", "palabras": [{"t": "¿Por", "s": 0.058, "e": 0.209}, {"t": "qué?", "s": 0.267, "e": 0.441}, {"t": "Es", "s": 0.964, "e": 1.115}, {"t": "un", "s": 1.184, "e": 1.231, "a": "audio/palabras/un_7a6246b9.mp3"}, {"t": "detalle", "s": 1.277, "e": 1.591}, {"t": "amable", "s": 1.625, "e": 1.974}, {"t": "de", "s": 2.02, "e": 2.078}, {"t": "su", "s": 2.113, "e": 2.218}, {"t": "parte.", "s": 2.276, "e": 2.659}]}, {"personaje": "lucia", "texto": "Es que no quiero ser dependiente de un hombre.", "traduccion": "It's just that I don't want to be dependent on a man.", "audio": "audio/d1_l43.mp3", "palabras": [{"t": "Es", "s": 0.0, "e": 0.163}, {"t": "que", "s": 0.197, "e": 0.267}, {"t": "no", "s": 0.325, "e": 0.406}, {"t": "quiero", "s": 0.464, "e": 0.65}, {"t": "ser", "s": 0.697, "e": 0.824}, {"t": "dependiente", "s": 0.882, "e": 1.428, "c": 1, "a": "audio/palabras/dependiente_e8084023.mp3"}, {"t": "de", "s": 1.474, "e": 1.533}, {"t": "un", "s": 1.567, "e": 1.66, "a": "audio/palabras/un_ee459c82.mp3"}, {"t": "hombre.", "s": 1.707, "e": 2.078}]}, {"personaje": "ramirez", "texto": "Lo entiendo. Es una decisión muy respetable.", "traduccion": "I understand. It's a very respectable decision.", "audio": "audio/d1_l44.mp3", "palabras": [{"t": "Lo", "s": 0.0, "e": 0.163, "a": "audio/palabras/lo_c12b38e5.mp3"}, {"t": "entiendo.", "s": 0.209, "e": 0.731}, {"t": "Es", "s": 1.335, "e": 1.498}, {"t": "una", "s": 1.544, "e": 1.66, "a": "audio/palabras/una_0190cae6.mp3"}, {"t": "decisión", "s": 1.695, "e": 2.101}, {"t": "muy", "s": 2.171, "e": 2.322}, {"t": "respetable.", "s": 2.392, "e": 3.065}]}, {"personaje": "lucia", "texto": "Hoy es muy común que las mujeres no dejen al hombre pagar la cuenta.", "traduccion": "Nowadays it's very common for women not to let the man pay the bill.", "audio": "audio/d1_l45.mp3", "palabras": [{"t": "Hoy", "s": 0.0, "e": 0.186}, {"t": "es", "s": 0.232, "e": 0.302}, {"t": "muy", "s": 0.36, "e": 0.476}, {"t": "común", "s": 0.534, "e": 0.801}, {"t": "que", "s": 0.859, "e": 0.929}, {"t": "las", "s": 0.975, "e": 1.091, "a": "audio/palabras/las_b8f627d2.mp3"}, {"t": "mujeres", "s": 1.149, "e": 1.498}, {"t": "no", "s": 1.556, "e": 1.625}, {"t": "dejen", "s": 1.672, "e": 1.904}, {"t": "al", "s": 1.974, "e": 2.043, "a": "audio/palabras/al_db371b41.mp3"}, {"t": "hombre", "s": 2.09, "e": 2.322}, {"t": "pagar", "s": 2.368, "e": 2.635}, {"t": "la", "s": 2.694, "e": 2.763, "a": "audio/palabras/la_d038f067.mp3"}, {"t": "cuenta.", "s": 2.81, "e": 3.146, "c": 1, "a": "audio/palabras/cuenta_e1d99c75.mp3"}]}, {"personaje": "lucia", "texto": "Con Pedro, cuando comemos juntos, dividimos la cuenta. Aquí pago yo mi consulta.", "traduccion": "With Pedro, when we eat together, we split the bill. Here I pay for my own consultation.", "audio": "audio/d1_l46.mp3", "palabras": [{"t": "Con", "s": 0.0, "e": 0.209}, {"t": "Pedro,", "s": 0.279, "e": 0.58}, {"t": "cuando", "s": 0.627, "e": 0.859}, {"t": "comemos", "s": 0.906, "e": 1.3}, {"t": "juntos,", "s": 1.347, "e": 1.683}, {"t": "dividimos", "s": 1.73, "e": 2.171}, {"t": "la", "s": 2.229, "e": 2.31, "a": "audio/palabras/la_d038f067.mp3"}, {"t": "cuenta.", "s": 2.357, "e": 2.717, "c": 1, "a": "audio/palabras/cuenta_e1d99c75.mp3"}, {"t": "Aquí", "s": 2.821, "e": 3.077}, {"t": "pago", "s": 3.146, "e": 3.367}, {"t": "yo", "s": 3.425, "e": 3.506}, {"t": "mi", "s": 3.553, "e": 3.634}, {"t": "consulta.", "s": 3.68, "e": 4.18}]}, {"personaje": "lucia", "texto": "Así es justo para los dos. Es un ganar ganar.", "traduccion": "That way it's fair for both of us. It's a win-win.", "escena": {"prompt_imagen": "Realistic photo at the reception desk of a physiotherapy clinic in Mexico City. A 32-year-old Mexican woman, long dark brown hair in a high ponytail, light brown skin, wearing a gray athletic zip jacket over a black sports top, black running leggings and white running shoes, hands a credit card to a 45-year-old Mexican man, short dark hair with a few gray strands, rectangular glasses, wearing a white lab coat over a light blue shirt and dark trousers, who smiles and nods. A card payment terminal with a blank screen sits on the desk. Medium shot, warm light, no text in the image.", "alt": "Lucía paga su consulta con tarjeta y el doctor sonríe.", "imagen": "img/d1_l47.jpg"}, "audio": "audio/d1_l47.mp3", "palabras": [{"t": "Así", "s": 0.0, "e": 0.255}, {"t": "es", "s": 0.313, "e": 0.395}, {"t": "justo", "s": 0.441, "e": 0.697}, {"t": "para", "s": 0.755, "e": 0.929}, {"t": "los", "s": 0.975, "e": 1.126, "a": "audio/palabras/los_308f8b80.mp3"}, {"t": "dos.", "s": 1.149, "e": 1.416}, {"t": "Es", "s": 1.498, "e": 1.637}, {"t": "un", "s": 1.707, "e": 1.753, "a": "audio/palabras/un_ee459c82.mp3"}, {"t": "ganar", "s": 1.8, "e": 2.032, "c": 1, "a": "audio/palabras/ganar_9e03da18.mp3"}, {"t": "ganar.", "s": 2.09, "e": 2.392, "c": 1, "a": "audio/palabras/ganar_9e03da18.mp3"}]}, {"personaje": "ramirez", "texto": "Perfecto. Nos vemos en dos semanas, Lucía. Cuídese mucho.", "traduccion": "Perfect. We'll see each other in two weeks, Lucía. Take good care of yourself.", "audio": "audio/d1_l48.mp3", "palabras": [{"t": "Perfecto.", "s": 0.0, "e": 0.627}, {"t": "Nos", "s": 1.196, "e": 1.347}, {"t": "vemos", "s": 1.393, "e": 1.602}, {"t": "en", "s": 1.649, "e": 1.707}, {"t": "dos", "s": 1.753, "e": 1.881}, {"t": "semanas,", "s": 1.904, "e": 2.299}, {"t": "Lucía.", "s": 2.357, "e": 2.752}, {"t": "Cuídese", "s": 3.286, "e": 3.657}, {"t": "mucho.", "s": 3.704, "e": 4.029}]}, {"personaje": "lucia", "texto": "Muchas gracias, doctor. Hasta pronto.", "traduccion": "Thank you very much, doctor. See you soon.", "audio": "audio/d1_l49.mp3", "palabras": [{"t": "Muchas", "s": 0.0, "e": 0.36}, {"t": "gracias,", "s": 0.395, "e": 0.743}, {"t": "doctor.", "s": 0.801, "e": 1.103}, {"t": "Hasta", "s": 1.149, "e": 1.358}, {"t": "pronto.", "s": 1.416, "e": 1.765}]}]}], "estructuras": {"explicacion": "**Me / te / le / nos / les + duele(n) + parte del cuerpo**: el verbo concuerda con lo que duele, no con quien siente el dolor.", "puntos": [{"titulo": "Doler + singular / plural", "ejemplos": "El tobillo me duele y el talón también. / Me duelen los dientes. / ¿Le duelen las nalgas?"}, {"titulo": "Pretérito indefinido para acciones terminadas", "ejemplos": "Corrí un maratón. / Entrené cuarenta kilómetros por semana. / Luego conocí a otros corredores en Brasil."}, {"titulo": "Cuando + indicativo para acciones habituales", "ejemplos": "Cuando yo tomo el sol me pongo roja. / Cuando él me dice que quiere pagar, le digo que no. / Con Pedro, cuando comemos juntos, dividimos la cuenta."}], "nota": "Con las partes del cuerpo se usa el artículo (los dientes, el hombro), no el posesivo: «me duele el hombro», no «me duele mi hombro»."}, "vocabulario": {"explicacion": "Estas son las palabras que vamos a revisar. A la izquierda, cómo se dice en español; a la derecha 🇺🇸, en inglés.", "items": [{"palabra": "doler (me duelen los dientes)", "traduccion": "to hurt / to ache", "nota": "Funciona como **gustar**: lo que duele es el sujeto. En inglés se dice «my teeth hurt»; en español, «me duelen los dientes», con artículo y no con posesivo.", "ejemplos": [{"texto": "Me duelen los dientes.", "traduccion": "My teeth hurt.", "audio": "audio/vocabulario/be0b1803e2a1.mp3"}, {"texto": "¿Te duele el hombro cuando levantas el brazo?", "traduccion": "Does your shoulder hurt when you raise your arm?", "audio": "audio/vocabulario/fdde468a7bb9.mp3"}], "audio": "audio/vocabulario/02c6de4ad92f.mp3", "quien": "Doctor"}, {"palabra": "los dedos de las manos", "traduccion": "fingers", "nota": "Para distinguir los dedos de las manos de los de los pies se dice «dedos de las manos» y «dedos de los pies». **Dormirse** se usa para algo que se adormece.", "ejemplos": [{"texto": "A veces se me duermen los dedos de las manos.", "traduccion": "Sometimes my fingers go numb.", "audio": "audio/vocabulario/1fe690ae19dc.mp3"}, {"texto": "Me duele un dedo del pie.", "traduccion": "One of my toes hurts.", "audio": "audio/vocabulario/41b325bf27c4.mp3"}], "audio": "audio/vocabulario/1bcec3ba1dd2.mp3", "quien": "Lucía"}, {"palabra": "las nalgas", "traduccion": "buttocks", "nota": "Es la palabra neutra y médica en la consulta. Evita confundirla con términos vulgares que se usan en la calle.", "ejemplos": [{"texto": "Me duelen las nalgas después de las carreras largas.", "traduccion": "My buttocks hurt after long runs.", "audio": "audio/vocabulario/a18274a636a7.mp3"}, {"texto": "Este ejercicio fortalece las nalgas.", "traduccion": "This exercise strengthens the buttocks.", "audio": "audio/vocabulario/bd133d7fbbfd.mp3"}], "audio": "audio/vocabulario/4d5f5b5f308d.mp3", "quien": "Doctor"}, {"palabra": "la pantorrilla", "traduccion": "calf (of the leg)", "nota": "Es el músculo de atrás de la pierna. No es **el ternero**, que es el animal («calf»).", "ejemplos": [{"texto": "La pantorrilla izquierda está muy dura.", "traduccion": "My left calf is very tight.", "audio": "audio/vocabulario/76cbb21f7678.mp3"}, {"texto": "Estiro la pantorrilla antes de correr.", "traduccion": "I stretch my calf before running.", "audio": "audio/vocabulario/6f9221dad126.mp3"}], "audio": "audio/vocabulario/42c4f0208d91.mp3", "quien": "Lucía"}, {"palabra": "el tobillo / el talón", "traduccion": "ankle / heel", "nota": "**El talón** es la parte de atrás del pie. No lo confundas con **el tacón**, que es el tacón del zapato.", "ejemplos": [{"texto": "El tobillo me duele y el talón también.", "traduccion": "My ankle hurts and so does my heel.", "audio": "audio/vocabulario/19fef8ca0f34.mp3"}, {"texto": "Me duele el talón cuando corro en el asfalto.", "traduccion": "My heel hurts when I run on asphalt.", "audio": "audio/vocabulario/18726141e7ff.mp3"}], "audio": "audio/vocabulario/71c0dd48f9ed.mp3", "quien": "Doctor"}, {"palabra": "los pulmones", "traduccion": "lungs", "nota": "Siempre se usa en plural. Se pronuncia «pul-MO-nes», con la «o» clara.", "ejemplos": [{"texto": "Al respirar profundo, los pulmones se expanden.", "traduccion": "When you breathe deeply, the lungs expand.", "audio": "audio/vocabulario/a992e2ed994c.mp3"}, {"texto": "Correr mejora la capacidad de los pulmones.", "traduccion": "Running improves lung capacity.", "audio": "audio/vocabulario/70599a2e3afe.mp3"}], "audio": "audio/vocabulario/67c676f91fd6.mp3", "quien": "Lucía"}, {"palabra": "jugar ajedrez", "traduccion": "to play chess", "nota": "Con juegos se usa **jugar** («jugar ajedrez» o «jugar al ajedrez»). En el inglés «play chess» se parece, pero la preposición «al» es opcional en México.", "ejemplos": [{"texto": "Jugar ajedrez es bueno para la mente.", "traduccion": "Playing chess is good for the mind.", "audio": "audio/vocabulario/10b94eac3dcf.mp3"}, {"texto": "Mi hermano juega ajedrez todos los domingos.", "traduccion": "My brother plays chess every Sunday.", "audio": "audio/vocabulario/429de378af7f.mp3"}], "audio": "audio/vocabulario/0eb9e6c3b8a5.mp3", "quien": "Doctor"}, {"palabra": "ponerse rojo/a", "traduccion": "to turn red / to get sunburned", "nota": "**Ponerse** + adjetivo expresa un cambio de estado. Aquí se usa para la piel con el sol; «la piel» es el órgano, no una prenda.", "ejemplos": [{"texto": "Cuando yo tomo el sol me pongo roja.", "traduccion": "When I sunbathe I turn red.", "audio": "audio/vocabulario/dbdc49d1cefb.mp3"}, {"texto": "Eso es malo para la piel si no se protege.", "traduccion": "That's bad for the skin if you don't protect it.", "audio": "audio/vocabulario/966a325c7149.mp3"}], "audio": "audio/vocabulario/f0452104ee95.mp3", "quien": "Lucía"}, {"palabra": "un par de veces", "traduccion": "a couple of times", "nota": "Significa «unas dos o tres veces», no exactamente dos. **Revisar** equivale a «to go over / check», no a «to revise» en el sentido de reescribir.", "ejemplos": [{"texto": "Lo revisé un par de veces.", "traduccion": "I went over it a couple of times.", "audio": "audio/vocabulario/d431669115a5.mp3"}, {"texto": "Fui a ese gimnasio un par de veces.", "traduccion": "I went to that gym a couple of times.", "audio": "audio/vocabulario/c9d79e569236.mp3"}], "audio": "audio/vocabulario/4a1fd406761f.mp3", "quien": "Doctor"}, {"palabra": "hablar un poco en español", "traduccion": "to speak a little Spanish", "nota": "**Les hablé**: «les» es el objeto indirecto (a ellos). Un hablante de inglés suele olvidarlo: «hablé a ellos» suena raro. Usa «un poco» sin «de».", "ejemplos": [{"texto": "Les hablé un poco en español y ellos me entendieron.", "traduccion": "I spoke to them a little in Spanish and they understood me.", "audio": "audio/vocabulario/efc2cf1353c7.mp3"}, {"texto": "Le hablo un poco en inglés a mi vecino.", "traduccion": "I speak a little English to my neighbor.", "audio": "audio/vocabulario/7e0412f0d070.mp3"}], "audio": "audio/vocabulario/c7ff020d6ff4.mp3", "quien": "Lucía"}, {"palabra": "ser dependiente de alguien", "traduccion": "to be dependent on someone", "nota": "Se dice **dependiente de** (no «dependiente en»). Fíjate: **dependiente** también es la persona que atiende en una tienda.", "ejemplos": [{"texto": "No quiero ser dependiente de un hombre.", "traduccion": "I don't want to be dependent on a man.", "audio": "audio/vocabulario/85853fc944a5.mp3"}, {"texto": "Prefiero ser independiente de mis padres.", "traduccion": "I prefer to be independent of my parents.", "audio": "audio/vocabulario/a8aec1d77f33.mp3"}], "audio": "audio/vocabulario/354dfaeae8b2.mp3", "quien": "Doctor"}, {"palabra": "dejar pagar la cuenta", "traduccion": "to let someone pay the bill", "nota": "Después de «es común que» se usa subjuntivo: **no dejen** pagar. **La cuenta** es la factura del restaurante, no «the account» bancaria.", "ejemplos": [{"texto": "Es muy común que las mujeres no dejen al hombre pagar la cuenta.", "traduccion": "It's very common for women not to let the man pay the bill.", "audio": "audio/vocabulario/bb1548703d7b.mp3"}, {"texto": "Hoy no me dejaron pagar la cuenta.", "traduccion": "Today they didn't let me pay the bill.", "audio": "audio/vocabulario/2ac727e618be.mp3"}], "audio": "audio/vocabulario/63c1bad6aa49.mp3", "quien": "Lucía"}, {"palabra": "un ganar ganar", "traduccion": "a win-win", "nota": "Expresión coloquial tomada del inglés «win-win». Se usa como sustantivo masculino con **un**: «es un ganar ganar».", "ejemplos": [{"texto": "Así es justo para los dos. Es un ganar ganar.", "traduccion": "That way it's fair for both of us. It's a win-win.", "audio": "audio/vocabulario/6f45c2b0d5df.mp3"}, {"texto": "Dividir los gastos es un ganar ganar.", "traduccion": "Splitting expenses is a win-win.", "audio": "audio/vocabulario/ce9f3171f7bc.mp3"}], "audio": "audio/vocabulario/c1299670d932.mp3", "quien": "Doctor"}]}, "palabras_clave": ["dientes", "hombro", "dedos", "nalgas", "piernas", "pantorrilla", "tobillo", "talón", "pulmones", "ajedrez", "piel", "dependiente", "ganar", "cuenta", "duelen", "roja"], "preguntas": [{"pregunta": "¿Qué parte del cuerpo te duele después de hacer ejercicio?", "apoyo": "Me duele(n)... / Cuando corro, me duele(n)... / Después de entrenar..."}, {"pregunta": "¿Qué hiciste el fin de semana pasado para cuidar tu cuerpo?", "apoyo": "El sábado... / Corrí / Caminé / Descansé... / Fui a..."}, {"pregunta": "¿Qué haces cuando te duele la cabeza o la espalda?", "apoyo": "Cuando me duele..., yo... / Normalmente tomo... / Me acuesto..."}, {"pregunta": "¿Cómo te pones cuando tomas mucho el sol?", "apoyo": "Cuando tomo el sol, me pongo... / Siempre uso... / Mi piel..."}, {"pregunta": "¿Qué actividad tranquila es buena para la mente?", "apoyo": "Jugar... es bueno para... / Me relaja... / Cuando estoy estresado/a, yo..."}, {"pregunta": "¿Qué pasa en tu país cuando una pareja come en un restaurante: quién paga la cuenta?", "apoyo": "En mi país, cuando... / Es común que... / Casi siempre pagamos..."}, {"pregunta": "¿Qué idioma hablaste con personas nuevas la última vez que viajaste?", "apoyo": "Les hablé en... / Conocí a... / Ellos me entendieron..."}], "rasgos_profesor": {"ramirez": "Doctor Ramírez\nFisioterapeuta de 45 años, mexicano, bata blanca, pelo corto y gafas; voz grave, tranquila y profesional.", "lucia": "Lucía\nPaciente de 32 años, mexicana, corredora, ropa deportiva y coleta; voz joven, clara y segura; independiente y amable."}, "idioma": "es", "lengua_estudiante": {"nombre": "inglés", "bandera": "🇺🇸"}, "vocabulario_profesor": ["no quiero ser dependiente de un hombre", "un ganar ganar", "cuando el me dice que quiere pagar", "es muy comun que las mujeres no dejen al hombre pagar la cuenta", "les hablé un poco en español y ellos me entendieron", "lo revise un par de veces", "los dientes", "el hombro", "los dedos de las manos", "las nalgas", "las piernas", "la pantorrilla", "el tobillo", "el talón", "los pulmones", "jugar ajedrez es bueno para la mente", "eso es malo para la piel", "cuando yo tomo el sol me pongo rojo"], "voces": {"ramirez": {"id": "biVhKaGPFRZ0mT3FINbI", "nombre": "El Marino - Narrator", "motivo": "Voz masculina mexicana de mediana edad, tranquila y profesional; encaja con un fisioterapeuta de 45 años de la Ciudad de México."}, "lucia": {"id": "EsHsbdAoFNIyDFJ5UnZx", "nombre": "Cristina", "motivo": "Voz femenina mexicana joven, cálida, cercana y segura; encaja con Lucía, de 32 años y de Guadalajara, independiente y amable."}}};
+const UI = Object.assign({"lang":"es","tts":"es-US","tag":"Español","tema":"Cambiar tema","escuchar":"Escuchar","todo":"▶ Reproducir todo","solo":"▶ Solo habla {n}","elige2":"Elige un modo. En «Solo habla {a}» tú eres {b}; en «Solo habla {b}» tú eres {a}.","eligeN":"Elige un modo. En «Solo habla…» tú dices las frases de los demás.","vocab_titulo":"Vocabulario para revisar","bandera":"","estructuras":"Estructuras clave","ahora":"Ahora tú","detenido":"Detenido.","detener":"■ Detener","frase_habla":"Frase {i} de {n} · Habla <b>{p}</b>","turno_lbl":"🎤 ¡Tu turno! Lee la frase de {p}","turno_st":"Frase {i} de {n} · <b>Tu turno</b> (eres {p})","fin":"¡Excelente! Conversación terminada. Puedes repetirla cuando quieras.","sel":"✂️ Ocultado selectivo","sel_on":"✅ Terminar ocultado","sel_ayuda":"Haz clic en las palabras que quieras ocultar. Otro clic las vuelve a mostrar.","sel_limpiar":"↺ Mostrar todas las palabras","ocultar":"🙈 Ocultar diálogo de {n}","mostrar":"👁 Mostrar diálogo de {n}","ver_frase":"Ver esta frase","tapar_frase":"Ocultar esta frase","palabra":"Toca una palabra para escucharla","mic":"Pronunciar","escuchando":"🎤 Escuchando… habla ahora","te_entendi":"Te entendí","excelente":"¡Excelente pronunciación!","bien":"¡Muy bien! Casi perfecto","regular":"¡Bien! Repite las palabras en rojo","mal":"Inténtalo otra vez","no_oido":"No te escuché. Pulsa 🎤 y habla cerca del micrófono.","no_mic":"Permite el uso del micrófono para practicar la pronunciación.","no_soporte":"🎤 Para practicar la pronunciación abre esta página en Google Chrome o Microsoft Edge.","no_soporte_ios":"🎤 En iPhone y iPad la práctica de pronunciación funciona en Safari con el Dictado activado (Ajustes › General › Teclado › Activar Dictado).","no_dictado":"Activa el Dictado/Siri en tu dispositivo (Ajustes › General › Teclado › Activar Dictado) y permite el micrófono.","evaluar":"Evaluar mi pronunciación","practica":"Practica la pronunciación","practica_sub":"Escucha cada palabra 🔊 y luego dila tú 🎤","vel":"Velocidad","v_normal":"Normal","v_lento":"Lento","v_muy":"Muy lento"}, {"lang": "es", "tts": "es-US", "tag": "Español", "tema": "Cambiar tema", "escuchar": "Escuchar", "todo": "▶ Reproducir todo", "solo": "▶ Solo habla {n}", "elige2": "Elige un modo. En «Solo habla {a}» tú eres {b}; en «Solo habla {b}» tú eres {a}.", "eligeN": "Elige un modo. En «Solo habla…» tú dices las frases de los demás.", "vocab_titulo": "Vocabulario para revisar", "estructuras": "Estructuras clave", "ahora": "Ahora tú", "detenido": "Detenido.", "detener": "■ Detener", "frase_habla": "Frase {i} de {n} · Habla <b>{p}</b>", "turno_lbl": "🎤 ¡Tu turno! Lee la frase de {p}", "turno_st": "Frase {i} de {n} · <b>Tu turno</b> (eres {p})", "fin": "¡Excelente! Conversación terminada. Puedes repetirla cuando quieras.", "sel": "✂️ Ocultado selectivo", "sel_on": "✅ Terminar ocultado", "sel_ayuda": "Haz clic en las palabras que quieras ocultar. Otro clic las vuelve a mostrar.", "sel_limpiar": "↺ Mostrar todas las palabras", "ocultar": "🙈 Ocultar diálogo de {n}", "mostrar": "👁 Mostrar diálogo de {n}", "ver_frase": "Ver esta frase", "tapar_frase": "Ocultar esta frase", "palabra": "Toca una palabra para escucharla", "mic": "Pronunciar", "escuchando": "🎤 Escuchando… habla ahora", "te_entendi": "Te entendí", "excelente": "¡Excelente pronunciación!", "bien": "¡Muy bien! Casi perfecto", "regular": "¡Bien! Repite las palabras en rojo", "mal": "Inténtalo otra vez", "no_oido": "No te escuché. Pulsa 🎤 y habla cerca del micrófono.", "no_mic": "Permite el uso del micrófono para practicar la pronunciación.", "no_soporte": "🎤 Para practicar la pronunciación abre esta página en Google Chrome o Microsoft Edge.", "no_soporte_ios": "🎤 En iPhone y iPad la práctica de pronunciación funciona en Safari con el Dictado activado (Ajustes › General › Teclado › Activar Dictado).", "no_dictado": "Activa el Dictado/Siri en tu dispositivo (Ajustes › General › Teclado › Activar Dictado) y permite el micrófono.", "evaluar": "Evaluar mi pronunciación", "practica": "Practica la pronunciación", "practica_sub": "Escucha cada palabra 🔊 y luego dila tú 🎤", "vel": "Velocidad", "v_normal": "Normal", "v_lento": "Lento", "v_muy": "Muy lento", "tr_etiqueta": "EN", "bandera": "🇺🇸"} || {});
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const ES_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// Safari (iPhone, iPad y Mac) solo deja sonar por código un audio que ya se activó con un toque.
+// Con el primer toque en la página activamos todos los audios del diálogo (sin que suenen),
+// así «Reproducir todo» y los turnos pueden pasar de una frase a otra solos.
+const AUDIOS_TODOS = [];
+function desbloquearAudios(){
+  AUDIOS_TODOS.forEach(a => { try { if (a.paused) { const p = a.play(); a.pause(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} });
+  try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {}
+}
+['touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, function f(){
+  desbloquearAudios(); ['touchend', 'click', 'keydown'].forEach(x => document.removeEventListener(x, f, true));
+}, true));
+const T = (k, v = {}) => UI[k].replace(/\{(\w+)\}/g, (_, x) => (v[x] != null ? v[x] : ''));
+
+(function(){
+  const L = LECCION, app = document.getElementById('app');
+  const esc = s => String(s != null ? s : '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // **negrita** en los textos de estructuras
+  const neg = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+
+  // Personajes: color p1/p2/p3 y lado izquierda/derecha
+  const PJ = {};
+  L.personajes.forEach((p, i) => { PJ[p.id] = Object.assign({k: (i % 3) + 1, lado: i % 2 === 0 ? 'izq' : 'der'}, p); });
+  const nombreCorto = p => (p.nombre || '').split(' ')[0];
+
+  // ---------- Cabecera ----------
+  const elencoTxt = p => `<b>${esc(p.nombre)}</b> · ${esc(p.edad)} · ${esc(p.descripcion)}`;
+  let html = `
+  <section class="hero">
+    ${(L.portada && L.portada.imagen) ? `<img src="${L.portada.imagen}" alt="${esc(L.portada.alt)}">` : ''}
+    <div class="txt">
+      <span class="tag">${esc(UI.tag)} ${esc(L.nivel)} · ${esc(L.objetivo_gramatical)}</span>
+      <h1>${esc(L.titulo)}</h1>
+      <p class="sub">${esc(L.contexto)}</p>
+      <div class="cast">${Object.values(PJ).map(p => `<span class="c${p.k}">${elencoTxt(p)}</span>`).join('')}</div>
+    </div>
+  </section>`;
+
+  L.dialogos.forEach((d, di) => {
+    const hablan = Object.values(PJ).filter(p => d.lineas.some(l => l.personaje === p.id));
+    html += `<section class="dlg" data-d="${di}">
+      ${L.dialogos.length > 1 ? `<h2>${di + 1}. ${esc(d.titulo)}</h2>` : ''}
+      <div class="controls">
+        <button class="b mode" data-mode="all">${esc(UI.todo)}</button>
+        ${hablan.map(p => `<button class="b mode k${p.k}" data-mode="${esc(p.id)}">${esc(T('solo', {n: nombreCorto(p)}))}</button>`).join('')}
+        <div class="hidebar">${hablan.map(p => `<button type="button" class="hidebtn k${p.k}" data-pj="${esc(p.id)}" aria-pressed="false">${esc(T('ocultar', {n: nombreCorto(p)}))}</button>`).join('')}
+          <button type="button" class="hidebtn selbtn" aria-pressed="false">${esc(UI.sel)}</button>
+          <button type="button" class="hidebtn limpiarbtn">${esc(UI.sel_limpiar)}</button></div>
+        <div class="speed" role="group" aria-label="${esc(UI.vel)}">🐢 ${esc(UI.vel)}:
+          <button type="button" data-rate="1">${esc(UI.v_normal)}</button>
+          <button type="button" data-rate="0.8">${esc(UI.v_lento)}</button>
+          <button type="button" data-rate="0.65">${esc(UI.v_muy)}</button>
+        </div>
+        ${SR ? `<label class="evalturno"><input type="checkbox" class="evalchk"> 🎤 ${esc(UI.evaluar)}</label>` : ''}
+        <div class="status">${hablan.length === 2
+          ? esc(T('elige2', {a: nombreCorto(hablan[0]), b: nombreCorto(hablan[1])}))
+          : esc(UI.eligeN)}</div>
+      </div>
+      <div class="chat"></div>
+    </section>`;
+  });
+
+  // Palabras clave para practicar (únicas, en orden de aparición)
+  const PRACT = [];
+  { const vistos = new Set();
+    L.dialogos.forEach((d, di) => d.lineas.forEach((ln, li) => (ln.palabras || []).forEach((p, k) => {
+      if (!p.c) return;
+      const n = p.t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+      const key = n.toLowerCase();
+      if (n && !vistos.has(key)) { vistos.add(key); PRACT.push({n, di, li, k}); }
+    }))); }
+  if (PRACT.length) {
+    html += `<h2>${esc(UI.practica)}</h2><p class="sub" style="margin:-6px 0 12px">${esc(UI.practica_sub)}</p>
+      <div class="chips">${PRACT.map((x, j) => `<span class="chip" data-j="${j}">${esc(x.n)}
+        <button class="oir" type="button" aria-label="${esc(UI.escuchar)}">🔊</button>
+        ${SR ? `<button class="mic" type="button" aria-label="${esc(UI.mic)}">🎤</button>` : ''}<span class="nota"></span></span>`).join('')}</div>
+      ${SR ? '' : `<div class="aviso-voz">${esc(UI.no_soporte)}</div>`}`;
+  }
+
+  // Sección final: vocabulario para revisar (nuevo formato o formato antiguo hecho a mano)
+  const VOC = L.vocabulario ? {explicacion: L.vocabulario.explicacion, items: (L.vocabulario.items || []).map(v => ({
+                  p: v.palabra, t: v.traduccion, nota: v.nota, a: v.audio, quien: v.quien,
+                  ej: (v.ejemplos || []).map(x => ({p: x.texto, t: x.traduccion, a: x.audio}))}))}
+            : (L.estructuras && L.estructuras.vocab) ? {explicacion: L.estructuras.explicacion, items: L.estructuras.vocab.map(v => ({
+                  p: v.es, t: v.pt, nota: v.nota, ej: (v.ejemplos || []).map(x => ({p: x.es, t: x.pt}))})), bandera: '🇧🇷'}
+            : null;
+  if (VOC && VOC.items.length) {
+    const B = VOC.bandera || UI.bandera || '';
+    html += `<h2>${esc(UI.vocab_titulo)}</h2>
+      ${VOC.explicacion ? `<p class="sub" style="margin:-6px 0 12px">${neg(VOC.explicacion)}</p>` : ''}
+      <div class="vocab">${VOC.items.map((v, i) => `<div class="card vcard">
+        <div class="vhead"><span class="vnum">${i + 1}</span><span class="ves">${esc(v.p)}</span>
+          <button class="voir" type="button" data-say="${esc(v.p)}" data-vi="${i}" aria-label="${esc(UI.escuchar)}">🔊</button>
+          <span class="vpt">${B} ${esc(v.t)}</span>${v.quien ? `<span class="vvoz">🎙 ${esc(v.quien)}</span>` : ''}</div>
+        ${v.nota ? `<p class="vnota">${neg(v.nota)}</p>` : ''}
+        <ul class="vex">${v.ej.map((x, j) => `<li><span class="xes">${esc(x.p)} <button class="voir" type="button" data-say="${esc(x.p)}" data-vi="${i}" data-ej="${j}" aria-label="${esc(UI.escuchar)}">🔊</button></span><span class="xpt">${B} ${esc(x.t)}</span></li>`).join('')}</ul>
+      </div>`).join('')}</div>`;
+  }
+
+  if (L.estructuras && L.estructuras.puntos) {
+    const E = L.estructuras;
+    html += `<h2>${esc(UI.estructuras)}</h2><div class="card">
+      ${E.explicacion ? `<p style="margin:0 0 8px">${neg(E.explicacion)}</p>` : ''}
+      <ul>${(E.puntos || []).map(p => `<li><b>${esc(p.titulo)}:</b> ${esc(p.ejemplos)}</li>`).join('')}</ul>
+      ${E.nota ? `<p style="margin:14px 0 0"><i>${esc(E.nota)}</i></p>` : ''}
+    </div>`;
+  }
+  if (L.preguntas && L.preguntas.length) {
+    html += `<h2>${esc(UI.ahora)}</h2><div class="card"><ol class="q">
+      ${L.preguntas.map(q => `<li>${esc(q.pregunta)}${q.apoyo ? ` <small>${esc(q.apoyo)}</small>` : ''}</li>`).join('')}
+    </ol></div>`;
+  }
+  app.innerHTML = html;
+
+  // ---------- Reproducción (un controlador para toda la página) ----------
+  let vocesES = [];
+  const cargarVoces = () => { vocesES = (speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith(UI.lang)); };
+  if (window.speechSynthesis) { cargarVoces(); speechSynthesis.onvoiceschanged = cargarVoces; }
+
+  let current = null, currentBtn = null, run = 0, activo = null, timer = null;
+  const todas = [];   // [{sec, msgs, lineas, audios, modeBtns, statusEl}]
+
+  function stopAudio(){
+    if (current) { if (current.pause) { current.pause(); current.currentTime = 0; } }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (currentBtn) { currentBtn.classList.remove('on'); currentBtn.textContent = '🔊'; }
+    current = null; currentBtn = null;
+  }
+  function clearMarks(){
+    todas.forEach(D => D.msgs.forEach(m => { m.classList.remove('now', 'turn'); m.querySelectorAll('.turnbar,.turnlbl').forEach(x => x.remove()); }));
+  }
+  function stopAll(){
+    run++; clearTimeout(timer); stopAudio(); clearMarks(); limpiarPalabras(); activo = null;
+    try { if (recActual) recActual.abort(); } catch (e) {}
+    document.querySelectorAll('.mic.rec').forEach(b => b.classList.remove('rec'));
+    todas.forEach(D => D.modeBtns.forEach(b => { b.classList.remove('active'); b.textContent = D.labels[b.dataset.mode]; }));
+  }
+  // ======== Reconocimiento de voz y puntuación ========
+  let recActual = null;
+  const normTxt = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss')
+                        .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  function lev(a, b){
+    const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+    let prev = Array.from({length: n + 1}, (_, j) => j);
+    for (let i = 1; i <= m; i++){
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  const parecido = (a, b) => { const s = 1 - lev(a, b) / Math.max(a.length, b.length, 1); return s < 0.5 ? 0 : s * s; };
+  // Alinea las palabras esperadas con las oídas (programación dinámica) y da una nota a cada una
+  function puntuar(esperado, oido){
+    const E = esperado.map(normTxt).map(x => x.replace(/\s/g, '')), O = normTxt(oido).split(' ').filter(Boolean);
+    const m = E.length, n = O.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+      dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1] + (E[i - 1] ? parecido(E[i - 1], O[j - 1]) : 1));
+    const notas = new Array(m).fill(0);
+    let i = m, j = n;
+    while (i > 0 && j > 0){
+      const s = E[i - 1] ? parecido(E[i - 1], O[j - 1]) : 1;
+      if (dp[i][j] === dp[i - 1][j - 1] + s && s > 0){ notas[i - 1] = s; i--; j--; }
+      else if (dp[i][j] === dp[i - 1][j]) i--; else j--;
+    }
+    E.forEach((e, k) => { if (!e) notas[k] = 1; });   // signos sueltos: no cuentan en contra
+    const validas = E.filter(Boolean).length || 1;
+    const total = notas.reduce((a, b, k) => a + (E[k] ? b : 0), 0);
+    let pts = Math.round(100 * total / validas);
+    const extra = Math.max(0, n - validas); pts = Math.max(0, pts - extra * 3);
+    return {pts, notas};
+  }
+  const colorNota = p => p >= 90 ? '#2f9e6b' : p >= 75 ? '#5aa84f' : p >= 50 ? '#e08a28' : '#d64545';
+  const textoNota = p => p >= 90 ? UI.excelente : p >= 75 ? UI.bien : p >= 50 ? UI.regular : UI.mal;
+  function escuchar(esperado){
+    return new Promise(res => {
+      if (!SR) return res({error: 'soporte'});
+      try { if (recActual) recActual.abort(); } catch (e) {}
+      const r = new SR(); recActual = r;
+      r.lang = UI.tts; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+      let hecho = false;
+      const limite = setTimeout(() => { if (!hecho){ hecho = true; try { r.abort(); } catch (e) {} res({error: 'no-speech'}); } }, 12000);
+      r.onresult = ev => {
+        clearTimeout(limite);
+        const alts = Array.from(ev.results[0]).map(a => a.transcript);
+        let mejor = null;
+        alts.forEach(a => { const p = puntuar(esperado, a); if (!mejor || p.pts > mejor.pts) mejor = Object.assign(p, {oido: a}); });
+        hecho = true; res(mejor);
+      };
+      r.onerror = ev => { clearTimeout(limite); if (!hecho){ hecho = true; res({error: ev.error}); } };
+      r.onend = () => { if (!hecho){ hecho = true; res({error: 'no-speech'}); } recActual = null; };
+      try { r.start(); } catch (e) { hecho = true; res({error: 'start'}); }
+    });
+  }
+  function tokensDe(ln){ return ln.texto.split(/\s+/).filter(Boolean).map(tok => /\d/.test(tok) ? tok.replace(/[^\d]+/g, ' ').trim() : tok); }
+  function mostrarResultado(m, wordEls, r){
+    m.querySelectorAll('.eval').forEach(x => x.remove());
+    wordEls.forEach(w => w.classList.remove('ok', 'meh', 'bad'));
+    const box = document.createElement('div'); box.className = 'eval';
+    if (r.error){
+      box.innerHTML = '<span class="msg2"></span>';
+      box.querySelector('.msg2').textContent = r.error === 'service-not-allowed' ? UI.no_dictado : r.error === 'not-allowed' ? UI.no_mic : r.error === 'soporte' ? (ES_IOS ? UI.no_soporte_ios : UI.no_soporte) : UI.no_oido;
+    } else {
+      r.notas.forEach((s, k) => { if (wordEls[k]) wordEls[k].classList.add(s >= 0.8 ? 'ok' : s >= 0.6 ? 'meh' : 'bad'); });
+      box.innerHTML = '<span class="pts"></span><span class="msg2"><b></b><span class="oido"></span></span>';
+      box.querySelector('.pts').textContent = r.pts; box.querySelector('.pts').style.background = colorNota(r.pts);
+      box.querySelector('b').textContent = textoNota(r.pts);
+      box.querySelector('.oido').textContent = UI.te_entendi + ': «' + r.oido + '»';
+    }
+    m.appendChild(box);
+  }
+  async function evaluarLinea(D, i, boton){
+    const ln = D.lineas[i], m = D.msgs[i], ws = [...m.querySelectorAll('.w')];
+    if (boton) { boton.classList.add('rec'); boton.title = UI.escuchando; }
+    D.statusEl.textContent = UI.escuchando;
+    const r = await escuchar(tokensDe(ln));
+    if (boton) { boton.classList.remove('rec'); boton.title = UI.mic; }
+    D.statusEl.textContent = '';
+    mostrarResultado(m, ws, r);
+    return r;
+  }
+
+  function hablarTTS(ln){
+    return new Promise(res => {
+      if (!window.speechSynthesis) return res();
+      const u = new SpeechSynthesisUtterance(ln.texto);
+      u.lang = UI.tts; u.rate = 0.95 * RATE;
+      const p = PJ[ln.personaje] || {};
+      if (vocesES.length) u.voice = vocesES[(p.k - 1) % vocesES.length];
+      u.pitch = p.genero === 'masculino' ? 0.85 : 1.15;
+      u.onend = u.onerror = () => res();
+      current = {}; speechSynthesis.speak(u);
+    });
+  }
+  function playOne(D, i, btn){
+    const same = currentBtn === btn; stopAudio(); if (same) return Promise.resolve();
+    currentBtn = btn; btn.classList.add('on'); btn.textContent = '⏸';
+    const fin = () => { if (currentBtn === btn) stopAudio(); };
+    const a = D.audios[i];
+    if (!a) return hablarTTS(D.lineas[i]).then(fin);
+    a.currentTime = 0; a.preservesPitch = true; a.playbackRate = RATE; current = a;
+    seguirPalabras(D, i, a);
+    return new Promise(res => {
+      a.onended = () => { if (current === a) fin(); limpiarPalabras(); res(); };
+      a.play().catch(res);
+    });
+  }
+
+  // ---- Palabras: resaltado mientras suena y reproducción de una sola palabra ----
+  function limpiarPalabras(){ document.querySelectorAll('.w.wnow').forEach(x => x.classList.remove('wnow')); }
+  function seguirPalabras(D, i, a){
+    const pal = D.lineas[i].palabras; if (!pal) return;
+    const ws = D.msgs[i] ? D.msgs[i].querySelectorAll('.w') : [];
+    const paso = () => {
+      if (current !== a || a.paused || a.ended) { ws.forEach(x => x.classList.remove('wnow')); return; }
+      const t = a.currentTime;
+      pal.forEach((p, k) => { if (ws[k]) ws[k].classList.toggle('wnow', p.s != null && t >= p.s && t < p.e + 0.05); });
+      requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
+  function hablarPalabraTTS(texto, el){
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(texto.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''));
+    u.lang = UI.tts; u.rate = 0.9 * RATE;
+    el.classList.add('wnow'); u.onend = u.onerror = () => el.classList.remove('wnow');
+    current = {}; speechSynthesis.speak(u);
+  }
+  let tapar = () => {};
+  const audiosPalabra = {};
+  function playWord(D, i, k, el){
+    const p = (D.lineas[i].palabras || [])[k], a = D.audios[i];
+    if (p && p.a){   // grabación propia de la palabra (palabras clave y artículos)
+      const ap = audiosPalabra[p.a] || (audiosPalabra[p.a] = new Audio(p.a));
+      ap.currentTime = 0; ap.preservesPitch = true; ap.playbackRate = RATE; current = ap;
+      el.classList.add('wnow');
+      ap.onended = ap.onpause = () => el.classList.remove('wnow');
+      ap.play().catch(() => el.classList.remove('wnow'));
+      return;
+    }
+    if (!a || !p || p.s == null) return hablarPalabraTTS(el.textContent, el);
+    const ini = Math.max(0, p.s - 0.04), finT = p.e + 0.08;
+    a.preservesPitch = true; a.playbackRate = RATE; current = a;
+    const arrancar = () => {
+      a.currentTime = ini; el.classList.add('wnow');
+      a.play().catch(() => {});
+      const vigila = () => {
+        if (current !== a || a.paused) { el.classList.remove('wnow'); return; }
+        if (a.currentTime >= finT) { a.pause(); el.classList.remove('wnow'); current = null; return; }
+        requestAnimationFrame(vigila);
+      };
+      requestAnimationFrame(vigila);
+    };
+    if (a.readyState >= 1) arrancar(); else a.addEventListener('loadedmetadata', arrancar, {once: true});
+  }
+  let RATE = 1;
+  try { const g = parseFloat(localStorage.getItem('velocidad_audio')); if (g > 0) RATE = g; } catch (e) {}
+  function aplicarVelocidad(r){
+    RATE = r;
+    try { localStorage.setItem('velocidad_audio', String(r)); } catch (e) {}
+    document.querySelectorAll('.speed button').forEach(b => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.rate) === r)));
+    if (current && current.pause) current.playbackRate = r;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.speed button'); if (b) aplicarVelocidad(parseFloat(b.dataset.rate));
+  });
+  const wait = ms => new Promise(r => { timer = setTimeout(r, ms); });
+  function pauseFor(D, i){
+    const a = D.audios[i], d = a ? a.duration : NaN;
+    const base = (isFinite(d) && d > 0 ? d : D.lineas[i].texto.split(/\s+/).length * 0.45) / RATE;
+    return Math.max(3500, Math.round(base * 2000 + 1500));
+  }
+
+  async function start(D, m){
+    const was = activo; stopAll();
+    if (was === D.idx + ':' + m) { D.statusEl.textContent = UI.detenido; return; }
+    activo = D.idx + ':' + m; const myRun = run;
+    const btn = D.modeBtns.find(b => b.dataset.mode === m);
+    btn.classList.add('active'); btn.textContent = UI.detener;
+    for (let i = 0; i < D.lineas.length; i++){
+      if (run !== myRun) return;
+      const l = D.lineas[i], el = D.msgs[i], nom = nombreCorto(PJ[l.personaje] || {nombre: l.personaje});
+      clearMarks();
+      el.scrollIntoView({behavior: 'smooth', block: 'center'});
+      if (m === 'all' || l.personaje === m){
+        el.classList.add('now');
+        D.statusEl.innerHTML = T('frase_habla', {i: i + 1, n: D.lineas.length, p: esc(nom)});
+        await playOne(D, i, el.querySelector('.play'));
+        if (run !== myRun) return;
+        await wait(m === 'all' ? 600 : 400);
+      } else {
+        const ms = pauseFor(D, i);
+        el.classList.add('turn');
+        const lbl = document.createElement('div'); lbl.className = 'turnlbl'; lbl.textContent = T('turno_lbl', {p: nom});
+        const bar = document.createElement('div'); bar.className = 'turnbar'; bar.innerHTML = '<i></i>';
+        el.append(lbl, bar);
+        D.statusEl.innerHTML = T('turno_st', {i: i + 1, n: D.lineas.length, p: esc(nom)});
+        const fill = bar.firstChild;
+        const evalOn = SR && !!(D.sec.querySelector('.evalchk') || {}).checked;
+        if (evalOn){
+          bar.remove();
+          const r = await evaluarLinea(D, i, el.querySelector('.mic'));
+          if (run !== myRun) return;
+          await wait(r.error ? 1200 : 2200);
+        } else {
+          requestAnimationFrame(() => { fill.style.transition = 'width ' + ms + 'ms linear'; fill.style.width = '100%'; });
+          await wait(ms);
+        }
+      }
+    }
+    if (run === myRun){ stopAll(); D.statusEl.textContent = UI.fin; }
+  }
+
+  document.querySelectorAll('section.dlg').forEach(sec => {
+    const idx = +sec.dataset.d, d = L.dialogos[idx], chat = sec.querySelector('.chat');
+    const D = {idx, sec, lineas: d.lineas, statusEl: sec.querySelector('.status'),
+               modeBtns: [...sec.querySelectorAll('.mode')], labels: {}};
+    D.modeBtns.forEach(b => D.labels[b.dataset.mode] = b.textContent);
+    D.audios = d.lineas.map(l => { if (!l.audio) return null; const a = new Audio(l.audio); a.preload = 'auto'; a.setAttribute('playsinline', ''); AUDIOS_TODOS.push(a); return a; });
+    D.msgs = d.lineas.map((l, i) => {
+      const p = PJ[l.personaje] || {k: 1, lado: 'izq', nombre: l.personaje};
+      const m = document.createElement('div'); m.className = 'msg p' + p.k + ' ' + p.lado;
+      m.innerHTML = '<div class="name"></div><div class="bubble"><button class="play" aria-label="' + esc(UI.escuchar) + '">🔊</button><span class="txt"></span></div>';
+      m.querySelector('.name').textContent = nombreCorto(p);
+      const txt = m.querySelector('.bubble .txt');
+      const toks = l.texto.split(/\s+/).filter(Boolean);
+      toks.forEach((tok, k) => {
+        if (k) txt.appendChild(document.createTextNode(' '));
+        const pk = (l.palabras || [])[k];
+        // Si el número lleva puntuación al final (21:30.), el paréntesis va antes del signo: 21:30 (…).
+        let visible = tok, cola = '';
+        if (pk && pk.n) { const m = tok.match(/^(.*?\d[º°ª%]?)([.,;:!?…)»"]+)$/); if (m) { visible = m[1]; cola = m[2]; } }
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = visible; w.dataset.k = k;
+        if (pk && pk.c) w.classList.add('clave');
+        w.title = UI.palabra;
+        w.onclick = e => {
+          e.stopPropagation();
+          if (D.selectivo) { tapar(D, w, !w.classList.contains('tapada')); return; }
+          if (w.classList.contains('tapada')) { tapar(D, w, false); w.classList.add('descubierta'); }
+          stopAll(); playWord(D, i, k, w);
+        };
+        txt.appendChild(w);
+        if (pk && pk.n) {   // número escrito en letras: 20 (veinte)
+          const n = document.createElement('span'); n.className = 'num'; n.textContent = ' (' + pk.n + ')';
+          txt.appendChild(n);
+          if (cola) txt.appendChild(document.createTextNode(cola));
+        }
+      });
+      if (l.traduccion && UI.tr_etiqueta){
+        const tr = document.createElement('span'); tr.className = 'tr';
+        tr.innerHTML = '<button class="trb" type="button"></button><span class="trp" role="tooltip"></span>';
+        tr.querySelector('.trb').textContent = UI.tr_etiqueta;
+        tr.querySelector('.trb').setAttribute('aria-label', UI.tr_etiqueta);
+        tr.querySelector('.trp').textContent = l.traduccion;
+        // En pantallas táctiles: tocar para mostrar / ocultar
+        tr.querySelector('.trb').addEventListener('click', e => {
+          e.stopPropagation();
+          const abierto = tr.classList.contains('show');
+          document.querySelectorAll('.tr.show').forEach(x => x.classList.remove('show'));
+          if (!abierto) tr.classList.add('show');
+        });
+        m.querySelector('.bubble').appendChild(tr);
+      }
+      const ver = document.createElement('button'); ver.className = 'ver'; ver.type = 'button'; ver.textContent = '👁';
+      ver.title = UI.ver_frase; ver.setAttribute('aria-label', UI.ver_frase);
+      ver.onclick = e => {
+        e.stopPropagation();
+        const visto = m.classList.toggle('visto');
+        ver.textContent = visto ? '🙈' : '👁';
+        ver.title = visto ? UI.tapar_frase : UI.ver_frase; ver.setAttribute('aria-label', ver.title);
+      };
+      m.querySelector('.bubble').appendChild(ver);
+      m.dataset.pj = l.personaje; m.dataset.i = i;
+      if (SR){
+        const mic = document.createElement('button'); mic.className = 'mic'; mic.type = 'button'; mic.textContent = '🎤';
+        mic.title = UI.mic; mic.setAttribute('aria-label', UI.mic);
+        mic.onclick = e => { e.stopPropagation(); stopAll(); evaluarLinea(D, i, mic); };
+        m.querySelector('.bubble').appendChild(mic);
+      }
+      const btn = m.querySelector('.play');
+      btn.onclick = () => { stopAll(); playOne(D, i, btn); };
+      chat.appendChild(m);
+      if (l.escena && l.escena.imagen){
+        const f = document.createElement('figure'); f.className = 'scene';
+        const im = document.createElement('img'); im.src = l.escena.imagen; im.alt = l.escena.alt || '';
+        f.appendChild(im); chat.appendChild(f);
+      }
+      return m;
+    });
+    // ---- Ocultado selectivo de palabras ----
+    const claveGuardado = 'tapadas:' + location.pathname + ':' + idx;
+    D.selectivo = false;
+    const selBtn = sec.querySelector('.selbtn'), limpiarBtn = sec.querySelector('.limpiarbtn');
+    const textoEstado = D.statusEl.innerHTML;
+    function guardarTapadas(){
+      const lista = [...sec.querySelectorAll('.w.tapada')].map(w => w.closest('.msg').dataset.i + ':' + w.dataset.k);
+      sec.classList.toggle('sec-tapadas', lista.length > 0);
+      try { localStorage.setItem(claveGuardado, JSON.stringify(lista)); } catch (e) {}
+    }
+    tapar = function(Dx, w, on){
+      w.classList.toggle('tapada', on); w.classList.remove('descubierta');
+      const n = w.nextElementSibling; if (n && n.classList.contains('num')) n.classList.toggle('tapada', on);
+      (Dx.guardar || guardarTapadas)();
+    };
+    D.guardar = guardarTapadas;
+    selBtn.onclick = () => {
+      D.selectivo = !D.selectivo; stopAll();
+      selBtn.setAttribute('aria-pressed', String(D.selectivo));
+      selBtn.textContent = D.selectivo ? UI.sel_on : UI.sel;
+      sec.classList.toggle('modo-sel', D.selectivo);
+      D.statusEl.innerHTML = D.selectivo ? esc(UI.sel_ayuda) : textoEstado;
+    };
+    limpiarBtn.onclick = () => {
+      sec.querySelectorAll('.w.tapada, .num.tapada').forEach(x => x.classList.remove('tapada'));
+      sec.querySelectorAll('.w.descubierta').forEach(x => x.classList.remove('descubierta'));
+      guardarTapadas();
+    };
+    try {
+      (JSON.parse(localStorage.getItem(claveGuardado) || '[]')).forEach(c => {
+        const [mi, k] = c.split(':'); const m = D.msgs[+mi]; const w = m && m.querySelectorAll('.w')[+k];
+        if (w) { w.classList.add('tapada'); const n = w.nextElementSibling; if (n && n.classList.contains('num')) n.classList.add('tapada'); }
+      });
+      sec.classList.toggle('sec-tapadas', !!sec.querySelector('.w.tapada'));
+    } catch (e) {}
+
+    sec.querySelectorAll('.hidebtn[data-pj]').forEach(hb => hb.onclick = () => {
+      const on = hb.getAttribute('aria-pressed') !== 'true';
+      const p = PJ[hb.dataset.pj];
+      hb.setAttribute('aria-pressed', String(on));
+      hb.textContent = T(on ? 'mostrar' : 'ocultar', {n: nombreCorto(p)});
+      D.msgs.forEach(m => {
+        if (m.dataset.pj !== hb.dataset.pj) return;
+        m.classList.toggle('oculto', on); m.classList.remove('visto');
+        const v = m.querySelector('.ver'); if (v){ v.textContent = '👁'; v.title = UI.ver_frase; }
+      });
+    });
+    D.modeBtns.forEach(b => b.onclick = () => start(D, b.dataset.mode));
+    todas.push(D);
+  });
+
+  document.querySelectorAll('.chip').forEach(ch => {
+    const x = PRACT[+ch.dataset.j], D = todas[x.di];
+    const wEl = D.msgs[x.li].querySelectorAll('.w')[x.k];
+    ch.querySelector('.oir').onclick = e => { e.stopPropagation(); stopAll(); playWord(D, x.li, x.k, wEl); };
+    const mic = ch.querySelector('.mic');
+    if (mic) mic.onclick = async e => {
+      e.stopPropagation(); stopAll();
+      mic.classList.add('rec');
+      const r = await escuchar([x.n]);
+      mic.classList.remove('rec');
+      const nota = ch.querySelector('.nota'); nota.style.display = 'inline-block';
+      if (r.error){ nota.textContent = '?'; nota.style.background = '#999'; nota.title = r.error === 'not-allowed' ? UI.no_mic : UI.no_oido; }
+      else { nota.textContent = r.pts; nota.style.background = colorNota(r.pts); nota.title = UI.te_entendi + ': «' + r.oido + '»'; }
+    };
+  });
+  if (!SR && !PRACT.length) {
+    const av = document.createElement('div'); av.className = 'aviso-voz'; av.textContent = ES_IOS ? UI.no_soporte_ios : UI.no_soporte;
+    { const cc = document.querySelector('section.dlg .controls'); if (cc) cc.parentNode.insertBefore(av, cc.nextSibling); }
+  }
+
+  const audiosVocab = {};
+  document.querySelectorAll('.voir').forEach(b => b.onclick = e => {
+    e.stopPropagation(); stopAll();
+    const it = VOC && b.dataset.vi != null ? VOC.items[+b.dataset.vi] : null;
+    const src = it ? (b.dataset.ej != null ? (it.ej[+b.dataset.ej] || {}).a : it.a) : null;
+    if (src) {   // grabación de ElevenLabs con la voz de un personaje
+      const k = b.dataset.vi + '_' + (b.dataset.ej != null ? b.dataset.ej : 'p');
+      const a = audiosVocab[k] || (audiosVocab[k] = new Audio(src));
+      a.currentTime = 0; a.preservesPitch = true; a.playbackRate = RATE; current = a;
+      b.textContent = '⏸'; a.onended = a.onpause = () => { b.textContent = '🔊'; };
+      a.play().catch(() => { b.textContent = '🔊'; });
+      return;
+    }
+    if (!window.speechSynthesis) return;
+    const u = new SpeechSynthesisUtterance(b.dataset.say.replace(/\(.*?\)/g, ''));
+    u.lang = UI.tts; u.rate = 0.9 * RATE; if (vocesES.length) u.voice = vocesES[0];
+    speechSynthesis.speak(u);
+  });
+  document.addEventListener('click', () => document.querySelectorAll('.tr.show').forEach(x => x.classList.remove('show')));
+  aplicarVelocidad(RATE);
+  document.getElementById('theme').setAttribute('aria-label', UI.tema);
+  document.getElementById('theme').onclick = () => {
+    const r = document.documentElement, cur = r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    r.dataset.theme = cur === 'dark' ? 'light' : 'dark';
+  };
+})();
+
+;(function(){ var x = document.getElementById('sinjs'); if (x && document.querySelector('#app section')) x.remove(); })();
+</script>
+</body>
+</html>
